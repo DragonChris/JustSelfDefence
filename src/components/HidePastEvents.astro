@@ -1,0 +1,17 @@
+---
+/**
+ * Static pages are built ahead of time. This hides any date that has passed since the
+ * last build, so the site is never wrong even if nobody rebuilds it.
+ * Containers marked [data-events] get `data-empty` when nothing is left.
+ */
+---
+
+<script>
+  const now = Date.now();
+  document.querySelectorAll<HTMLElement>('[data-start]').forEach((el) => {
+    if (new Date(el.dataset.start!).getTime() < now) el.remove();
+  });
+  document.querySelectorAll<HTMLElement>('[data-events]').forEach((list) => {
+    if (!list.querySelector('[data-start]')) list.closest('[data-events-wrap]')?.setAttribute('data-empty', '');
+  });
+</script>

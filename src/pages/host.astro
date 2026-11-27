@@ -1,0 +1,235 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import FaqList from '../components/FaqList.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Icon from '../components/Icon.astro';
+import { hostFaqs } from '../data/content';
+
+const steps = [
+  { title: 'Register interest', text: 'Tell us where you’d like to run it and who for.' },
+  { title: 'Plan it together', text: 'Pick a venue and dates. We provide the course, promotion material and the booking page.' },
+  { title: 'Fill the places', text: 'You spread the word locally. People book online.' },
+  { title: 'Chris teaches, you earn', text: 'We deliver the training. You keep the agreed share.' },
+];
+const numbers = [
+  ['Places sold', '[12]'],
+  ['Price per person', '[£…]'],
+  ['Total taken', '[£…]'],
+  ['Your share', '[£…]'],
+];
+---
+
+<BaseLayout
+  title="Host a course"
+  description="Host a Just Self Defence course in your area. Build an income or raise funds for a cause: we deliver the training, you keep the profit. No experience needed."
+>
+  <section class="section" style="padding-top: 80px; padding-bottom: 80px">
+    <div class="container row split" style="--row-gap: 56px">
+      <div class="stack split__copy">
+        <SectionHeading eyebrow="Host programme · open to anyone" title="Host a self-defence course in your area" as="h1" />
+        <p class="lead lead--lg">
+          Build an income or raise funds for a cause. No experience needed: we deliver the training, you keep the profit.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#enquiry">Register interest</a>
+          <a class="btn btn--outline" href="#numbers">See the numbers</a>
+        </div>
+      </div>
+      <div class="split__aside">
+        <div class="card">
+          <p class="who-title">Who hosts</p>
+          <ul class="icon-list">
+            <li><Icon name="check" size={18} />Individuals</li>
+            <li><Icon name="check" size={18} />Gyms and clubs</li>
+            <li><Icon name="check" size={18} />Community centres</li>
+            <li><Icon name="check" size={18} />Charities and fundraisers</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="container">
+      <SectionHeading eyebrow="How it works" title="Four steps" />
+      <ol class="steps">
+        {
+          steps.map((s, i) => (
+            <li class="card card--raised">
+              <span class="steps__n" aria-hidden="true">{i + 1}</span>
+              <h3>
+                <span class="sr-only">Step {i + 1}: </span>
+                {s.title}
+              </h3>
+              <p class="muted">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="numbers">
+    <div class="container row">
+      <div class="card numbers">
+        <p class="eyebrow">The numbers</p>
+        <h2 class="h3-display numbers__title">What a host could earn</h2>
+        <table>
+          <caption class="muted">Example: one 10 Week Course [use the real example from today’s Host page]</caption>
+          <tbody>
+            {
+              numbers.map(([k, v], i) => (
+                <tr class:list={[i === numbers.length - 1 && 'is-total']}>
+                  <th scope="row">{k}</th>
+                  <td>{v}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="provide">
+        <div class="card">
+          <h3 class="h3-display provide__title">You provide</h3>
+          <ul class="icon-list">
+            <li><Icon name="check" size={18} />A suitable hall or room</li>
+            <li><Icon name="check" size={18} />Local promotion: posters, social media, word of mouth</li>
+            <li><Icon name="check" size={18} />[Anything else hosts provide]</li>
+          </ul>
+        </div>
+        <div class="card card--green">
+          <h3 class="h3-display provide__title">We provide</h3>
+          <ul class="icon-list">
+            <li><Icon name="check" size={18} />A DBS-checked, insured instructor</li>
+            <li><Icon name="check" size={18} />Online booking and payments</li>
+            <li><Icon name="check" size={18} />Posters and social posts</li>
+            <li><Icon name="check" size={18} />[Host pack: agreement and guides]</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="container row" style="--row-gap: 48px">
+      <div class="side"><SectionHeading eyebrow="Questions" title="Hosting FAQs" /></div>
+      <div class="main"><FaqList items={hostFaqs} /></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container row" style="--row-gap: 56px">
+      <div class="side">
+        <SectionHeading eyebrow="Register interest" title="Start hosting">
+          <p class="muted">Once you’ve registered, we’ll send the host pack and arrange a call.</p>
+        </SectionHeading>
+      </div>
+      <div class="main form-wrap"><EnquiryForm title="Host enquiry" interest="hosting" /></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .split {
+    align-items: center;
+  }
+  .split__copy {
+    flex: 1.4 1 520px;
+  }
+  .split__aside {
+    flex: 1 1 320px;
+  }
+  .who-title {
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .split__aside .icon-list {
+    font-size: 16px;
+  }
+  .steps {
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .steps li {
+    flex: 1 1 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    --card-pad: 26px;
+  }
+  .steps__n {
+    font-family: var(--font-display);
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--c-yellow);
+  }
+  .steps h3 {
+    font-size: 19px;
+  }
+  .steps p {
+    font-size: 16px;
+  }
+  .numbers {
+    flex: 1.2 1 420px;
+    --card-pad: 36px;
+  }
+  .numbers__title {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  caption {
+    text-align: left;
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  th,
+  td {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--c-rule);
+  }
+  th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--c-muted);
+  }
+  td {
+    text-align: right;
+    font-weight: 700;
+  }
+  .is-total th,
+  .is-total td {
+    color: var(--c-yellow);
+    border-bottom: 0;
+    font-size: 19px;
+  }
+  .provide {
+    flex: 1 1 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .provide__title {
+    font-size: 26px;
+    margin-bottom: 12px;
+  }
+  .side {
+    flex: 1 1 300px;
+  }
+  .main {
+    flex: 2 1 520px;
+    min-width: 0;
+  }
+  .form-wrap {
+    flex: 1.6 1 520px;
+  }
+</style>

@@ -1,0 +1,286 @@
+---
+import { url } from '../lib/url';
+/** Course page template (design: "10 Week Course · Level 1"). One per public course. */
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import FactsBar from '../components/FactsBar.astro';
+import UpcomingDates from '../components/UpcomingDates.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import { getCourse, type CourseSlug } from '../data/courses';
+import { phases } from '../data/content';
+import { getUpcomingEvents, nextBookingUrl } from '../data/events';
+
+interface Props {
+  slug: CourseSlug;
+  description: string;
+}
+const { slug, description } = Astro.props;
+const course = getCourse(slug);
+const hasCatchUp = slug !== 'one-day-course';
+const hasDates = getUpcomingEvents({ tag: course.tag }).length > 0;
+
+const steps = [
+  { title: 'Arrive', text: 'Get there about 10 minutes early. Chris will meet you at the door and take the register.' },
+  { title: 'Warm up', text: 'A gentle warm-up. No fitness test, and you can sit out any drill.' },
+  { title: 'Learn and practise', text: 'Short demonstrations, then practise in pairs at your own pace.' },
+  { title: 'Wrap up', text: 'A recap of what you covered and time for questions.' },
+];
+---
+
+<BaseLayout title={course.fullName} description={description}>
+  <section class="section" style="padding-top: 56px">
+    <div class="container">
+      <Breadcrumb parent={{ label: 'Courses', href: '/courses' }} current={course.fullName} />
+      <div class="row hero" style="--row-gap: 56px">
+        <div class="stack hero__copy">
+          <div class="btn-row" style="gap: 8px">
+            <span class="tag">{course.level}</span>
+            <span class="tag tag--green">{course.badge}</span>
+          </div>
+          <h1 class="course-h1">{course.pageTitle}</h1>
+          <p class="lead">{course.intro}</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href={url(hasDates ? nextBookingUrl(course.tag) : '#dates')}>
+              {hasDates ? 'Book the next course' : 'See dates'}
+            </a>
+            <a class="btn btn--outline" href="#what-youll-learn">See what you’ll learn</a>
+          </div>
+          <ul class="icon-list icon-list--inline">
+            <li><Icon name="check" size={18} />No fitness needed</li>
+            <li><Icon name="check" size={18} />Come alone or with a friend</li>
+            <li><Icon name="check" size={18} />Full refund if we cancel</li>
+          </ul>
+        </div>
+        <div class="hero__media">
+          <slot name="media">
+            <div class="placeholder" role="img" aria-label={`Photo: ${course.fullName} session at Swillington Village Hall`}>
+              [Photo: {course.fullName} session at Swillington Village Hall]
+            </div>
+          </slot>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FactsBar facts={course.facts} />
+
+  <section class="section" id="dates">
+    <div class="container">
+      <UpcomingDates
+        eyebrow="Upcoming dates"
+        title="Book a place"
+        tag={course.tag}
+        limit={2}
+        aside={course.ticketNote}
+        extra={course.alternative}
+      />
+    </div>
+  </section>
+
+  <section class="section section--flush-top" aria-labelledby="what-youll-learn">
+    <div class="container">
+      <div class="learn-head">
+        <SectionHeading eyebrow="What you’ll learn" title="All four phases, plus the law" id="what-youll-learn" />
+        <a class="text-link" href={url('/courses#compare')}>Session-by-session breakdown <Icon name="arrowRight" size={18} /></a>
+      </div>
+      <div class="row">
+        {
+          phases.map((p) => (
+            <div class="card phase-card">
+              <div class="phase-card__top">
+                <span class="phase-card__n" aria-hidden="true">{p.n}</span>
+                <span class="tag tag--green">Covered</span>
+              </div>
+              <h3 class="h3-display">{p.name}</h3>
+              <p class="muted">{p.text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="card card--black law">
+        <Icon name="scale" size={28} />
+        <div>
+          <strong>The law on self-defence</strong>
+          <p class="muted">
+            What the law allows, what to expect afterwards, and what to say, so you protect yourself legally as well as
+            physically.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="container">
+      {
+        hasCatchUp && (
+          <div class="card catchup">
+            <Icon name="repeat" size={32} color="var(--c-black)" />
+            <div>
+              <h3 class="h3-display">Missed a week? Catch up.</h3>
+              <p>
+                Life happens. Join a catch-up session to cover anything you missed, so you finish the course with the full
+                system. [Confirm cost and timing.]
+              </p>
+            </div>
+          </div>
+        )
+      }
+      <SectionHeading eyebrow="On the day" title="What to expect" />
+      <ol class="steps">
+        {
+          steps.map((s, i) => (
+            <li>
+              <span class="eyebrow">Step {i + 1}</span>
+              <h3 class="h3-display">{s.title}</h3>
+              <p class="muted">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  {
+    course.next && (
+      <section class="section">
+        <div class="container">
+          <div class="card card--outline-yellow next">
+            <div class="next__copy">
+              <p class="eyebrow">{course.next.eyebrow}</p>
+              <h2 class="next__title">
+                {course.next.name}
+                <span>{course.next.level}</span>
+              </h2>
+              <p class="muted">{course.next.text}</p>
+            </div>
+            <a class="btn btn--outline" href={url(course.next.href)}>
+              {course.next.label}
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .hero {
+    align-items: center;
+  }
+  .hero__copy {
+    flex: 1.2 1 480px;
+  }
+  .hero__media {
+    flex: 1 1 380px;
+  }
+  .hero__media .placeholder {
+    min-height: 420px;
+  }
+  .course-h1 {
+    font-size: clamp(44px, 5.5vw, 80px);
+  }
+
+  .learn-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .phase-card {
+    flex: 1 1 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    --card-pad: 26px;
+  }
+  .phase-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .phase-card__n {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--c-yellow);
+  }
+  .phase-card h3 {
+    font-size: 30px;
+  }
+  .phase-card p {
+    font-size: 16px;
+  }
+  .law {
+    margin-top: 20px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    border: 1px solid var(--c-rule);
+  }
+  .law strong {
+    font-size: 18px;
+  }
+
+  .catchup {
+    background: var(--c-yellow);
+    color: var(--c-black);
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 72px;
+    --card-pad: 32px;
+  }
+  .catchup h3 {
+    font-size: 30px;
+    margin-bottom: 6px;
+  }
+  .steps {
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+  .steps li {
+    flex: 1 1 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .steps .eyebrow {
+    margin: 0;
+  }
+  .steps h3 {
+    font-size: 28px;
+  }
+  .steps p {
+    font-size: 16px;
+  }
+
+  .next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    --card-pad: 36px;
+  }
+  .next__copy {
+    flex: 1 1 480px;
+  }
+  .next__title {
+    font-size: 44px;
+    margin-bottom: 10px;
+  }
+  .next__title span {
+    display: block;
+    font-size: 0.6em;
+    color: var(--c-yellow);
+  }
+</style>

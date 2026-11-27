@@ -1,0 +1,163 @@
+---
+import { url } from '../lib/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import FaqList from '../components/FaqList.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config';
+import { safeguardingFaqs, teenAges } from '../data/content';
+
+const points = [
+  { icon: 'shield' as const, title: 'Checked and insured', text: 'Chris is DBS-checked and fully insured. Copies are available on request for schools and organisations.' },
+  { icon: 'users' as const, title: 'Teenagers', text: `Teenagers aged ${teenAges} learn on the Teenagers only course, booked by their school or youth group. Staff stay in the room.` },
+  { icon: 'heart' as const, title: 'Health and injuries', text: 'We ask about health or injury notes when you book. They’re seen only by Chris and kept [for how long].' },
+  { icon: 'camera' as const, title: 'Photos', text: 'We only take or share photos of people who’ve given consent at booking. You can change your mind at any time.' },
+  { icon: 'firstAid' as const, title: 'First aid', text: 'Chris is first-aid trained and a first-aid kit is at every session. If anyone is hurt, we stop the class and deal with it straight away, and let the school or a parent know.' },
+];
+
+/** Add each PDF to /public/documents and set its href. Until then the row says "Coming soon". */
+const documents: { title: string; href?: string }[] = [
+  { title: 'Safeguarding policy' },
+  { title: 'Booking terms and refunds' },
+  { title: 'Privacy policy' },
+  { title: '[Risk assessment template for schools]' },
+];
+const policyPdf = documents[0].href;
+---
+
+<BaseLayout
+  title="Safety and safeguarding"
+  description="How Just Self Defence keeps every course safe: DBS checks, insurance, first aid, photo consent and safeguarding for teenagers. For parents and schools."
+>
+  <section class="section" style="padding-top: 56px">
+    <div class="container">
+      <Breadcrumb parent={{ label: 'About', href: '/about' }} current="Safety and safeguarding" />
+      <div class="stack intro">
+        <SectionHeading eyebrow="For parents, schools and students" title="Safety and safeguarding" as="h1" />
+        <p class="lead">
+          How we keep every course safe, especially for teenagers. Schools and parents: everything you need to check
+          before booking is on this page.
+        </p>
+        <div class="btn-row">
+          {
+            policyPdf ? (
+              <a class="btn btn--primary" href={url(policyPdf)} download>
+                <Icon name="download" size={18} color="currentColor" /> Download the policy (PDF)
+              </a>
+            ) : (
+              <a class="btn btn--primary" href="#policies">See our policies</a>
+            )
+          }
+          <a class="btn btn--outline" href="#concern">Contact the safeguarding lead</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="container row">
+      {
+        points.map((p) => (
+          <div class="card card--raised point">
+            <Icon name={p.icon} size={30} />
+            <h2 class="point__title h3-display">{p.title}</h2>
+            <p class="muted">{p.text}</p>
+          </div>
+        ))
+      }
+      <div class="card card--raised point" id="concern">
+        <Icon name="flag" size={30} />
+        <h2 class="point__title h3-display">Raising a concern</h2>
+        <p class="muted">
+          Contact Chris at <a href={`mailto:${site.email}`}>{site.email}</a> or
+          <a href={site.phone.href}>{site.phone.display}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="policies">
+    <div class="container row" style="--row-gap: 48px">
+      <div class="side">
+        <SectionHeading eyebrow="Documents" title="Policies" />
+      </div>
+      <ul class="docs">
+        {
+          documents.map((d) => (
+            <li>
+              <span class="docs__name">
+                <Icon name="document" size={22} />
+                {d.title}
+              </span>
+              {d.href ? (
+                <a href={url(d.href)} download class="text-link">
+                  Download PDF<span class="sr-only">: {d.title}</span>
+                </a>
+              ) : (
+                <span class="muted small">Coming soon</span>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="container row" style="--row-gap: 48px">
+      <div class="side">
+        <SectionHeading eyebrow="Questions" title="Parents and schools ask" />
+      </div>
+      <div class="main"><FaqList items={safeguardingFaqs} /></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    max-width: 820px;
+  }
+  .point {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .point__title {
+    font-size: 28px;
+  }
+  .point p {
+    font-size: 16px;
+  }
+  .side {
+    flex: 1 1 300px;
+  }
+  .main,
+  .docs {
+    flex: 2 1 520px;
+  }
+  .docs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .docs li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--c-rule);
+  }
+  .docs li:first-child {
+    border-top: 1px solid var(--c-rule);
+  }
+  .docs__name {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-weight: 600;
+  }
+</style>

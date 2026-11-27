@@ -1,0 +1,23 @@
+---
+import { url } from '../lib/url';
+/** Checkout link that degrades to a clear "coming soon" state while the URL isn't set. */
+interface Props {
+  href: string;
+  label: string;
+  variant?: 'primary' | 'outline';
+}
+const { href, label, variant = 'primary' } = Astro.props;
+---
+
+{
+  href ? (
+    <a class={`btn btn--${variant}`} href={url(href)} target="_blank" rel="noopener">
+      {label}
+      <span class="sr-only"> (opens in a new tab)</span>
+    </a>
+  ) : (
+    <a class={`btn btn--${variant}`} aria-disabled="true" role="link" tabindex="-1">
+      {label}: coming soon
+    </a>
+  )
+}

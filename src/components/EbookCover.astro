@@ -1,0 +1,56 @@
+---
+/** Stand-in cover until the real cover image is supplied. */
+interface Props {
+  size?: 'sm' | 'lg';
+}
+const { size = 'lg' } = Astro.props;
+---
+
+<div class:list={['cover', `cover--${size}`]} role="img" aria-label="Cover of Getting Home Safely by Chris Renton">
+  <span class="cover__author">Chris Renton</span>
+  <span class="cover__title">Getting Home Safely</span>
+  <span class="cover__note">[Real cover image]</span>
+</div>
+
+<style>
+  .cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    aspect-ratio: 2 / 3;
+    border-radius: 6px;
+    background: var(--c-red);
+    color: var(--c-white);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  }
+  .cover--lg {
+    width: 100%;
+    max-width: 380px;
+    padding: 36px;
+  }
+  .cover--sm {
+    width: 240px;
+    padding: 28px;
+  }
+  .cover__author {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .cover__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+  .cover--lg .cover__title {
+    font-size: clamp(44px, 6vw, 64px);
+  }
+  .cover--sm .cover__title {
+    font-size: 44px;
+  }
+  .cover__note {
+    font-size: 13px;
+  }
+</style>

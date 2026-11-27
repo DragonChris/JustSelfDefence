@@ -1,0 +1,43 @@
+---
+import { url } from '../lib/url';
+/** Full-width yellow call-to-action band. */
+interface Props {
+  title: string;
+  text?: string;
+  href: string;
+  label: string;
+}
+const { title, text, href, label } = Astro.props;
+---
+
+<section class="section section--band bg-yellow" aria-label={title}>
+  <div class="container band">
+    <div class="band__copy">
+      <h2>{title}</h2>
+      {text && <p>{text}</p>}
+    </div>
+    <a class="btn btn--dark" href={url(href)}>{label}</a>
+  </div>
+</section>
+
+<style>
+  .band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .band__copy {
+    flex: 1 1 480px;
+  }
+  h2 {
+    font-size: var(--fs-band);
+    color: var(--c-black);
+  }
+  p {
+    margin-top: 8px;
+    font-size: 17px;
+    color: var(--c-black);
+  }
+</style>

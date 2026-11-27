@@ -1,0 +1,103 @@
+---
+import { url } from '../lib/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import EbookCover from '../components/EbookCover.astro';
+import BuyButton from '../components/BuyButton.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { shop } from '../config';
+import { nextBookingUrl } from '../data/events';
+---
+
+<BaseLayout
+  title="Getting Home Safely (ebook)"
+  description="Getting Home Safely by Chris Renton: a practical guide to personal safety. Instant PDF download, or paperback on Amazon."
+>
+  <section class="section" style="padding-top: 56px">
+    <div class="container">
+      <Breadcrumb parent={{ label: 'Shop', href: '/contact#shop-title' }} current="Getting Home Safely" />
+      <div class="row book" style="--row-gap: 64px">
+        <div class="book__cover"><EbookCover /></div>
+        <div class="stack book__copy">
+          <SectionHeading eyebrow="The book" title="Getting Home Safely" as="h1" />
+          <p class="lead">
+            Chris Renton’s practical guide to personal safety: how to spot trouble early, avoid it, and get home in one
+            piece. [Confirm description.]
+          </p>
+          <div class="row formats" style="--row-gap: 16px">
+            <div class="card format">
+              <span class="label">Ebook (PDF)</span>
+              <span class="format__price">{shop.ebookPrice}</span>
+              <span class="muted small">Instant download · secure checkout by Payhip</span>
+              <BuyButton href={url(shop.payhipUrl)} label="Buy the ebook" />
+            </div>
+            <div class="card format">
+              <span class="label">Paperback</span>
+              <span class="format__price format__price--white">{shop.paperbackPrice}</span>
+              <span class="muted small">Printed and posted by Amazon</span>
+              <BuyButton href={url(shop.amazonUrl)} label="Buy on Amazon" variant="outline" />
+            </div>
+          </div>
+          <p class="muted" style="font-size: 15px">Course students: look for your free copy code in your welcome email.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="container row" style="--row-gap: 48px">
+      <div class="side"><SectionHeading eyebrow="Inside" title="What you’ll learn" /></div>
+      <ul class="icon-list icon-list--ruled inside">
+        <li><Icon name="check" size={20} />How to be more aware</li>
+        <li><Icon name="check" size={20} />How to block</li>
+        <li><Icon name="check" size={20} />Mindset in difficult situations</li>
+        <li><Icon name="check" size={20} />Mindset training</li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title="Want to practise it for real?" href={url(nextBookingUrl('level-1'))} label="Book the 10 Week Course" />
+</BaseLayout>
+
+<style>
+  .book {
+    align-items: center;
+  }
+  .book__cover {
+    flex: 1 1 340px;
+    display: flex;
+    justify-content: center;
+  }
+  .book__copy {
+    flex: 1.3 1 480px;
+  }
+  .format {
+    flex: 1 1 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .format__price {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--c-yellow);
+  }
+  .format__price--white {
+    color: var(--c-white);
+  }
+  .side {
+    flex: 1 1 300px;
+  }
+  .inside {
+    flex: 2 1 520px;
+    font-size: 17px;
+    gap: 0;
+  }
+  .inside li:last-child {
+    border-bottom: 1px solid var(--c-rule);
+  }
+</style>

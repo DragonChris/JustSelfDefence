@@ -1,0 +1,42 @@
+---
+/**
+ * Bookwhen's own booking schedule, embedded.
+ * Bookwhen only allows its /iframe view to be framed; individual event pages open in a new tab.
+ * When the API-backed timetable is ready this can be removed or kept as a fallback.
+ */
+import { bookwhen } from '../config';
+
+interface Props {
+  title?: string;
+}
+const { title = 'Just Self Defence booking schedule on Bookwhen' } = Astro.props;
+---
+
+<div class="bookwhen">
+  <iframe
+    src={bookwhen.embedUrl}
+    title={title}
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="payment"
+  ></iframe>
+  <p class="muted small bookwhen__fallback">
+    Booking schedule not loading?
+    <a href={bookwhen.timetableUrl} target="_blank" rel="noopener">Open it on Bookwhen<span class="sr-only"> (opens in a new tab)</span></a>.
+  </p>
+</div>
+
+<style>
+  .bookwhen iframe {
+    display: block;
+    width: 100%;
+    height: min(900px, 85vh);
+    min-height: 560px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--c-white);
+  }
+  .bookwhen__fallback {
+    margin-top: 12px;
+  }
+</style>

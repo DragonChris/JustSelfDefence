@@ -1,0 +1,159 @@
+---
+import { url } from '../lib/url';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import PhaseGrid from '../components/PhaseGrid.astro';
+import Icon from '../components/Icon.astro';
+import chrisImage from '../assets/chris-renton.jpg';
+import hallOfFameImage from '../assets/hall-of-fame-certificates.jpg';
+import { credentials } from '../data/content';
+import { nextBookingUrl } from '../data/events';
+---
+
+<BaseLayout
+  title="About Chris Renton"
+  description="Meet Chris Renton, founder and instructor of Just Self Defence: teaching practical self-defence in Leeds since 2005. 2nd Dan, DBS-checked, Hall of Fame 2025 and 2026."
+>
+  <section class="section" style="padding-top: 80px; padding-bottom: 80px">
+    <div class="container row split" style="--row-gap: 56px">
+      <div class="stack split__copy">
+        <SectionHeading eyebrow="About" title="Meet Chris Renton" as="h1" />
+        <p class="lead lead--lg">
+          Founder and instructor of Just Self Defence, teaching ordinary people in Leeds to stay safe since 2005.
+        </p>
+        <div><a class="btn btn--primary" href={url(nextBookingUrl('level-1'))}>Book the 10 Week Course</a></div>
+      </div>
+      <div class="split__media">
+        <Image src={chrisImage} alt="Chris Renton, smiling, in a grey polo shirt" class="rounded-img" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container row" style="--row-gap: 56px">
+      <div class="stack story" style="--stack-gap: 20px">
+        <h2>From Leeds pubs to the training hall</h2>
+        <p class="lead" style="font-size: 18px">
+          From the early 1980s to the mid-1990s Chris ran public houses in Leeds, where real altercations were a weekly
+          event. He learned what actually works when things kick off, and what doesn’t.
+        </p>
+        <p class="muted" style="font-size: 18px">
+          He founded Just Self Defence in 2005 to teach those lessons to people who don’t want to spend years in a martial
+          arts club. The result is four clear phases: Awareness, Voice, Guard and Defence.
+        </p>
+        <p class="muted" style="font-size: 18px">
+          [One or two more sentences in Chris’s own words: why he teaches, who he most likes helping.]
+        </p>
+      </div>
+      <div class="creds">
+        <div class="card" style="--card-pad: 32px">
+          <h3 class="h3-display" style="font-size: 26px">Credentials</h3>
+          <ul class="icon-list icon-list--ruled creds__list">
+            {credentials.map((c) => <li><Icon name="check" size={20} />{c}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="container row split" style="--row-gap: 48px">
+      <div class="fame__media">
+        <Image
+          src={hallOfFameImage}
+          alt="UK Martial Arts Show Hall of Fame certificates for 2025 and 2026 awarded to Chris Renton"
+          class="rounded-img"
+        />
+      </div>
+      <div class="stack fame__copy" style="--stack-gap: 16px">
+        <SectionHeading eyebrow="Recognition" title="Hall of Fame, two years running" />
+        <p class="lead" style="font-size: 18px">
+          Inducted into the UK Martial Arts Show Hall of Fame as Top Martial Artist in 2025, and as Top Instructor in 2026.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="The method" title="The four phases" />
+      <PhaseGrid />
+    </div>
+  </section>
+
+  <section class="section bg-navy" aria-label="More information">
+    <div class="container row">
+      <a class="card card--raised link-card" href={url('/safeguarding')}>
+        <Icon name="shield" size={32} />
+        <span class="link-card__text">
+          <span class="h3-display link-card__title">Safety and safeguarding</span>
+          <span class="muted">For parents and schools</span>
+        </span>
+        <Icon name="chevronRight" size={24} color="var(--c-white)" />
+      </a>
+      <a class="card card--raised link-card" href={url('/#faq')}>
+        <Icon name="question" size={32} />
+        <span class="link-card__text">
+          <span class="h3-display link-card__title">FAQ</span>
+          <span class="muted">What to wear, fitness, age, refunds</span>
+        </span>
+        <Icon name="chevronRight" size={24} color="var(--c-white)" />
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .split {
+    align-items: center;
+  }
+  .split__copy {
+    flex: 1.2 1 460px;
+  }
+  .split__media {
+    flex: 1 1 380px;
+  }
+  .story {
+    flex: 1.4 1 480px;
+  }
+  .creds {
+    flex: 1 1 360px;
+  }
+  .creds__list {
+    margin-top: 16px;
+    gap: 0;
+    font-size: 16px;
+  }
+  .creds__list li:first-child {
+    border-top: 0;
+  }
+  .fame__media {
+    flex: 1 1 440px;
+  }
+  .fame__copy {
+    flex: 1 1 380px;
+  }
+  .link-card {
+    flex: 1 1 340px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--c-white);
+    text-decoration: none;
+    border: 2px solid transparent;
+    transition: border-color 0.15s ease;
+  }
+  .link-card:hover {
+    border-color: var(--c-yellow);
+    color: var(--c-white);
+  }
+  .link-card__text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .link-card__title {
+    font-size: 26px;
+  }
+</style>

@@ -1,0 +1,206 @@
+---
+import { stripBase, url } from '../lib/url';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import Icon from './Icon.astro';
+
+const nav = [
+  { label: 'Courses', href: '/courses', match: ['/courses', '/level-1', '/level-2', '/one-day-course'] },
+  { label: 'Organisations', href: '/organisations', match: ['/organisations', '/teens-and-schools', '/safeguarding'] },
+  { label: 'Host a course', href: '/host', match: ['/host'] },
+  { label: 'About', href: '/about', match: ['/about'] },
+  { label: 'Contact', href: '/contact', match: ['/contact', '/books'] },
+];
+
+const path = stripBase(Astro.url.pathname);
+const isCurrent = (match: string[]) => match.includes(path);
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href={url('/')} class="brand" aria-label="Just Self Defence home">
+      <Image src={logo} alt="" width={56} height={56} loading="eager" />
+      <span class="brand__name">Just Self<br />Defence</span>
+    </a>
+
+    <a href={url('/book')} class="btn btn--primary header-book-mobile">Book</a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      data-menu-toggle
+    >
+      <span class="menu-toggle__open"><Icon name="menu" color="var(--c-white)" size={26} /></span>
+      <span class="menu-toggle__close"><Icon name="close" color="var(--c-white)" size={26} /></span>
+      <span class="sr-only">Menu</span>
+    </button>
+
+    <nav id="site-nav" aria-label="Main" class="site-nav" data-menu>
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={url(item.href)} aria-current={isCurrent(item.match) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href={url('/book')} class="btn btn--primary" aria-current={path === '/book' ? 'page' : undefined}>
+        Book a class
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('is-open', open);
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 1001px)').addEventListener('change', (e) => e.matches && setOpen(false));
+  }
+</script>
+
+<style>
+  .site-header {
+    background: var(--c-black);
+    border-bottom: 1px solid var(--c-hairline);
+  }
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: var(--header-h);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    margin-right: auto;
+  }
+  .brand img {
+    width: 56px;
+    height: 56px;
+  }
+  .brand__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--c-white);
+  }
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 26px;
+  }
+  .site-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+  }
+  .site-nav ul a {
+    display: inline-block;
+    padding: 10px 4px;
+    border-bottom: 2px solid transparent;
+    color: var(--c-white);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .site-nav ul a:hover {
+    color: var(--c-yellow);
+  }
+  .site-nav ul a[aria-current='page'] {
+    color: var(--c-yellow);
+    border-bottom-color: var(--c-yellow);
+  }
+  .menu-toggle,
+  .header-book-mobile {
+    display: none;
+  }
+
+  @media (max-width: 1000px) {
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--c-hairline);
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .menu-toggle__close,
+    .menu-toggle[aria-expanded='true'] .menu-toggle__open {
+      display: none;
+    }
+    .menu-toggle[aria-expanded='true'] .menu-toggle__close {
+      display: block;
+    }
+    .header-book-mobile {
+      display: inline-flex;
+      min-height: 44px;
+      padding: 8px 20px;
+    }
+    .site-nav {
+      display: none;
+      flex-basis: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 16px;
+      padding: 8px 0 24px;
+    }
+    .site-nav.is-open {
+      display: flex;
+    }
+    .site-nav ul {
+      flex-direction: column;
+      gap: 0;
+    }
+    .site-nav ul a {
+      display: block;
+      padding: 14px 4px;
+      font-size: 18px;
+      border-bottom: 1px solid var(--c-hairline);
+    }
+    .site-nav ul a[aria-current='page'] {
+      border-bottom-color: var(--c-hairline);
+      box-shadow: inset 3px 0 0 var(--c-yellow);
+      padding-left: 14px;
+    }
+  }
+  @media (max-width: 420px) {
+    .brand img {
+      width: 44px;
+      height: 44px;
+    }
+    .brand__name {
+      font-size: 22px;
+    }
+  }
+</style>

@@ -1,0 +1,230 @@
+---
+/**
+ * The single enquiry form (replaces HubSpot's per-event forms).
+ * - Preselects "What are you interested in?" from the `interest` prop or ?interest= in the URL.
+ * - With `enquiryFormEndpoint` set, posts there and shows an inline confirmation.
+ * - Without it, opens the visitor's email app with the message filled in.
+ */
+import { enquiryFormEndpoint, site } from '../config';
+import { enquiryInterests, type EnquiryInterest } from '../data/content';
+
+interface Props {
+  title?: string;
+  interest?: EnquiryInterest;
+  /** Panel colour behind the form. */
+  surface?: 'navy' | 'black';
+  id?: string;
+}
+const { title = 'Send a message', interest, surface = 'navy', id = 'enquiry' } = Astro.props;
+const p = (name: string) => `${id}-${name}`;
+---
+
+<div class:list={['enquiry card', surface === 'black' ? 'card--black' : '']} id={id}>
+  <h3 class="h3-display">{title}</h3>
+  <form
+    class="enquiry__form"
+    action={enquiryFormEndpoint || `mailto:${site.email}`}
+    method="post"
+    enctype={enquiryFormEndpoint ? undefined : 'text/plain'}
+    data-enquiry-form
+    data-endpoint={enquiryFormEndpoint}
+    data-email={site.email}
+    novalidate
+  >
+    <div class="field">
+      <label for={p('interest')}>What are you interested in?</label>
+      <select id={p('interest')} name="interest" required data-interest>
+        <option value="" selected={!interest}>Choose one</option>
+        {enquiryInterests.map((o) => <option value={o.value} selected={o.value === interest}>{o.label}</option>)}
+      </select>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for={p('name')}>Your name</label>
+        <input id={p('name')} name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for={p('org')}>Organisation <span class="optional">(optional)</span></label>
+        <input id={p('org')} name="organisation" type="text" autocomplete="organization" />
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for={p('email')}>Email</label>
+        <input id={p('email')} name="email" type="email" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for={p('tel')}>Phone <span class="optional">(optional)</span></label>
+        <input id={p('tel')} name="phone" type="tel" autocomplete="tel" />
+      </div>
+    </div>
+    <div class="field">
+      <label for={p('msg')}>Message</label>
+      <textarea id={p('msg')} name="message" rows="4" required></textarea>
+    </div>
+    <p class="enquiry__error" role="alert" data-error hidden></p>
+    <div class="enquiry__submit">
+      <button type="submit" class="btn btn--primary">Send enquiry</button>
+      <span class="muted small">{site.replyTime}</span>
+    </div>
+  </form>
+  <div class="enquiry__done" role="status" tabindex="-1" data-done hidden>
+    <p class="h3-display">Thanks, your message is on its way.</p>
+    <p class="muted">Chris will reply to the email address you gave. Need an answer sooner? Call {site.phone.display}.</p>
+  </div>
+</div>
+
+<script>
+  const labelOf = (form: HTMLFormElement, name: string) =>
+    form.querySelector(`label[for="${(form.elements.namedItem(name) as HTMLElement)?.id}"]`)?.textContent?.trim() ?? name;
+
+  document.querySelectorAll<HTMLFormElement>('[data-enquiry-form]').forEach((form) => {
+    // Preselect from ?interest=
+    const wanted = new URLSearchParams(location.search).get('interest');
+    const select = form.querySelector<HTMLSelectElement>('[data-interest]');
+    if (wanted && select && [...select.options].some((o) => o.value === wanted)) select.value = wanted;
+
+    const error = form.querySelector<HTMLElement>('[data-error]')!;
+    const done = form.parentElement!.querySelector<HTMLElement>('[data-done]')!;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      error.hidden = true;
+
+      const fields = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[name]')];
+      fields.forEach((f) => f.removeAttribute('aria-invalid'));
+      const invalid = fields.filter((f) => !f.checkValidity());
+      if (invalid.length) {
+        invalid.forEach((f) => f.setAttribute('aria-invalid', 'true'));
+        error.textContent = `Please check: ${invalid.map((f) => labelOf(form, f.name)).join(', ')}.`;
+        error.hidden = false;
+        invalid[0].focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      const interestLabel = select?.selectedOptions[0]?.text ?? '';
+      const endpoint = form.dataset.endpoint;
+
+      if (!endpoint) {
+        const body = [
+          `Interested in: ${interestLabel}`,
+          `Name: ${data.get('name')}`,
+          `Organisation: ${data.get('organisation') || '-'}`,
+          `Email: ${data.get('email')}`,
+          `Phone: ${data.get('phone') || '-'}`,
+          '',
+          String(data.get('message')),
+        ].join('\n');
+        const subject = `Website enquiry: ${interestLabel}`;
+        location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      try {
+        data.set('interest', interestLabel);
+        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+      } catch {
+        error.textContent = `Sorry, that didn’t send. Please email ${form.dataset.email} instead.`;
+        error.hidden = false;
+        button.disabled = false;
+        button.textContent = 'Send enquiry';
+      }
+    });
+  });
+</script>
+
+<style>
+  .enquiry {
+    --card-pad: 36px;
+  }
+  @media (max-width: 520px) {
+    .enquiry {
+      --card-pad: 24px;
+    }
+  }
+  .enquiry > h3 {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+  .enquiry__form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .field-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .field-row .field {
+    flex: 1 1 200px;
+  }
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .optional {
+    font-weight: 400;
+    color: var(--c-muted);
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--c-field-border);
+    border-radius: 6px;
+    background: var(--c-white);
+    color: var(--c-ink);
+    font: inherit;
+    font-size: 16px; /* 16px stops iOS zooming on focus */
+  }
+  textarea {
+    min-height: 110px;
+    resize: vertical;
+  }
+  [aria-invalid='true'] {
+    border: 2px solid #ff8a80;
+    box-shadow: 0 0 0 2px rgba(255, 138, 128, 0.35);
+  }
+  .enquiry__error {
+    padding: 12px 14px;
+    border-radius: 6px;
+    background: rgba(255, 138, 128, 0.12);
+    border: 1px solid #ff8a80;
+    color: #ffd4cf;
+    font-size: 15px;
+  }
+  .enquiry__submit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+  .enquiry__submit .btn {
+    padding: 12px 28px;
+  }
+  .enquiry__done {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .enquiry__done[hidden] {
+    display: none;
+  }
+  .enquiry__done .h3-display {
+    font-size: 26px;
+    color: var(--c-yellow);
+  }
+</style>

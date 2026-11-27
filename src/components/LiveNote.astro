@@ -1,0 +1,29 @@
+---
+import { eventsSource } from '../data/events';
+---
+
+{
+  eventsSource === 'live' && (
+    <p class="live-note">
+      <span aria-hidden="true" />
+      Live from Bookwhen · past dates drop off automatically
+    </p>
+  )
+}
+
+<style>
+  .live-note {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--c-muted);
+  }
+  span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c-live);
+  }
+</style>

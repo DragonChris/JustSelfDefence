@@ -1,0 +1,191 @@
+---
+import { url } from '../lib/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import FactsBar from '../components/FactsBar.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Icon from '../components/Icon.astro';
+import { teenAges } from '../data/content';
+import type { Fact } from '../data/courses';
+
+const facts: Fact[] = [
+  { icon: 'users', label: 'Ages', value: teenAges },
+  { icon: 'flag', label: 'Level', value: '1 · leads to Level 2' },
+  { icon: 'clock', label: 'Length', value: '3 hours' },
+  { icon: 'group', label: 'Group size', value: 'Up to 14' },
+  { icon: 'pound', label: 'Price', value: '£35 · £10 deposit secures a place' },
+];
+const covered = [
+  ['Awareness', 'Spotting risk early and trusting your instincts, including online.'],
+  ['Voice', 'Using words and body language to stop trouble with peers or strangers.'],
+  ['Guard', 'Keeping your space and moving away from danger.'],
+  ['Defence', 'Simple, age-appropriate physical responses, and when and how to get help.'],
+];
+---
+
+<BaseLayout
+  title="Teenagers only self-defence course"
+  description={`A practical Level 1 self-defence course for teenagers aged ${teenAges}, delivered at your school, college or youth group in Leeds by a DBS-checked, insured instructor.`}
+>
+  <section class="section" style="padding-top: 56px">
+    <div class="container">
+      <Breadcrumb parent={{ label: 'Organisations', href: '/organisations' }} current="Teenagers only course" />
+      <div class="row split" style="--row-gap: 56px">
+        <div class="stack split__copy">
+          <div class="btn-row" style="gap: 8px">
+            <span class="tag">Level 1</span>
+            <span class="tag tag--green">Ages {teenAges}</span>
+          </div>
+          <h1 class="h1-course">Teenagers only self-defence course</h1>
+          <p class="lead">
+            A practical, age-appropriate Level 1 course for {teenAges.replace('–', ' to ')}-year-olds, delivered at your
+            school, college or youth group by a DBS-checked, insured instructor.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#enquiry">Enquire for your group</a>
+            <a class="btn btn--outline" href={url('/safeguarding')}>Safeguarding details</a>
+          </div>
+        </div>
+        <div class="split__media">
+          <div class="placeholder" role="img" aria-label="Photo: a teen session (with photo consent)">
+            [Photo: a teen session (with photo consent)]
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FactsBar facts={facts} minWidth={170} />
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Who books" title="Booked by your organisation" />
+      <div class="row who">
+        <div class="card who__card">
+          <Icon name="school" size={30} />
+          <h3 class="h3-display">Schools and colleges</h3>
+          <p class="muted">For a year group or class, during the school day.</p>
+        </div>
+        <div class="card who__card">
+          <Icon name="users" size={30} />
+          <h3 class="h3-display">Youth groups and clubs</h3>
+          <p class="muted">Evening or weekend sessions at your venue.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="container row" style="--row-gap: 48px">
+      <div class="covered">
+        <SectionHeading eyebrow="What’s covered" title="The four phases, for teenagers" />
+        <dl class="covered__list">
+          {
+            covered.map(([name, text]) => (
+              <div>
+                <dt class="h3-display">{name}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <div class="card card--black safety">
+        <h3 class="h3-display">Safeguarding first</h3>
+        <ul class="icon-list">
+          <li><Icon name="check" size={18} />DBS-checked</li>
+          <li><Icon name="check" size={18} />Fully insured</li>
+          <li><Icon name="check" size={18} />First-aid trained</li>
+          <li><Icon name="check" size={18} />Health and consent forms collected</li>
+          <li><Icon name="check" size={18} />Staff stay in the room</li>
+        </ul>
+        <a class="text-link" href={url('/safeguarding')}>Read the safeguarding statement <Icon name="arrowRight" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container row" style="--row-gap: 56px">
+      <div class="form-intro">
+        <SectionHeading eyebrow="Next step" title="Talk to Chris about your group">
+          <p class="muted">Share the age range, group size and rough dates. You’ll get a suggested plan and price.</p>
+        </SectionHeading>
+      </div>
+      <div class="form-wrap">
+        <EnquiryForm title="School or group enquiry" interest="teens" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .split {
+    align-items: center;
+  }
+  .split__copy {
+    flex: 1.2 1 480px;
+  }
+  .split__media {
+    flex: 1 1 380px;
+  }
+  .split__media .placeholder {
+    min-height: 400px;
+  }
+  .h1-course {
+    font-size: clamp(44px, 5.5vw, 80px);
+  }
+  .who {
+    margin-top: 40px;
+  }
+  .who__card {
+    flex: 1 1 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .who__card h3 {
+    font-size: 28px;
+  }
+  .covered {
+    flex: 1.3 1 440px;
+  }
+  .covered__list {
+    margin: 28px 0 0;
+  }
+  .covered__list > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    padding: 16px 0;
+    border-top: 1px solid var(--c-rule);
+  }
+  .covered__list dt {
+    flex: 0 0 120px;
+    font-size: 24px;
+    color: var(--c-yellow);
+  }
+  .covered__list dd {
+    flex: 1 1 240px;
+    margin: 0;
+    font-size: 17px;
+  }
+  .safety {
+    flex: 1 1 360px;
+    align-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    --card-pad: 32px;
+  }
+  .safety h3 {
+    font-size: 30px;
+  }
+  .form-intro {
+    flex: 1 1 300px;
+  }
+  .form-wrap {
+    flex: 1.6 1 520px;
+    min-width: 0;
+  }
+</style>

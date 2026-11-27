@@ -1,0 +1,46 @@
+---
+import { url } from '../lib/url';
+interface Props {
+  parent: { label: string; href: string };
+  current: string;
+}
+const { parent, current } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="breadcrumb">
+  <ol>
+    <li><a href={url(parent.href)}>{parent.label}</a></li>
+    <li aria-current="page">{current}</li>
+  </ol>
+</nav>
+
+<style>
+  .breadcrumb {
+    margin-bottom: 22px;
+    font-size: 14px;
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  li + li::before {
+    content: '/';
+    margin-right: 10px;
+    color: var(--c-muted);
+  }
+  a {
+    color: var(--c-muted);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--c-white);
+    text-decoration: underline;
+  }
+  [aria-current] {
+    font-weight: 600;
+  }
+</style>

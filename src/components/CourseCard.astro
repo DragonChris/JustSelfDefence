@@ -1,0 +1,67 @@
+---
+import { url } from '../lib/url';
+import Icon from './Icon.astro';
+import type { Course } from '../data/courses';
+import { getUpcomingEvents, nextBookingUrl } from '../data/events';
+
+interface Props {
+  course: Course;
+}
+const { course } = Astro.props;
+const hasDates = getUpcomingEvents({ tag: course.tag }).length > 0;
+---
+
+<article class="course-card card">
+  <div><span class="tag">{course.badge}</span></div>
+  <h3 class="h3-display">
+    {course.name}
+    <span>{course.level}</span>
+  </h3>
+  <p>{course.summary}</p>
+  <ul class="icon-list">
+    {course.highlights.map((h) => <li><Icon name="check" size={18} />{h}</li>)}
+  </ul>
+  <div class="btn-row">
+    {
+      hasDates ? (
+        <a class="btn btn--primary" href={url(nextBookingUrl(course.tag))}>Book a place</a>
+      ) : (
+        <a class="btn btn--primary" href={url(`/book?course=${course.tag}`)}>See dates</a>
+      )
+    }
+    <a class="text-link text-link--white" href={url(`/${course.slug}`)}>
+      Course details<span class="sr-only">: {course.fullName}</span>
+    </a>
+  </div>
+</article>
+
+<style>
+  .course-card {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    --card-pad: 32px;
+  }
+  h3 {
+    font-size: 38px;
+  }
+  h3 span {
+    display: block;
+    font-size: 0.6em;
+    color: var(--c-yellow);
+    letter-spacing: 0.04em;
+  }
+  p {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+  .icon-list {
+    font-size: 16px;
+    color: var(--c-muted);
+  }
+  .btn-row {
+    margin-top: auto;
+    gap: 20px;
+  }
+</style>

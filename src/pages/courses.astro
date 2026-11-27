@@ -1,0 +1,458 @@
+---
+import { url } from '../lib/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import PathwayCards from '../components/PathwayCards.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { courses } from '../data/courses';
+import { agenda, details, type Cell } from '../data/agenda';
+import { dateParts, getUpcomingEvents, nextBookingUrl } from '../data/events';
+
+const level1 = courses.find((c) => c.slug === 'level-1')!;
+const columns = courses.map((c) => {
+  const next = getUpcomingEvents({ tag: c.tag, limit: 1 })[0];
+  return {
+    course: c,
+    popular: c.slug === 'level-1',
+    meta: c.slug === 'one-day-course' ? '4 hrs in one day' : '1 hr a week × 10',
+    price: c.slug === 'level-1' ? '£80' : c.price,
+    next: next ? dateParts(next.start).short : '[Date]',
+    href: nextBookingUrl(c.tag),
+  };
+});
+const nextDateRow = { label: 'Next date', cells: columns.map((c) => c.next) as [Cell, Cell, Cell] };
+const sessionLike = (v: string) => /^(Sessions?|Hour) /.test(v);
+---
+
+<BaseLayout
+  title="Courses"
+  description="Compare Just Self Defence courses in Leeds: the 10 Week Course and one-day Essentials Course (Level 1), and the 10 Week Level 2 course. See what each session covers."
+>
+  <section class="section" style="padding-top: 80px; padding-bottom: 80px">
+    <div class="container row hero" style="--row-gap: 40px">
+      <div class="hero__copy">
+        <SectionHeading eyebrow="Courses" title="Self-defence courses in Leeds" as="h1">
+          <p class="lead" style="max-width: 620px">
+            Three public courses, all at Swillington Village Hall. Start with either Level 1 course, then move on to Level 2.
+          </p>
+        </SectionHeading>
+      </div>
+      <aside class="card card--green hero__help" aria-label="Help choosing">
+        <span class="hero__help-title">Not sure where to start?</span>
+        <span>Most beginners choose the 10 Week Course. Short on time? Try the Essentials Course.</span>
+        <div><a class="btn btn--primary" href={url(nextBookingUrl('level-1'))}>Book the 10 Week Course</a></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="container">
+      <SectionHeading eyebrow="Your path" title="How the courses fit together" />
+      <div class="path">
+        <div class="path__l1">
+          <a class="path__card" href={url('/level-1')}>
+            <span class="path__level">Level 1 · choose one</span>
+            <span class="path__name">10 Week Course</span>
+            <span class="path__meta">1 hr a week for 10 weeks</span>
+          </a>
+          <div class="path__or" aria-hidden="true">or</div>
+          <a class="path__card" href={url('/one-day-course')}>
+            <span class="path__level">Level 1 · choose one</span>
+            <span class="path__name">Essentials Course</span>
+            <span class="path__meta">4 hours in one day</span>
+          </a>
+        </div>
+        <div class="path__arrow" aria-hidden="true"><Icon name="arrowRight" size={40} /></div>
+        <div class="path__l2">
+          <a class="path__card" href={url('/level-2')}>
+            <span class="path__level">Level 2</span>
+            <span class="path__name">10 Week Course</span>
+            <span class="path__meta">
+              Open to anyone who has completed any Level 1 course, including the Teenagers only course
+            </span>
+          </a>
+        </div>
+      </div>
+      <p class="muted catchup">
+        <Icon name="repeat" size={20} />
+        Missed a week? Join a catch-up session to cover what you missed. Available on both 10 Week Courses.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="compare">
+    <div class="container">
+      <div class="compare-head">
+        <SectionHeading eyebrow="Compare" title="What you learn, session by session" id="compare">
+          <p class="muted" style="max-width: 640px">
+            Every public course against the same agenda, so you can see which session covers each skill before you book.
+          </p>
+        </SectionHeading>
+        <span class="tag">Example agenda: replace with Chris’s real one</span>
+      </div>
+
+      <ul class="legend" aria-label="Key">
+        <li><span class="pill">Session 3</span> taught in that session</li>
+        <li><span class="pill">Hour 2</span> taught in that hour</li>
+        <li><span class="mint">Practised</span> revisited from Level 1</li>
+        <li><span class="muted">Intro</span> touched on briefly</li>
+        <li><span class="dash" aria-hidden="true">–</span> not covered</li>
+      </ul>
+
+      <div class="table-scroll" role="region" aria-labelledby="compare" tabindex="0">
+        <table class="compare">
+          <caption class="sr-only">Course agenda compared across the three public courses</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="compare__corner"><span class="label">Agenda</span></th>
+              {
+                columns.map((col) => (
+                  <th scope="col" class:list={['compare__col', col.popular && 'is-popular']}>
+                    <div class="colhead">
+                      {col.popular ? <div class="colhead__flag">Most popular</div> : <div class="colhead__spacer" />}
+                      <div class="colhead__name">{col.course.name}</div>
+                      <div class="colhead__level">{col.course.level}</div>
+                      <div class="colhead__meta">{col.meta}</div>
+                      <div class="colhead__price">{col.price}</div>
+                      <a class="btn btn--primary btn--sm" href={url(col.href)}>
+                        Book<span class="sr-only"> {col.course.fullName}</span>
+                      </a>
+                    </div>
+                  </th>
+                ))
+              }
+            </tr>
+          </thead>
+          {
+            [...agenda, { title: 'The details', rows: [...details.slice(0, 4), nextDateRow, ...details.slice(4)] }].map(
+              (group) => (
+                <tbody>
+                  <tr class="compare__group">
+                    <th scope="colgroup" colspan="4">{group.title}</th>
+                  </tr>
+                  {group.rows.map((row) => (
+                    <tr>
+                      <th scope="row">{row.label}</th>
+                      {row.cells.map((cell, i) => (
+                        <td class:list={[i === 0 && 'is-popular']}>
+                          {cell === null ? (
+                            <>
+                              <span class="dash" aria-hidden="true">–</span>
+                              <span class="sr-only">Not covered</span>
+                            </>
+                          ) : cell === 'yes' ? (
+                            <span class="yes">
+                              <Icon name="check" size={18} />
+                              Yes
+                            </span>
+                          ) : cell === 'Practised' ? (
+                            <span class="mint">Practised</span>
+                          ) : cell === 'Intro' ? (
+                            <span class="muted">Intro</span>
+                          ) : sessionLike(cell) ? (
+                            <span class:list={['pill', i === 0 && 'pill--yellow']}>{cell}</span>
+                          ) : (
+                            <span class="plain">{cell}</span>
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              )
+            )
+          }
+          <tfoot>
+            <tr>
+              <td></td>
+              {
+                columns.map((col) => (
+                  <td>
+                    <a class="btn btn--primary btn--sm" href={url(col.href)}>
+                      Book<span class="sr-only"> {col.course.fullName}</span>
+                    </a>
+                  </td>
+                ))
+              }
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="muted small scroll-hint">Scroll sideways to see all three courses.</p>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Not sure? Start with the 10 Week Course."
+    text="A £10 deposit secures your place. Missed a week? Join a catch-up session to cover what you missed."
+    href={url(nextBookingUrl(level1.tag))}
+    label="Book the 10 Week Course"
+  />
+
+  <section class="section">
+    <div class="container"><PathwayCards /></div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    align-items: center;
+  }
+  .hero__copy {
+    flex: 1 1 520px;
+  }
+  .hero__help {
+    flex: 0 1 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .hero__help-title {
+    color: var(--c-yellow);
+    font-weight: 700;
+  }
+
+  .path {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+  .path__l1 {
+    flex: 1.3 1 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .path__l2 {
+    flex: 1 1 300px;
+    display: flex;
+  }
+  .path__card {
+    flex: 1;
+    display: block;
+    padding: 24px;
+    border-radius: var(--radius);
+    background: var(--c-navy-raised);
+    color: var(--c-white);
+    text-decoration: none;
+    border: 2px solid transparent;
+    transition: border-color 0.15s ease;
+  }
+  .path__card:hover {
+    border-color: var(--c-yellow);
+    color: var(--c-white);
+  }
+  .path__level {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-yellow);
+  }
+  .path__name {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+  .path__meta {
+    display: block;
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--c-muted);
+  }
+  .path__or {
+    text-align: center;
+    font-weight: 700;
+    color: var(--c-muted);
+  }
+  .path__arrow {
+    flex: none;
+  }
+  @media (max-width: 760px) {
+    .path__arrow {
+      flex-basis: 100%;
+      display: flex;
+      justify-content: center;
+      transform: rotate(90deg);
+    }
+  }
+  .catchup {
+    margin-top: 28px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 16px;
+  }
+
+  .compare-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .legend {
+    list-style: none;
+    margin: 28px 0 24px;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    font-size: 15px;
+    color: var(--c-muted);
+  }
+  .legend li {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .legend .pill {
+    font-size: 13px;
+    padding: 2px 10px;
+  }
+  .mint {
+    color: var(--c-mint);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .dash {
+    color: var(--c-faint);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .table-scroll {
+    /* containing block for the sr-only labels, so they're clipped with the table */
+    position: relative;
+    overflow-x: auto;
+    border-radius: var(--radius);
+  }
+  .compare {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  .compare__corner {
+    vertical-align: bottom;
+    padding: 0 16px 18px 0;
+    border-bottom: 2px solid var(--c-yellow);
+  }
+  .compare__col {
+    width: 22%;
+    vertical-align: bottom;
+    padding: 0 8px 18px;
+    border-bottom: 2px solid var(--c-yellow);
+    font-weight: 400;
+    text-align: center;
+  }
+  .colhead {
+    border-radius: 8px;
+    padding-bottom: 16px;
+  }
+  .is-popular .colhead {
+    background: var(--c-navy);
+    border: 1px solid var(--c-yellow);
+  }
+  .colhead__flag,
+  .colhead__spacer {
+    height: 28px;
+    margin: -1px -1px 10px;
+  }
+  .colhead__flag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px 8px 0 0;
+    background: var(--c-yellow);
+    color: var(--c-black);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .colhead__name {
+    padding: 0 8px;
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .colhead__level {
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-yellow);
+  }
+  .colhead__meta {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--c-muted);
+  }
+  .colhead__price {
+    margin: 8px 0 12px;
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 700;
+  }
+  .compare__group th {
+    padding: 30px 0 10px;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--c-yellow);
+    text-align: left;
+  }
+  tbody tr:not(.compare__group) th {
+    padding: 14px 16px 14px 0;
+    font-size: 16px;
+    font-weight: 500;
+    border-bottom: 1px solid var(--c-hairline);
+  }
+  tbody td {
+    padding: 14px 10px;
+    text-align: center;
+    border-bottom: 1px solid var(--c-hairline);
+  }
+  tbody td.is-popular {
+    background: rgba(225, 195, 64, 0.08);
+  }
+  .plain {
+    font-size: 15px;
+  }
+  .yes {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  tfoot td {
+    padding: 24px 8px 0;
+    text-align: center;
+  }
+  .scroll-hint {
+    display: none;
+    margin-top: 10px;
+  }
+  @media (max-width: 860px) {
+    .scroll-hint {
+      display: block;
+    }
+  }
+</style>

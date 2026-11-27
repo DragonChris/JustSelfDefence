@@ -1,0 +1,43 @@
+---
+import { url } from '../lib/url';
+/** "For organisations" + "Host a course" pair, used on Home and Courses. */
+import Icon from './Icon.astro';
+import { teenAges } from '../data/content';
+---
+
+<div class="row pathways">
+  <article class="card card--green pathway">
+    <Icon name="school" size={32} color="var(--c-white)" />
+    <h3 class="h3-display">For organisations</h3>
+    <p class="on-green">A Teenagers only course for ages {teenAges}, or a bespoke course built around the time you have.</p>
+    <div><a class="btn btn--light" href={url('/organisations')}>See options</a></div>
+  </article>
+  <article class="card pathway">
+    <Icon name="home" size={32} />
+    <h3 class="h3-display">Host a course</h3>
+    <p class="muted">
+      Anyone can run a Just Self Defence course in their area. Build an income or raise funds; we deliver the training.
+    </p>
+    <div><a class="btn btn--outline" href={url('/host')}>How hosting works</a></div>
+  </article>
+</div>
+
+<style>
+  .pathway {
+    flex: 1 1 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    --card-pad: 36px;
+  }
+  h3 {
+    font-size: 32px;
+  }
+  .on-green {
+    color: var(--c-muted-on-green);
+  }
+  .pathway div {
+    margin-top: auto;
+    padding-top: 6px;
+  }
+</style>

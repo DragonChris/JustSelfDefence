@@ -1,0 +1,260 @@
+---
+import { url } from '../lib/url';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import UpcomingDates from '../components/UpcomingDates.astro';
+import CourseCard from '../components/CourseCard.astro';
+import PhaseGrid from '../components/PhaseGrid.astro';
+import PathwayCards from '../components/PathwayCards.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import heroImage from '../assets/hero-students.jpg';
+import chrisImage from '../assets/chris-renton.jpg';
+import { courses } from '../data/courses';
+import { homeFaqs, trustStats } from '../data/content';
+import { dateParts, getUpcomingEvents, nextBookingUrl } from '../data/events';
+import { site } from '../config';
+
+const nextLevel1 = getUpcomingEvents({ tag: 'level-1', limit: 1 })[0];
+const bookLevel1 = nextBookingUrl('level-1');
+---
+
+<BaseLayout
+  title="Home"
+  description="Practical self-defence classes in Leeds for complete beginners. No experience or fitness needed. 10 week and one-day courses at Swillington Village Hall."
+>
+  <section class="hero">
+    <Image
+      src={heroImage}
+      alt="A smiling mixed group of Just Self Defence students outdoors in autumn"
+      class="hero__img"
+      widths={[640, 1024, 1400]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <div class="stack hero__copy" style="--stack-gap: 26px">
+        <div>
+          <p class="eyebrow">Leeds · Swillington</p>
+          <h1>Practical self-defence classes in Leeds</h1>
+        </div>
+        <p class="lead lead--lg">
+          For beginners. No experience or fitness needed. Better awareness, more confidence, and the skills to avoid
+          becoming a victim.
+        </p>
+        <p class="muted">You don’t need to spend years learning Just Self Defence.</p>
+        <div class="btn-row" style="gap: 14px">
+          <a class="btn btn--primary btn--lg" href={url(bookLevel1)}>Book the 10 Week Course</a>
+          <a class="btn btn--outline btn--lg" href={url('/courses')}>Compare courses</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <UpcomingDates />
+    </div>
+  </section>
+
+  <section class="section section--tight bg-green" aria-label="Why Just Self Defence">
+    <div class="container">
+      <ul class="stats">
+        {
+          trustStats.map((s) => (
+            <li>
+              <span class="stats__value">{s.value}</span>
+              <span class="stats__label">{s.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Where to start" title="Which course is right for me?" />
+      <div class="row course-grid">
+        {courses.map((course) => <CourseCard course={course} />)}
+      </div>
+      <p class="muted catchup">
+        <Icon name="repeat" size={20} />
+        Missed a week? Join a catch-up session to cover what you missed.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="container">
+      <div class="method-head">
+        <SectionHeading eyebrow="The method" title="Four phases of Just Self Defence" />
+        <p class="muted">Every course page says which phases it covers, so you always know what you’ll learn.</p>
+      </div>
+      <PhaseGrid />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <PathwayCards />
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="container row instructor" style="--row-gap: 56px">
+      <div class="instructor__img">
+        <Image src={chrisImage} alt="Chris Renton, founder and instructor of Just Self Defence" class="rounded-img" />
+      </div>
+      <div class="stack instructor__copy">
+        <SectionHeading eyebrow="Meet your instructor" title="Chris Renton" />
+        <p class="lead" style="font-size: 18px">
+          Chris spent 12 years running pubs in Leeds in the 1980s and 90s, where real confrontations were a weekly
+          event. That’s why everything he teaches is simple, practical and built for real life.
+        </p>
+        <p class="muted" style="font-size: 16px">
+          2nd Dan self-defence instructor · 1st Dan Chen Sao Kung Fu · Qualified personal trainer · Life member of the
+          Self Defence Federation
+        </p>
+        <div><a class="btn btn--outline" href={url('/about')}>Read Chris’s story</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container row" style="--row-gap: 48px">
+      <div class="faq-intro">
+        <SectionHeading eyebrow="Before you book" title="Questions people ask">
+          <p class="muted">
+            Anything else? <a href={`mailto:${site.email}`}>Email Chris</a> and he’ll get back to you.
+          </p>
+        </SectionHeading>
+      </div>
+      <div class="faq-list">
+        <FaqList items={homeFaqs} />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Secure your place for a £10 deposit"
+    text={nextLevel1
+      ? `The next 10 Week Course (Level 1) starts ${dateParts(nextLevel1.start).long} in Swillington.`
+      : 'New 10 Week Course (Level 1) dates are added regularly.'}
+    href={url(bookLevel1)}
+    label="Book the 10 Week Course"
+  />
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--c-black);
+  }
+  .hero :global(.hero__img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 35%;
+  }
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.8) 48%, rgba(0, 0, 0, 0.15) 100%);
+  }
+  .hero__inner {
+    position: relative;
+    padding-top: 112px;
+    padding-bottom: 112px;
+  }
+  .hero__copy {
+    max-width: 660px;
+  }
+  .hero h1 {
+    font-size: clamp(48px, 7vw, 92px);
+  }
+  @media (max-width: 720px) {
+    .hero__inner {
+      padding-top: 64px;
+      padding-bottom: 72px;
+    }
+    .hero__shade {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.88) 100%);
+    }
+  }
+
+  .stats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .stats li {
+    flex: 1 1 160px;
+    padding: 8px 12px;
+    text-align: center;
+  }
+  .stats__value {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .stats__label {
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--c-muted-on-green);
+  }
+
+  .course-grid {
+    margin-top: 40px;
+  }
+  .catchup {
+    margin-top: 28px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 16px;
+  }
+
+  .method-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .method-head > p {
+    max-width: 420px;
+  }
+
+  .instructor {
+    align-items: center;
+  }
+  .instructor__img {
+    flex: 1 1 360px;
+  }
+  .instructor__copy {
+    flex: 1.2 1 420px;
+  }
+
+  .faq-intro {
+    flex: 1 1 300px;
+  }
+  .faq-list {
+    flex: 2 1 520px;
+  }
+</style>

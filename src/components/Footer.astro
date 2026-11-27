@@ -1,0 +1,145 @@
+---
+import { url } from '../lib/url';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { site, venue } from '../config';
+
+const columns = [
+  {
+    title: 'Venue',
+    links: [
+      { label: venue.name, href: '/book#venue' },
+      { label: venue.shortAddress, href: venue.directionsUrl, external: true },
+      { label: 'Parking and directions', href: '/book#venue' },
+    ],
+  },
+  {
+    title: 'Courses',
+    links: [
+      { label: '10 Week Course · Level 1', href: '/level-1' },
+      { label: 'Essentials Course · Level 1', href: '/one-day-course' },
+      { label: '10 Week Course · Level 2', href: '/level-2' },
+      { label: 'For organisations', href: '/organisations' },
+      { label: 'Host a course', href: '/host' },
+    ],
+  },
+  {
+    title: 'Contact',
+    links: [
+      { label: site.email, href: `mailto:${site.email}` },
+      { label: site.phone.display, href: site.phone.href },
+      ...(site.facebookUrl ? [{ label: 'Facebook', href: site.facebookUrl, external: true }] : []),
+      { label: 'Contact form', href: '/contact#enquiry' },
+      { label: 'The ebook', href: '/books' },
+    ],
+  },
+  {
+    title: 'Policies',
+    links: [
+      { label: 'Privacy policy', href: '/safeguarding#policies' },
+      { label: 'Booking terms', href: '/safeguarding#policies' },
+      { label: 'Refunds', href: '/safeguarding#policies' },
+      { label: 'Safeguarding', href: '/safeguarding' },
+    ],
+  },
+];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand stack" style="--stack-gap: 14px">
+        <Image src={logo} alt="Just Self Defence logo" width={72} height={72} />
+        <p class="muted">{site.tagline}</p>
+        <div><a href={url('/book')} class="btn btn--primary">Book a class</a></div>
+      </div>
+      {
+        columns.map((col) => (
+          <div class="site-footer__col">
+            <h2>{col.title}</h2>
+            <ul>
+              {col.links.map((l) => (
+                <li>
+                  <a href={url(l.href)} {...('external' in l && l.external ? { target: '_blank', rel: 'noopener' } : {})}>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+    <div class="site-footer__base">
+      <span>© {new Date().getFullYear()} Just Self Defence · Leeds, West Yorkshire</span>
+      <span>{site.memberships}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--c-hairline);
+    padding: 64px 0 28px;
+  }
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(4, 1fr);
+    gap: 40px 32px;
+  }
+  @media (max-width: 1000px) {
+    .site-footer__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .site-footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 480px) {
+    .site-footer__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .site-footer__brand img {
+    width: 72px;
+    height: 72px;
+  }
+  .site-footer__brand p {
+    font-size: 15px;
+    max-width: 300px;
+  }
+  h2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  ul a {
+    color: var(--c-muted);
+    font-size: 15px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  ul a:hover {
+    color: var(--c-white);
+    text-decoration: underline;
+  }
+  .site-footer__base {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--c-hairline);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--c-muted);
+    font-size: 13px;
+  }
+</style>

@@ -1,0 +1,139 @@
+---
+import { url } from '../lib/url';
+/**
+ * "Book your place" block: the next dates as cards, with an honest empty state.
+ * Pass `tag` to show one course; omit for the next dates of any kind.
+ */
+import Icon from './Icon.astro';
+import EventCard from './EventCard.astro';
+import LiveNote from './LiveNote.astro';
+import HidePastEvents from './HidePastEvents.astro';
+import SectionHeading from './SectionHeading.astro';
+import { getUpcomingEvents } from '../data/events';
+import type { CourseSlug } from '../data/courses';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  tag?: CourseSlug;
+  limit?: number;
+  /** Shown top-right instead of the "See all dates" link. */
+  aside?: string;
+  /** Extra tile after the dates (e.g. a cross-link to another course). */
+  extra?: { title: string; text: string; href: string; label: string };
+}
+
+const { eyebrow = 'Next dates', title = 'Book your place', tag, limit = 3, aside, extra } = Astro.props;
+const events = getUpcomingEvents({ tag, limit });
+const notify = {
+  title: 'No date that suits?',
+  text: 'Leave your email and we’ll tell you as soon as new dates go live.',
+  href: '/contact?interest=dates#enquiry',
+  label: 'Get notified',
+};
+const tile = extra ?? (events.length < limit ? notify : undefined);
+---
+
+<div class="upcoming" data-events-wrap data-empty={events.length === 0 ? '' : undefined}>
+  <div class="upcoming__head">
+    <SectionHeading eyebrow={eyebrow} title={title} />
+    {
+      aside ? (
+        <span class="muted upcoming__aside">{aside}</span>
+      ) : (
+        <a href={url('/book')} class="text-link">
+          See all dates <Icon name="arrowRight" size={18} />
+        </a>
+      )
+    }
+  </div>
+
+  <ul class="upcoming__list" data-events>
+    {events.map((event) => <EventCard event={event} />)}
+    {
+      tile && (
+        <li class="upcoming__tile card card--dashed">
+          <strong>{tile.title}</strong>
+          <span class="muted">{tile.text}</span>
+          <div>
+            <a href={url(tile.href)} class="btn btn--outline">
+              {tile.label}
+            </a>
+          </div>
+        </li>
+      )
+    }
+  </ul>
+
+  <div class="upcoming__empty card card--dashed" role="status">
+    <Icon name="calendar" size={28} />
+    <div>
+      <h3>No dates scheduled right now</h3>
+      <p class="muted">
+        New dates are added regularly. Tell us you’re interested and we’ll let you know first.
+        {extra && <> {extra.text}</>}
+      </p>
+    </div>
+    <div class="btn-row">
+      <a href={url('/contact?interest=dates#enquiry')} class="btn btn--outline">Get notified</a>
+      {extra && <a href={url(extra.href)} class="text-link">{extra.label} <Icon name="arrowRight" size={18} /></a>}
+    </div>
+  </div>
+
+  <LiveNote />
+</div>
+<HidePastEvents />
+
+<style>
+  .upcoming__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .upcoming__aside {
+    font-weight: 600;
+  }
+  .upcoming__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .upcoming__tile {
+    flex: 1 1 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    --card-pad: 24px;
+  }
+  .upcoming__tile strong {
+    font-size: 18px;
+  }
+  .upcoming__tile div {
+    margin-top: auto;
+  }
+  .upcoming__empty {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+  }
+  .upcoming__empty > div {
+    flex: 1 1 320px;
+  }
+  .upcoming__empty h3 {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  [data-empty] .upcoming__list {
+    display: none;
+  }
+  [data-empty] .upcoming__empty {
+    display: flex;
+  }
+</style>

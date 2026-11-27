@@ -1,0 +1,326 @@
+---
+import { url } from '../lib/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import EventCard from '../components/EventCard.astro';
+import LiveNote from '../components/LiveNote.astro';
+import HidePastEvents from '../components/HidePastEvents.astro';
+import BookwhenEmbed from '../components/BookwhenEmbed.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { courses } from '../data/courses';
+import { dateParts, getUpcomingEvents } from '../data/events';
+import { venue } from '../config';
+
+const events = getUpcomingEvents();
+const months = new Map<string, typeof events>();
+for (const e of events) {
+  const key = dateParts(e.start).monthYear;
+  months.set(key, [...(months.get(key) ?? []), e]);
+}
+---
+
+<BaseLayout
+  title="Book a course"
+  description="Book a Just Self Defence course in Leeds. See every upcoming date at Swillington Village Hall and secure your place online."
+>
+  <section class="section" style="padding-top: 72px; padding-bottom: 48px">
+    <div class="container">
+      <SectionHeading eyebrow="Book" title="Book a course" as="h1" />
+      <ul class="icon-list icon-list--inline promises">
+        <li><Icon name="check" size={18} />No fitness needed</li>
+        <li><Icon name="check" size={18} />Come alone or with a friend</li>
+        <li><Icon name="check" size={18} />£10 deposit secures a 10 Week Course place</li>
+        <li><Icon name="check" size={18} />Full refund if we cancel</li>
+      </ul>
+      <div class="filter">
+        <label for="bk-course">Course</label>
+        <select id="bk-course" data-course-filter aria-controls="timetable">
+          <option value="">All courses</option>
+          {courses.map((c) => <option value={c.tag}>{c.fullName}</option>)}
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush-top" aria-label="Upcoming dates">
+    <div class="container" data-events-wrap data-empty={events.length === 0 ? '' : undefined}>
+      <div id="timetable" data-events>
+        {
+          [...months].map(([month, list]) => (
+            <div class="month" data-month>
+              <h2 class="month__title">{month}</h2>
+              <ul class="month__list">
+                {list.map((e) => (
+                  <EventCard event={e} variant="row" />
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+
+      <p class="filter-empty card card--dashed" role="status" data-filter-empty hidden>
+        No dates for this course right now. <a href={url('/contact?interest=dates#enquiry')}>Get notified</a> when new dates go
+        live, or <button type="button" class="link-button" data-filter-reset>show all courses</button>.
+      </p>
+
+      <div class="notify card card--dashed">
+        <div>
+          <h3>No date that suits?</h3>
+          <p class="muted">
+            Leave your email and we’ll tell you as soon as new dates go live. Missed a week? Join a catch-up session to
+            cover what you missed.
+          </p>
+        </div>
+        <a class="btn btn--outline" href={url('/contact?interest=dates#enquiry')}>Get notified</a>
+      </div>
+      <LiveNote />
+    </div>
+  </section>
+  <HidePastEvents />
+
+  <section class="section section--flush-top" aria-labelledby="schedule-title">
+    <div class="container">
+      <details class="schedule" id="schedule" open>
+        <summary>
+          <span>
+            <span class="eyebrow">Live from Bookwhen</span>
+            <span id="schedule-title" class="schedule__title">Full timetable and booking</span>
+            <span class="muted small schedule__sub">Always up to date. Pick a date, choose a ticket and pay securely.</span>
+          </span>
+          <Icon name="chevronDown" color="var(--c-white)" size={24} class="schedule__chev" />
+        </summary>
+        <div class="schedule__body">
+          <BookwhenEmbed />
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section bg-navy" id="venue">
+    <div class="container row" style="--row-gap: 48px">
+      <div class="venue__copy">
+        <SectionHeading eyebrow="Where we train" title={venue.name}>
+          <p class="muted">All public courses run here. Courses for organisations run at your own venue.</p>
+        </SectionHeading>
+        <dl class="venue__list">
+          <div>
+            <Icon name="pin" size={22} />
+            <div><dt class="label">Address</dt><dd>{venue.address}</dd></div>
+          </div>
+          <div>
+            <Icon name="home" size={22} />
+            <div><dt class="label">Room</dt><dd>{venue.room}</dd></div>
+          </div>
+          <div>
+            <Icon name="shield" size={22} />
+            <div><dt class="label">Parking</dt><dd>{venue.parking}</dd></div>
+          </div>
+        </dl>
+        <a class="text-link" href={venue.directionsUrl} target="_blank" rel="noopener">
+          Get directions <Icon name="external" size={18} /><span class="sr-only"> (opens Google Maps in a new tab)</span>
+        </a>
+      </div>
+      <div class="venue__map">
+        <div class="placeholder" role="img" aria-label={`Map: ${venue.name}`}>[Map: {venue.name}]</div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Booking for a school or group?"
+    text="We’ll bring a Teenagers only or bespoke course to your venue."
+    href={url('/organisations#enquiry')}
+    label="Organisation enquiry"
+  />
+</BaseLayout>
+
+<script>
+  const select = document.querySelector<HTMLSelectElement>('[data-course-filter]');
+  const empty = document.querySelector<HTMLElement>('[data-filter-empty]');
+  const apply = (tag: string) => {
+    let shown = 0;
+    document.querySelectorAll<HTMLElement>('[data-month]').forEach((month) => {
+      let inMonth = 0;
+      month.querySelectorAll<HTMLElement>('[data-tag]').forEach((row) => {
+        const match = !tag || row.dataset.tag === tag;
+        row.hidden = !match;
+        if (match) inMonth++;
+      });
+      month.hidden = inMonth === 0;
+      shown += inMonth;
+    });
+    if (empty) empty.hidden = shown > 0 || !document.querySelector('[data-tag]');
+    const url = new URL(location.href);
+    tag ? url.searchParams.set('course', tag) : url.searchParams.delete('course');
+    history.replaceState(null, '', url);
+  };
+  if (select) {
+    const initial = new URLSearchParams(location.search).get('course') ?? '';
+    if ([...select.options].some((o) => o.value === initial)) select.value = initial;
+    apply(select.value);
+    select.addEventListener('change', () => apply(select.value));
+    document.querySelector('[data-filter-reset]')?.addEventListener('click', () => {
+      select.value = '';
+      apply('');
+      select.focus();
+    });
+  }
+</script>
+
+<style>
+  .promises {
+    margin-top: 24px;
+  }
+  .filter {
+    margin-top: 32px;
+    max-width: 360px;
+  }
+  .filter label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .filter select {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 1px solid var(--c-field-border);
+    border-radius: 6px;
+    background: var(--c-white);
+    color: var(--c-ink);
+    font: inherit;
+    font-size: 16px;
+  }
+  .month__title {
+    margin: 40px 0 16px;
+    font-size: 32px;
+    letter-spacing: 0.02em;
+  }
+  .month:first-child .month__title {
+    margin-top: 0;
+  }
+  .month__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .month[hidden],
+  .month__list [hidden] {
+    display: none;
+  }
+  .filter-empty {
+    margin-top: 0;
+    --card-pad: 24px;
+  }
+  .link-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--c-yellow);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .notify {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    --card-pad: 24px;
+  }
+  .notify > div {
+    flex: 1 1 420px;
+  }
+  .notify h3 {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  [data-empty] [data-events] {
+    display: none;
+  }
+
+  .schedule {
+    border: 1px solid var(--c-rule);
+    border-radius: var(--radius);
+    background: var(--c-navy);
+  }
+  .schedule summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px;
+  }
+  .schedule summary::-webkit-details-marker {
+    display: none;
+  }
+  .schedule .eyebrow {
+    display: block;
+    margin-bottom: 4px;
+  }
+  .schedule__title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .schedule__sub {
+    display: block;
+    margin-top: 4px;
+  }
+  .schedule :global(.schedule__chev) {
+    transition: transform 0.2s ease;
+  }
+  .schedule[open] :global(.schedule__chev) {
+    transform: rotate(180deg);
+  }
+  .schedule__body {
+    padding: 0 24px 24px;
+  }
+  @media (max-width: 520px) {
+    .schedule summary,
+    .schedule__body {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+  }
+
+  .venue__copy {
+    flex: 1 1 360px;
+  }
+  .venue__map {
+    flex: 1.3 1 440px;
+  }
+  .venue__map .placeholder {
+    height: 100%;
+    min-height: 320px;
+  }
+  .venue__list {
+    margin: 24px 0 12px;
+  }
+  .venue__list > div {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-top: 1px solid var(--c-rule);
+  }
+  .venue__list > div:last-child {
+    border-bottom: 1px solid var(--c-rule);
+  }
+  .venue__list dd {
+    margin: 0;
+    font-weight: 600;
+  }
+</style>

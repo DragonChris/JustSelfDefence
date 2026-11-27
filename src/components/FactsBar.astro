@@ -1,0 +1,53 @@
+---
+/** Green strip of key facts under a course hero. */
+import Icon from './Icon.astro';
+import type { Fact } from '../data/courses';
+
+interface Props {
+  facts: Fact[];
+  minWidth?: number;
+}
+const { facts, minWidth = 220 } = Astro.props;
+---
+
+<section class="section section--tight bg-green" aria-label="Course details">
+  <div class="container">
+    <dl class="facts" style={`--fact-min: ${minWidth}px`}>
+      {
+        facts.map((f) => (
+          <div class="fact">
+            <Icon name={f.icon} size={22} />
+            <div>
+              <dt class="label">{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .facts {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px 32px;
+  }
+  .fact {
+    flex: 1 1 var(--fact-min);
+    min-width: 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .label {
+    color: var(--c-muted-on-green);
+  }
+  dd {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+</style>
