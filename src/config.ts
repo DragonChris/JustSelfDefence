@@ -35,6 +35,14 @@ export const bookwhen = {
   timetableUrl: 'https://bookwhen.com/justselfdefence',
   embedUrl: 'https://bookwhen.com/justselfdefence/iframe',
   eventUrl: (eventId: string) => `https://bookwhen.com/justselfdefence/e/${eventId}`,
+  /**
+   * Optional: URL of the places Worker (see worker/README.md). When set, place counts on the
+   * site refresh in the visitor's browser every few minutes instead of only at each rebuild.
+   * e.g. 'https://jsd-places.<your-subdomain>.workers.dev'
+   */
+  livePlacesUrl: '',
+  /** At or below this many places, the card says "Only N places left". */
+  lowPlaces: 4,
 } as const;
 
 /**

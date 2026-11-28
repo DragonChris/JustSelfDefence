@@ -2,9 +2,11 @@
 /**
  * One bookable date. `card` = tile (home, course pages); `row` = timetable row (Book page).
  * `data-start` lets the hide-past-dates script remove it if the site isn't rebuilt in time.
+ * `data-places` lets LivePlaces refresh the place count in the browser.
  */
 import Icon from './Icon.astro';
-import { dateParts, type BookwhenEvent } from '../data/events';
+import { bookwhen } from '../config';
+import { dateParts, placesText, scheduleText, type BookwhenEvent } from '../data/events';
 
 interface Props {
   event: BookwhenEvent;
@@ -12,85 +14,161 @@ interface Props {
 }
 const { event, variant = 'card' } = Astro.props;
 const d = dateParts(event.start);
-const bookLabel = `Book ${event.title}, starting ${d.long}`;
+const [name, level] = event.title.split(' · ');
+const full = event.placesLeft === 0;
+const low = !full && event.placesLeft != null && event.placesLeft <= bookwhen.lowPlaces;
+const state = full ? 'full' : low ? 'low' : 'ok';
+const taken = event.capacity && event.placesLeft != null ? event.capacity - event.placesLeft : 0;
+const pct = event.capacity ? Math.round((taken / event.capacity) * 100) : 0;
+const label = full ? (event.waitingList ? 'Join waiting list' : 'Fully booked') : variant === 'card' ? 'Book your place' : 'Book';
+const bookLabel = `${label}: ${event.title}, starting ${d.long}`;
+const places = {
+  'data-places': event.id,
+  'data-capacity': event.capacity ?? undefined,
+  'data-left': event.placesLeft ?? undefined,
+  'data-waiting': event.waitingList ? '' : undefined,
+  'data-state': state,
+};
 ---
 
 {
   variant === 'card' ? (
-    <li class="event-card card" data-start={event.start}>
-      <p class="event-card__date">
-        <span class="event-card__day">{d.day}</span>
-        <span class="event-card__wm">
-          {d.weekday} {d.month}
-        </span>
-        <span class="sr-only">{d.long}</span>
-      </p>
-      <h3>{event.title}</h3>
+    <li class="event-card card" data-start={event.start} {...places}>
+      <div class="event-card__top">
+        <p class="date-tile" aria-hidden="true">
+          <span class="date-tile__month">{d.month}</span>
+          <span class="date-tile__day">{d.day}</span>
+          <span class="date-tile__weekday">{d.weekday}</span>
+        </p>
+        <div>
+          <p class="event-card__starts">
+            <span class="sr-only">Starts </span>
+            {d.long}
+          </p>
+          <h3>
+            {name}
+            {level && <span class="event-card__level">{level}</span>}
+          </h3>
+        </div>
+      </div>
+
       <ul class="event-card__meta">
-        <li><Icon name="clock" size={16} color="var(--c-muted)" />{event.schedule}</li>
+        <li><Icon name="clock" size={16} color="var(--c-muted)" />{scheduleText(event)}</li>
         <li><Icon name="pin" size={16} color="var(--c-muted)" />{event.location}</li>
         <li><Icon name="pound" size={16} color="var(--c-muted)" />{event.price}</li>
       </ul>
-      <div class="event-card__foot">
-        <span class="event-card__avail">{event.availability}</span>
-        <a class="btn btn--primary" href={event.bookingUrl} aria-label={bookLabel}>Book</a>
+
+      <div class="places">
+        <p class="places__text" data-places-text aria-live="polite">{placesText(event)}</p>
+        {event.capacity != null && event.placesLeft != null && (
+          <div class="places__bar" aria-hidden="true">
+            <span data-places-bar style={`width: ${pct}%`} />
+          </div>
+        )}
       </div>
+
+      <a class="btn btn--primary event-card__btn" href={event.bookingUrl} aria-label={bookLabel} data-places-btn>
+        {label}
+      </a>
     </li>
   ) : (
-    <li class="event-row" data-start={event.start} data-tag={event.tag}>
-      <p class="event-row__date">
-        <span class="event-row__day">{d.day}</span>
-        <span class="event-row__wm">
-          {d.weekday} {d.month}
-        </span>
-        <span class="sr-only">{d.long}</span>
+    <li class="event-row" data-start={event.start} data-tag={event.tag} {...places}>
+      <p class="date-tile date-tile--sm" aria-hidden="true">
+        <span class="date-tile__month">{d.month}</span>
+        <span class="date-tile__day">{d.day}</span>
+        <span class="date-tile__weekday">{d.weekday}</span>
       </p>
       <div class="event-row__main">
         <h3>{event.title}</h3>
         <p>
-          {event.schedule} · {event.location}
+          <span class="sr-only">Starts {d.long}. </span>
+          {scheduleText(event)} · {event.location}
         </p>
       </div>
       <div class="event-row__price">
         <div>{event.price}</div>
-        <div class="event-row__avail">{event.availability}</div>
+        <div class="places__text" data-places-text aria-live="polite">{placesText(event)}</div>
       </div>
-      <a class="btn btn--primary" href={event.bookingUrl} aria-label={bookLabel}>Book</a>
+      <a class="btn btn--primary" href={event.bookingUrl} aria-label={bookLabel} data-places-btn>{label}</a>
     </li>
   )
 }
 
 <style>
+  /* Date tile: month / day / weekday stacked, so nothing runs together */
+  .date-tile {
+    flex: none;
+    width: 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--c-white);
+    color: var(--c-ink);
+    text-align: center;
+    line-height: 1;
+  }
+  .date-tile__month {
+    align-self: stretch;
+    padding: 5px 0 4px;
+    background: var(--c-yellow);
+    color: var(--c-black);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .date-tile__day {
+    padding-top: 6px;
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+  }
+  .date-tile__weekday {
+    padding: 2px 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4a5563;
+  }
+  .date-tile--sm {
+    width: 64px;
+  }
+  .date-tile--sm .date-tile__day {
+    font-size: 30px;
+  }
+
   /* Card */
   .event-card {
     list-style: none;
-    flex: 1 1 260px;
+    flex: 1 1 300px;
+    max-width: 440px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 18px;
     --card-pad: 24px;
   }
-  .event-card__date {
+  .event-card__top {
     display: flex;
-    align-items: baseline;
-    gap: 10px;
+    gap: 16px;
+    align-items: center;
   }
-  .event-card__day {
-    font-family: var(--font-display);
-    font-size: 52px;
-    font-weight: 700;
-    line-height: 0.9;
+  .event-card__starts {
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 600;
     color: var(--c-yellow);
   }
-  .event-card__wm {
-    font-family: var(--font-display);
+  .event-card h3 {
     font-size: 20px;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    line-height: 1.25;
   }
-  .event-card h3 {
-    font-size: 18px;
-    font-weight: 700;
+  .event-card__level {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--c-muted);
   }
   .event-card__meta {
     list-style: none;
@@ -98,26 +176,59 @@ const bookLabel = `Book ${event.title}, starting ${d.long}`;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
     font-size: 14px;
     color: var(--c-muted);
   }
   .event-card__meta li {
     display: flex;
     gap: 8px;
-    align-items: center;
+    align-items: flex-start;
   }
-  .event-card__foot {
+  .event-card__meta :global(svg) {
+    margin-top: 2px;
+  }
+  .event-card__btn {
     margin-top: auto;
-    padding-top: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    justify-content: center;
+    width: 100%;
   }
-  .event-card__avail {
-    font-size: 13px;
-    font-weight: 600;
+
+  /* Places left */
+  .places {
+    padding-top: 16px;
+    border-top: 1px solid var(--c-hairline);
+  }
+  .places__text {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--c-mint);
+  }
+  [data-state='low'] .places__text {
+    color: var(--c-yellow);
+  }
+  [data-state='full'] .places__text {
+    color: var(--c-muted);
+  }
+  .places__bar {
+    margin-top: 8px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--c-hairline);
+    overflow: hidden;
+  }
+  .places__bar span {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--c-mint);
+    transition: width 0.6s ease;
+  }
+  [data-state='low'] .places__bar span {
+    background: var(--c-yellow);
+  }
+  [data-state='full'] .places__bar span {
+    background: var(--c-faint);
   }
 
   /* Row */
@@ -127,27 +238,9 @@ const bookLabel = `Book ${event.title}, starting ${d.long}`;
     flex-wrap: wrap;
     align-items: center;
     gap: 16px 24px;
-    padding: 22px 24px;
+    padding: 20px 24px;
     background: var(--c-navy);
     border-radius: var(--radius);
-  }
-  .event-row__date {
-    width: 80px;
-    flex: none;
-  }
-  .event-row__day {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 44px;
-    font-weight: 700;
-    line-height: 1.05;
-    color: var(--c-yellow);
-  }
-  .event-row__wm {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
   }
   .event-row__main {
     flex: 1 1 260px;
@@ -167,8 +260,5 @@ const bookLabel = `Book ${event.title}, starting ${d.long}`;
     font-size: 15px;
     line-height: 1.6;
     font-weight: 600;
-  }
-  .event-row__avail {
-    color: var(--c-mint);
   }
 </style>

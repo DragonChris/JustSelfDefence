@@ -1,0 +1,7 @@
+name = "jsd-places"
+main = "places.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Comma-separated sites allowed to read the counts.
+ALLOWED_ORIGINS = "https://dragonchris.github.io,http://localhost:4321"

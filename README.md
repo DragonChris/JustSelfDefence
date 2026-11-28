@@ -21,7 +21,7 @@ Internal links go through `url()` in `src/lib/url.ts`, so moving to a custom dom
 | ------------------------------------- | --------------------------------- |
 | Email, phone, venue, Bookwhen, Payhip | `src/config.ts`                   |
 | Course facts, prices, cross-links     | `src/data/courses.ts`             |
-| Upcoming dates                        | `src/data/events.ts`              |
+| Upcoming dates (from Bookwhen)        | `src/data/events.ts`              |
 | FAQs, phases, credentials, stats      | `src/data/content.ts`             |
 | Session-by-session comparison         | `src/data/agenda.ts` (example!)   |
 | Colours, type, buttons, cards         | `src/styles/global.css` (tokens)  |
@@ -37,10 +37,20 @@ Text in **[square brackets]** is a fact still to confirm with Chris (carried ove
 - **Book page** embeds Bookwhen's own schedule (`https://bookwhen.com/justselfdefence/iframe`), so every
   date Chris adds in Bookwhen is bookable immediately. Bookwhen's normal event pages refuse to be framed,
   so per-event **Book** buttons open the event page on Bookwhen.
-- **Date cards** (home, course pages, Book list) currently come from `src/data/events.ts`. Past dates are
-  hidden at build time *and* in the browser, so a stale date can never show.
-- **Next step:** replace `loadEvents()` with a fetch from the Bookwhen API through a small Cloudflare Worker
-  (keeps the API key private, cache ~10 min) and set `eventsSource = 'live'`. Nothing else changes.
+- **Date cards** (home, course pages, Book list) come from the **Bookwhen API** at build time
+  (`src/data/events.ts`). The deploy workflow rebuilds **every hour**, so a class added in Bookwhen
+  appears on the site within the hour (or straight away: Actions → Deploy to GitHub Pages → Run workflow).
+  - Setup: create an API token in Bookwhen, then add it in GitHub as repository secret `BOOKWHEN_API_KEY`
+    (Settings → Secrets and variables → Actions). Without it the site uses the fallback list in `events.ts`.
+  - Give each Bookwhen event a tag: `level-1`, `one-day-course` or `level-2` (titles are used as a guess
+    otherwise; untagged events that can't be matched are skipped, with a warning in the build log).
+  - Weekly sessions of one course are grouped into one card (by course ticket, else by title and week).
+  - Price shows the wording in `courses.ts`; while that is still `[£ price]`, the cheapest Bookwhen ticket.
+  - If Bookwhen can't be reached the build fails on purpose, so the previous deploy stays up.
+- **Places left** show on each card ("9 of 14 places left", "Only 3 places left", "Fully booked"),
+  from Bookwhen's attendee limit and count. They're as fresh as the last hourly build; for minute-by-minute
+  counts deploy the small Cloudflare Worker in `worker/` and set `livePlacesUrl` in `src/config.ts`.
+- Past dates are hidden at build time *and* in the browser, so a stale date can never show.
 
 ## Enquiry form
 

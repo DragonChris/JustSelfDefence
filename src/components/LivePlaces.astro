@@ -1,0 +1,46 @@
+---
+/**
+ * Keeps "N of M places left" current between rebuilds.
+ * Only runs when `bookwhen.livePlacesUrl` is set (the Worker in /worker). It fetches
+ * { "<event id>": { "capacity": 14, "left": 6, "waitingList": false } } and updates every
+ * element marked data-places="<event id>". Without the Worker, counts are as of the last build.
+ */
+import { bookwhen } from '../config';
+---
+
+{
+  bookwhen.livePlacesUrl && (
+    <script is:inline define:vars={{ endpoint: bookwhen.livePlacesUrl, low: bookwhen.lowPlaces }}>
+      (function () {
+        const text = (p) =>
+          p.left == null ? 'Places available'
+          : p.left === 0 ? (p.waitingList ? 'Fully booked · waiting list open' : 'Fully booked')
+          : p.left === 1 ? 'Last place left'
+          : p.left <= low ? 'Only ' + p.left + ' places left'
+          : p.left + ' of ' + p.capacity + ' places left';
+        const refresh = () =>
+          fetch(endpoint, { cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((data) => {
+              if (!data) return;
+              document.querySelectorAll('[data-places]').forEach((el) => {
+                const p = data[el.dataset.places];
+                if (!p) return;
+                el.dataset.state = p.left === 0 ? 'full' : p.left != null && p.left <= low ? 'low' : 'ok';
+                const t = el.querySelector('[data-places-text]');
+                if (t && t.textContent !== text(p)) t.textContent = text(p);
+                const bar = el.querySelector('[data-places-bar]');
+                if (bar && p.capacity) bar.style.width = Math.round(((p.capacity - p.left) / p.capacity) * 100) + '%';
+                const btn = el.querySelector('[data-places-btn]');
+                if (btn && p.left === 0) btn.textContent = p.waitingList ? 'Join waiting list' : 'Fully booked';
+              });
+            })
+            .catch(() => {});
+        if (document.querySelector('[data-places]')) {
+          refresh();
+          setInterval(() => document.visibilityState === 'visible' && refresh(), 60000);
+        }
+      })();
+    </script>
+  )
+}

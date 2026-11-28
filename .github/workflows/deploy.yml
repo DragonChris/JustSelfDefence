@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Rebuild hourly so classes added in Bookwhen (and place counts) appear on the site
+  # without anyone touching the code. Bookwhen can't notify GitHub, so we check on a timer.
+  schedule:
+    - cron: '7 * * * *'
 
 permissions:
   contents: read
@@ -17,6 +21,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Bookwhen → Settings → API → create a token, then add it as a repository secret.
+      # Without it the build still works, using the fallback dates in src/data/events.ts.
+      BOOKWHEN_API_KEY: ${{ secrets.BOOKWHEN_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: withastro/action@v3

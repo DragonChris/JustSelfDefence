@@ -8,6 +8,7 @@ import Icon from './Icon.astro';
 import EventCard from './EventCard.astro';
 import LiveNote from './LiveNote.astro';
 import HidePastEvents from './HidePastEvents.astro';
+import LivePlaces from './LivePlaces.astro';
 import SectionHeading from './SectionHeading.astro';
 import { getUpcomingEvents } from '../data/events';
 import type { CourseSlug } from '../data/courses';
@@ -83,6 +84,7 @@ const tile = extra ?? (events.length < limit ? notify : undefined);
   <LiveNote />
 </div>
 <HidePastEvents />
+<LivePlaces />
 
 <style>
   .upcoming__head {
