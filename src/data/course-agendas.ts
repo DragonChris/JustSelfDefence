@@ -1,7 +1,7 @@
 /**
  * Full class-by-class agendas shown on each course page (the "Course details" link on course cards).
  * Source: Chris's Google Docs "JSD 10hr Class Agenda 27", "Level 2 Course Agenda 27" and
- * "4hr Essential Self Defence agenda" (November 2026). Update here when those docs change.
+ * "4hr Essential Self Defence agenda" (updated 29 November 2026). Update here when those docs change.
  */
 import type { CourseSlug } from './courses';
 
@@ -231,79 +231,82 @@ const oneDay: CourseAgenda = {
   intro: 'Please arrive 15 minutes before the course starts.',
   blocks: [
     {
+      label: 'Arrival',
+      title: 'Welcome',
+      items: ['Introduction and Health & Safety', 'What is Just Self Defence, and why is it different?'],
+    },
+    {
       label: 'Hour 1',
       title: 'The Beginning',
       items: [
-        'Introduction and Health & Safety',
-        'What is Just Self Defence, and why is it different?',
         'Understanding the beginning, middle and end of an incident',
         'The two ways an incident can develop: confrontation or premeditation',
         'The Four Phases of Just Self Defence: Awareness, Guard, Voice and Defence',
-        'Walking with awareness, as if it were a dark night',
+        'Increase your awareness: walking on a dark night',
         'Body language: how others may perceive you',
         'Looking behind you and checking your surroundings',
         'JSD Awareness Perception: Look, Spot, Decide, Act and Say',
+        'The Four Ds: Distraction, Deception, Distance and Destruction',
+        'Having a prepared answer',
+        'Understanding what an attacker needs to carry out an attack: a reason and the will to act',
         'Assessing a threat: seeing or sensing danger',
         'Recognising the direction of a potential attack',
         'Target areas',
         'How to stand and position yourself',
-        'Defence Tools (1): Hands',
         'Your guard and different hand positions',
-        'Maintaining distance and personal space',
-        'Pad work: how to strike harder using technique and intent',
-        'Defence Tools (2): Low kicks, target areas and stop kicks',
-        'Defence Tools (3): Elbows',
-        'Defence Tools (4): Knees',
-        'Elbow defence, cover and the JSD rapid elbow attack',
-        'Cover and smother, including close-range responses',
       ],
     },
     {
       label: 'Hour 2',
       title: 'The Middle',
       items: [
+        'Maintaining distance and personal space',
+        'Defence Tools (1): Hand strikes',
+        'Pad work: how to strike harder using technique and intent',
+        'Defence Tools (2): Low kicks, target areas and stop kicks',
+        'Defence Tools (3): Elbow strikes',
+        'Defence Tools (4): Knee strikes',
+        'Cover and smother, including close-range responses',
         'Pad work: high and low combinations',
         'Close-range defence: headbutting, biting and gouging',
         'Combining different techniques to create practical responses',
         'Pad work: head control and knee-strike combinations',
-        'The Four Ds: Distraction, Deception, Distance and Destruction',
-        'Having a prepared answer',
-        'Understanding what an attacker needs to carry out an attack: a reason and the will to act',
         {
           text: 'Tactical communication:',
           sub: ['Stop, wait and think', 'What is the issue?', 'Sympathy', 'Compliment', 'The double', 'Miscommunication'],
         },
-        'Side-stepping and flanking',
-        'The V-line: creating an opportunity to escape',
+        'The V-line: side-stepping and flanking',
+        'Creating an opportunity to escape',
         'Dealing with multiple attackers',
       ],
-      after: { note: 'Break', items: ['The Law on Weapons: what is and is not legal to carry'] },
+      after: {
+        note: 'Break (15–20 mins)',
+        items: ['The Law on Self-Defence and Weapons: what is and is not legal to carry'],
+      },
     },
     {
       label: 'Hour 3',
       title: 'Your Response',
       items: [
-        'The Switch: controlled aggression and mental confidence',
+        'Mindset: controlled aggression and mental focus',
         'When and why to use a pre-emptive strike',
         'Understanding reaction time',
-        'Choosing an appropriate target and response',
+        'Choosing an appropriate body target and your response',
         'Human Target: experiencing what it feels like to be hit for real',
         'Putting the techniques covered so far into practice',
         'Guard slap-down, turning and choke defence',
         'Defence when seated',
         'Defence against chokeholds and headlocks',
+        'Ground escape',
+        'Understanding the importance of maintaining distance',
+        'Open and concealed knives',
+        'Outdoor scenario training in different weather conditions',
       ],
     },
     {
       label: 'Hour 4',
       title: 'The End',
       items: [
-        'Defence against a chokehold on the ground',
-        'Finger breaks',
-        'Defence against baton and knife attacks',
-        'Understanding the importance of maintaining distance',
-        'Open and concealed knives',
-        'Outdoor scenario training in different weather conditions',
         'The End: what happens after an incident',
         'First aid considerations for edge-weapon injuries',
         'Understanding the mental trauma that may follow an incident',
@@ -313,13 +316,6 @@ const oneDay: CourseAgenda = {
     },
   ],
   extras: [
-    {
-      title: 'Additional learning materials',
-      intro:
-        'You don’t need to remember everything from the course. Alongside the practical training, you will receive booklet information covering:',
-      items: ['Awareness in Your Car', 'Awareness at Home', 'Awareness on Holiday', 'Don’t Be a Victim', 'Fear and Adrenaline'],
-      outro: 'Plus much more.',
-    },
     {
       title: 'Additional topics',
       intro: 'The following subjects may also be covered, depending on time:',
@@ -331,6 +327,7 @@ const oneDay: CourseAgenda = {
         'Analysing your defence through video and review',
         'Car park awareness scenarios, including situations around your vehicle',
       ],
+      outro: 'Some topics may be touched upon but not covered in depth.',
     },
   ],
 };
