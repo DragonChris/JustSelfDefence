@@ -76,9 +76,8 @@ export const agenda: AgendaGroup[] = [
 export const details: { label: string; cells: [Cell, Cell, Cell] }[] = [
   { label: 'Who it’s for', cells: ['Complete beginners', 'Beginners short on time', 'Anyone who’s completed Level 1'] },
   { label: 'Total teaching time', cells: ['10 hrs', '4 hrs', '10 hrs'] },
-  { label: 'Group size', cells: ['Up to 14', '[Up to n]', 'Up to 12'] },
-  { label: 'Where', cells: ['Swillington Village Hall', 'Swillington Village Hall', 'Swillington Village Hall'] },
-  { label: 'Deposit to secure a place', cells: ['£10', '[–]', '[–]'] },
+  { label: 'Group size', cells: ['Up to 14', 'Up to 14', 'Up to 12'] },
+  { label: 'Deposit to secure a place', cells: ['£10', null, '£10'] },
   { label: 'Catch-up sessions', cells: ['yes', null, 'yes'] },
   { label: 'Leads to Level 2', cells: ['yes', 'yes', null] },
 ];
