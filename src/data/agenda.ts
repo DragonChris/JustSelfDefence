@@ -1,7 +1,7 @@
 /**
- * Session-by-session comparison on /courses.
- * EXAMPLE AGENDA from the design: replace with Chris's real one.
- * Cell values: 'Session n' / 'Hour n' (taught there), 'Practised', 'Intro', 'yes', null (not covered).
+ * Session-by-session comparison on /courses, from Chris's "JSD Course Comparison Agenda (2027)" sheet.
+ * Cell values: 'Class n' / 'Classes n–m' (taught there), 'Optional' (if time and the group allow),
+ * 'Partial' (introduced; covered in full on a 10 week course), 'yes' (included), null (not covered).
  * Columns are in course order: 10 Week L1, Essentials L1, 10 Week L2.
  */
 export type Cell = string | 'yes' | null;
@@ -12,45 +12,63 @@ export interface AgendaGroup {
 
 export const agenda: AgendaGroup[] = [
   {
-    title: 'Phase 1 · Awareness',
+    title: 'Awareness',
     rows: [
-      { label: 'Reading warning signs and body language', cells: ['Session 1', 'Hour 1', 'Practised'] },
-      { label: 'Staying aware on the street, at night and on transport', cells: ['Session 1', 'Hour 1', null] },
-      { label: 'Trusting your instincts', cells: ['Session 2', 'Hour 1', null] },
+      { label: 'Assessing your body language', cells: ['Class 1', 'yes', 'Class 1'] },
+      { label: 'Awareness Perception walk and scan (Look, Spot, Recognise, Say)', cells: ['Class 1', 'yes', 'Class 1'] },
+      { label: 'Threat levels and assessing your attacker', cells: ['Class 8', 'yes', 'Class 8'] },
+      { label: 'Before, during and after an attack', cells: ['Class 8', 'yes', 'Class 8'] },
+      { label: 'Booklets: Don’t Be a Victim, Home, Car, Holiday', cells: ['Classes 1–4', null, 'Classes 1–4'] },
     ],
   },
   {
-    title: 'Phase 2 · Voice',
+    title: 'Guard',
     rows: [
-      { label: 'Setting clear verbal boundaries', cells: ['Session 3', 'Hour 2', 'Session 1'] },
-      { label: 'Confident body language', cells: ['Session 3', 'Hour 2', 'Practised'] },
-      { label: 'Talking someone down', cells: ['Session 4', 'Intro', 'Session 2'] },
+      { label: 'How to stand, footwork and natural high reflex cover', cells: ['Class 1', 'yes', 'Class 1'] },
+      { label: 'Your guard, hand positions, target areas and striking distances', cells: ['Class 2', 'yes', 'Class 2'] },
+      { label: 'Flanking using the V-line', cells: ['Class 5', 'yes', 'Class 5'] },
     ],
   },
   {
-    title: 'Phase 3 · Guard',
+    title: 'Voice',
     rows: [
-      { label: 'Your basic guard', cells: ['Session 5', 'Hour 2', 'Practised'] },
-      { label: 'Distance and moving off the line', cells: ['Session 5', 'Hour 3', 'Session 3'] },
-      { label: 'Guarding against more than one person', cells: [null, null, 'Session 4'] },
+      { label: 'Tactical communication', cells: ['Class 8', 'yes', 'Class 8'] },
+      { label: 'The Three Phases of Escalation', cells: ['Class 8', 'yes', 'Class 8'] },
+      { label: 'The Four Ds', cells: ['Classes 2–3', 'yes', 'Classes 2–3'] },
     ],
   },
   {
-    title: 'Phase 4 · Defence',
+    title: 'Defence',
     rows: [
-      { label: 'Releases from grabs', cells: ['Session 6', 'Hour 3', 'Session 5'] },
-      { label: 'Simple strikes that work under stress', cells: ['Session 7', 'Hour 3', 'Session 6'] },
-      { label: 'Getting up from the ground', cells: ['Session 8', null, 'Session 7'] },
-      { label: 'Defending against weapons', cells: [null, null, 'Session 8'] },
-      { label: 'Getting away to safety', cells: ['Session 9', 'Hour 4', 'Practised'] },
-      { label: 'The law on self-defence', cells: ['Session 10', 'Hour 4', 'Session 9'] },
+      { label: 'Defence tools and pad work: hands, low kicks, elbows, knees', cells: ['Classes 1–4', 'yes', 'Classes 1–4'] },
+      { label: 'Pre-emptive strikes', cells: ['Class 4', 'yes', 'Class 4'] },
+      { label: 'Grabs: wrist, arm, lapel, hair pull, bear hug', cells: ['Classes 1–2', 'Optional', 'Classes 1–2'] },
+      { label: 'Defence when seated', cells: ['Class 3', 'Optional', 'Class 3'] },
+      { label: 'Sweeps, hooks, trips and takedowns', cells: ['Classes 3–4', null, 'Classes 3–4'] },
+      { label: 'Close-range defence and chokeholds/headlocks', cells: ['Class 4', 'yes', 'Class 4'] },
+      { label: 'Multiple attackers', cells: ['Class 5', 'yes', 'Class 5'] },
+      { label: 'Human Target (feeling what it’s like to be hit)', cells: ['Class 5', null, 'Class 5'] },
+      { label: 'Ground defence: chokehold on the ground, attacker on top', cells: ['Classes 5 & 7', 'Optional', 'Classes 5 & 7'] },
+      { label: 'Law on Weapons, Empty Your Bag, Use Anything at Hand', cells: ['Class 6', 'yes', 'Class 6'] },
+      { label: 'Baton defence', cells: ['Class 6', 'yes', 'Class 6'] },
+      { label: 'Knife awareness and tactical knife defence', cells: ['Class 9', null, 'Class 9'] },
+    ],
+  },
+  {
+    title: 'Mindset and the law',
+    rows: [
+      { label: 'The Law on Self-Defence', cells: ['Class 1', 'yes', 'Class 1'] },
+      { label: 'The Four Phases of Just Self Defence', cells: ['Class 5', 'yes', 'Class 5'] },
+      { label: 'Fear and adrenaline, and Your Switch', cells: ['Class 7', 'Partial', 'Class 7'] },
     ],
   },
   {
     title: 'Putting it together',
     rows: [
-      { label: 'Pressure-tested scenario drills', cells: ['Session 10', 'Intro', 'Sessions 9 & 10'] },
-      { label: 'Certificate on completion', cells: ['yes', 'yes', 'yes'] },
+      { label: 'Escape Through the Door game', cells: ['Class 7', null, 'Class 7'] },
+      { label: 'Scenario training, indoors and outdoors', cells: ['Class 10', null, 'Class 10'] },
+      { label: 'After an incident', cells: ['Class 8', 'yes', 'Class 8'] },
+      { label: 'Certificate on completion', cells: ['Class 10', 'yes', 'Class 10'] },
     ],
   },
 ];
