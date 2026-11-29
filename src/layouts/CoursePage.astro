@@ -10,6 +10,7 @@ import Icon from '../components/Icon.astro';
 import { getCourse, type CourseSlug } from '../data/courses';
 import { phases } from '../data/content';
 import { getUpcomingEvents, nextBookingUrl } from '../data/events';
+import { courseAgendas, type AgendaItem } from '../data/course-agendas';
 
 interface Props {
   slug: CourseSlug;
@@ -19,6 +20,9 @@ const { slug, description } = Astro.props;
 const course = getCourse(slug);
 const hasCatchUp = slug !== 'one-day-course';
 const hasDates = getUpcomingEvents({ tag: course.tag }).length > 0;
+const agenda = courseAgendas[slug];
+const itemText = (i: AgendaItem) => (typeof i === 'string' ? i : i.text);
+const itemSub = (i: AgendaItem) => (typeof i === 'string' ? [] : i.sub);
 
 const steps = [
   { title: 'Arrive', text: 'Get there about 10 minutes early. Chris will meet you at the door and take the register.' },
@@ -44,7 +48,7 @@ const steps = [
             <a class="btn btn--primary" href={url(hasDates ? nextBookingUrl(course.tag) : '#dates')}>
               {hasDates ? 'Book the next course' : 'See dates'}
             </a>
-            <a class="btn btn--outline" href="#what-youll-learn">See what you’ll learn</a>
+            <a class="btn btn--outline" href="#agenda">See the course agenda</a>
           </div>
           <ul class="icon-list icon-list--inline">
             <li><Icon name="check" size={18} />No fitness needed</li>
@@ -111,6 +115,66 @@ const steps = [
     </div>
   </section>
 
+  <section class="section section--flush-top" aria-labelledby="agenda">
+    <div class="container">
+      <SectionHeading eyebrow="Course agenda" title={agenda.title} id="agenda">
+        {agenda.intro && <p class="muted">{agenda.intro}</p>}
+      </SectionHeading>
+      <div class="agenda-grid">
+        {
+          agenda.blocks.map((b) => (
+            <div class="card card--raised agenda-block">
+              {b.label && <p class="eyebrow">{b.label}</p>}
+              <h3 class="h3-display">{b.title}</h3>
+              <ul>
+                {b.items.map((i) => (
+                  <li>
+                    {itemText(i)}
+                    {itemSub(i).length > 0 && (
+                      <ul>
+                        {itemSub(i).map((s) => (
+                          <li>{s}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              {b.after && (
+                <>
+                  <p class="agenda-break">{b.after.note}</p>
+                  <ul>
+                    {b.after.items.map((i) => (
+                      <li>{itemText(i)}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          ))
+        }
+      </div>
+      {
+        agenda.extras && (
+          <div class="row agenda-extras">
+            {agenda.extras.map((e) => (
+              <div class="card card--black agenda-block">
+                <h3 class="h3-display">{e.title}</h3>
+                <p class="muted">{e.intro}</p>
+                <ul>
+                  {e.items.map((i) => (
+                    <li>{i}</li>
+                  ))}
+                </ul>
+                {e.outro && <p class="muted">{e.outro}</p>}
+              </div>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+
   <section class="section bg-navy">
     <div class="container">
       {
@@ -166,6 +230,51 @@ const steps = [
 </BaseLayout>
 
 <style>
+  :global(#agenda) {
+    scroll-margin-top: 140px;
+  }
+  .agenda-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 36px;
+  }
+  .agenda-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    --card-pad: 26px;
+  }
+  .agenda-block .eyebrow {
+    margin: 0;
+  }
+  .agenda-block h3 {
+    font-size: 28px;
+  }
+  .agenda-block ul {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 16px;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .agenda-block ul ul {
+    margin-top: 6px;
+    color: var(--c-muted);
+  }
+  .agenda-break {
+    font-weight: 700;
+    color: var(--c-yellow);
+    margin: 4px 0 0;
+  }
+  .agenda-extras {
+    margin-top: 20px;
+  }
+  .agenda-extras > .agenda-block {
+    flex: 1 1 320px;
+  }
   .hero {
     align-items: center;
   }

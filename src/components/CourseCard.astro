@@ -29,7 +29,7 @@ const hasDates = getUpcomingEvents({ tag: course.tag }).length > 0;
         <a class="btn btn--primary" href={url(`/book?course=${course.tag}`)}>See dates</a>
       )
     }
-    <a class="text-link text-link--white" href={url(`/${course.slug}`)}>
+    <a class="text-link text-link--white" href={url(`/${course.slug}#agenda`)}>
       Course details<span class="sr-only">: {course.fullName}</span>
     </a>
   </div>
