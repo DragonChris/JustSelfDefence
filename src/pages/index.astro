@@ -8,17 +8,12 @@ import CourseCard from '../components/CourseCard.astro';
 import PhaseGrid from '../components/PhaseGrid.astro';
 import PathwayCards from '../components/PathwayCards.astro';
 import FaqList from '../components/FaqList.astro';
-import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import heroImage from '../assets/hero-students.jpg';
 import chrisImage from '../assets/chris-renton.jpg';
 import { courses } from '../data/courses';
 import { homeFaqs, trustStats } from '../data/content';
-import { dateParts, getUpcomingEvents, nextBookingUrl } from '../data/events';
 import { site } from '../config';
-
-const nextLevel1 = getUpcomingEvents({ tag: 'level-1', limit: 1 })[0];
-const bookLevel1 = nextBookingUrl('level-1');
 ---
 
 <BaseLayout
@@ -48,7 +43,7 @@ const bookLevel1 = nextBookingUrl('level-1');
         </p>
         <p class="muted">You don’t need to spend years learning Just Self Defence.</p>
         <div class="btn-row" style="gap: 14px">
-          <a class="btn btn--primary btn--lg" href={url(bookLevel1)}>Book the 10 Week Course</a>
+          <a class="btn btn--primary btn--lg" href={url('/book')}>Book a course</a>
           <a class="btn btn--outline btn--lg" href={url('/courses')}>Compare courses</a>
         </div>
       </div>
@@ -140,14 +135,6 @@ const bookLevel1 = nextBookingUrl('level-1');
     </div>
   </section>
 
-  <CtaBand
-    title="Secure your place for a £10 deposit"
-    text={nextLevel1
-      ? `The next 10 Week Course (Level 1) starts ${dateParts(nextLevel1.start).long} in Swillington.`
-      : 'New 10 Week Course (Level 1) dates are added regularly.'}
-    href={url(bookLevel1)}
-    label="Book the 10 Week Course"
-  />
 </BaseLayout>
 
 <style>
@@ -163,6 +150,16 @@ const bookLevel1 = nextBookingUrl('level-1');
     height: 100%;
     object-fit: cover;
     object-position: 60% 35%;
+  }
+  /* Wider screens: push the photo right so the person on the right sits at the screen edge
+     (the photo's subject ends ~83% across, so the image is oversized by ~20% and pinned right). */
+  @media (min-width: 721px) {
+    .hero :global(.hero__img) {
+      inset: 0 auto 0 0;
+      width: 120%;
+      max-width: none;
+      object-position: 100% 30%;
+    }
   }
   .hero__shade {
     position: absolute;

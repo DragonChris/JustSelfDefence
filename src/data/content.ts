@@ -41,12 +41,12 @@ export const homeFaqs: Faq[] = [
     q: 'Which Level 1 course should I choose?',
     a: 'Both cover all four phases. The 10 Week Course gives you time to practise between sessions. The Essentials Course covers the basics in one 4-hour day.',
   },
-  { q: 'What if I miss a week?', a: 'Join a catch-up session to cover anything you missed. [Confirm cost and timing.]' },
+  { q: 'What if I miss a week?', a: 'Join a catch-up session to cover anything you missed.' },
   {
     q: 'How old do you have to be?',
-    a: `[Minimum age for public courses]. Teenagers aged ${teenAges} learn on our Teenagers only course, run through schools and youth groups.`,
+    a: '16 years old to attend on their own. If younger, they must be with a participating adult.',
   },
-  { q: 'What should I wear?', a: 'Comfortable clothes you can move in, and trainers. [Confirm anything else to bring.]' },
+  { q: 'What should I wear?', a: 'Comfortable clothes you can move in that you don’t mind getting torn, and trainers.' },
 ];
 
 export const hostFaqs: Faq[] = [
