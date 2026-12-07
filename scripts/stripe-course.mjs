@@ -20,7 +20,7 @@
  *   --end 11:30                end time of each class (default: course default)
  *   --weeks 10                 number of weekly classes (default: course default)
  *   --capacity 14
- *   --ticket "full:Full course:8000:All 10 weeks, paid in full."   (repeatable: id:name:pence:description)
+ *   --ticket "full:Full course:9000:All 10 weeks, paid in full."   (repeatable: id:name:pence:description)
  *   --note "Sundays from 10 January 2027."
  *   --status draft|on-sale     (default draft until published)
  */
@@ -47,12 +47,12 @@ const COURSES = {
     minutes: 60,
     capacity: 14,
     tickets: [
-      { id: 'full', name: 'Full course', price: 8000, description: 'All 10 weeks, paid in full.' },
+      { id: 'full', name: 'Full course', price: 9000, description: 'All 10 weeks, paid in full.' },
       {
         id: 'deposit',
         name: 'Deposit',
         price: 1000,
-        description: 'Secures your place. [The rest is paid at £10 a week in class.] Refundable until the week before the course starts.',
+        description: 'Secures your place, then £80 to pay [before the first class]. Refundable until the week before the course starts.',
       },
     ],
   },
@@ -227,7 +227,7 @@ async function cmdPublish() {
       console.log(`  · ${t.name}: ${t.retired ? 'retired' : `already has ${t.stripe.paymentLinkId}`}`);
       continue;
     }
-    const price = await stripe('POST', '/v1/prices', {
+    const price = t.stripe?.priceId ? { id: t.stripe.priceId } : await stripe('POST', '/v1/prices', {
       product: productId,
       currency: 'gbp',
       unit_amount: t.price,

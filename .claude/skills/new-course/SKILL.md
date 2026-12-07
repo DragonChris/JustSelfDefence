@@ -25,7 +25,7 @@ and the facts in `src/data/courses.ts`:
 | End time | no | Level 1/2: +1 hr; Essentials: +4 hrs |
 | Number of weekly classes | no | 10 (Essentials: 1) |
 | Places | no | Level 1: 14, Level 2: 12, Essentials: 14 |
-| Tickets and prices | no | Level 1: Full £80 + Deposit £10; Level 2: Full £80; Essentials: £45 |
+| Tickets and prices | no | Level 1: Full course £90, or Deposit £10 (then £80 to pay); Level 2: Full £80; Essentials: £45 |
 | Note for the event page | no | e.g. "Sundays from 11 April 2027." |
 | Venue | no | Swillington Village Hall |
 
@@ -60,7 +60,8 @@ node scripts/stripe-course.mjs publish 2027-04-level-1 --dry-run   # check
 node scripts/stripe-course.mjs publish 2027-04-level-1
 ```
 
-This creates one product for the run, a price and a Payment Link per ticket, writes the ids and
+This creates one product for the run, a price and a Payment Link per ticket (reusing a `productId` /
+`priceId` already in the module, e.g. one made in the Stripe dashboard), writes the ids and
 `url` into the module, sets `"status": "on-sale"`, and sets each link's limit to the places left.
 
 **Without a key, using the Stripe MCP tools** (`mcp__Stripe__*`, account `justselfdefence.co.uk`,

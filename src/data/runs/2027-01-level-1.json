@@ -7,29 +7,63 @@
   "waitingList": true,
   "note": "Sundays from 10 January 2027. One ticket covers all 10 weeks.",
   "sessions": [
-    { "start": "2027-01-10T10:30", "end": "2027-01-10T11:30" },
-    { "start": "2027-01-17T10:30", "end": "2027-01-17T11:30" },
-    { "start": "2027-01-24T10:30", "end": "2027-01-24T11:30" },
-    { "start": "2027-01-31T10:30", "end": "2027-01-31T11:30" },
-    { "start": "2027-02-07T10:30", "end": "2027-02-07T11:30" },
-    { "start": "2027-02-14T10:30", "end": "2027-02-14T11:30" },
-    { "start": "2027-02-21T10:30", "end": "2027-02-21T11:30" },
-    { "start": "2027-02-28T10:30", "end": "2027-02-28T11:30" },
-    { "start": "2027-03-07T10:30", "end": "2027-03-07T11:30" },
-    { "start": "2027-03-14T10:30", "end": "2027-03-14T11:30" }
+    {
+      "start": "2027-01-10T10:30",
+      "end": "2027-01-10T11:30"
+    },
+    {
+      "start": "2027-01-17T10:30",
+      "end": "2027-01-17T11:30"
+    },
+    {
+      "start": "2027-01-24T10:30",
+      "end": "2027-01-24T11:30"
+    },
+    {
+      "start": "2027-01-31T10:30",
+      "end": "2027-01-31T11:30"
+    },
+    {
+      "start": "2027-02-07T10:30",
+      "end": "2027-02-07T11:30"
+    },
+    {
+      "start": "2027-02-14T10:30",
+      "end": "2027-02-14T11:30"
+    },
+    {
+      "start": "2027-02-21T10:30",
+      "end": "2027-02-21T11:30"
+    },
+    {
+      "start": "2027-02-28T10:30",
+      "end": "2027-02-28T11:30"
+    },
+    {
+      "start": "2027-03-07T10:30",
+      "end": "2027-03-07T11:30"
+    },
+    {
+      "start": "2027-03-14T10:30",
+      "end": "2027-03-14T11:30"
+    }
   ],
   "tickets": [
     {
       "id": "full",
       "name": "Full course",
-      "price": 8000,
-      "description": "All 10 weeks, paid in full."
+      "price": 9000,
+      "description": "All 10 weeks, paid in full.",
+      "stripe": {
+        "productId": "prod_VhgHifA5JAp0FL",
+        "priceId": "price_1UgGuoPm6sFh2RLRDD58lcj2"
+      }
     },
     {
       "id": "deposit",
       "name": "Deposit",
       "price": 1000,
-      "description": "Secures your place. [The rest is paid at £10 a week in class.] Refundable until the week before the course starts."
+      "description": "Secures your place, then £80 to pay [before the first class]. Refundable until the week before the course starts."
     }
   ]
 }
