@@ -1,0 +1,77 @@
+{
+  "id": "2027-01-level-1",
+  "course": "level-1",
+  "status": "on-sale",
+  "capacity": 14,
+  "bookedOffline": 0,
+  "waitingList": true,
+  "note": "Sundays from 10 January 2027. One ticket covers all 10 weeks.",
+  "sessions": [
+    {
+      "start": "2027-01-10T10:30",
+      "end": "2027-01-10T11:30"
+    },
+    {
+      "start": "2027-01-17T10:30",
+      "end": "2027-01-17T11:30"
+    },
+    {
+      "start": "2027-01-24T10:30",
+      "end": "2027-01-24T11:30"
+    },
+    {
+      "start": "2027-01-31T10:30",
+      "end": "2027-01-31T11:30"
+    },
+    {
+      "start": "2027-02-07T10:30",
+      "end": "2027-02-07T11:30"
+    },
+    {
+      "start": "2027-02-14T10:30",
+      "end": "2027-02-14T11:30"
+    },
+    {
+      "start": "2027-02-21T10:30",
+      "end": "2027-02-21T11:30"
+    },
+    {
+      "start": "2027-02-28T10:30",
+      "end": "2027-02-28T11:30"
+    },
+    {
+      "start": "2027-03-07T10:30",
+      "end": "2027-03-07T11:30"
+    },
+    {
+      "start": "2027-03-14T10:30",
+      "end": "2027-03-14T11:30"
+    }
+  ],
+  "tickets": [
+    {
+      "id": "full",
+      "name": "Full course",
+      "price": 9000,
+      "description": "All 10 weeks, paid in full.",
+      "stripe": {
+        "productId": "prod_VhgHifA5JAp0FL",
+        "priceId": "price_1UgGuoPm6sFh2RLRDD58lcj2",
+        "paymentLinkId": "plink_1UjykwPm6sFh2RLRkWboHAHA",
+        "url": "https://book.stripe.com/6oUaEZ7LZf7Ha4Cb5b4ZG03"
+      }
+    },
+    {
+      "id": "deposit",
+      "name": "Deposit",
+      "price": 1000,
+      "description": "Secures your place for all 10 weeks. Week 1 is free, then it’s £10 a week: £90 in total, deposit included. Refundable until the week before the course starts.",
+      "stripe": {
+        "productId": "prod_VhgHifA5JAp0FL",
+        "priceId": "price_1UjykWPm6sFh2RLRZxxJxMgq",
+        "paymentLinkId": "plink_1Ujyl0Pm6sFh2RLRSDMs2vlp",
+        "url": "https://book.stripe.com/eVqfZjc2fbVva4C4GN4ZG04"
+      }
+    }
+  ]
+}

@@ -26,23 +26,22 @@ export const venue = {
 } as const;
 
 /**
- * Bookwhen: the single source of truth for dates, places and payments.
- * - `timetableUrl` is Bookwhen's public schedule.
- * - `embedUrl` is Bookwhen's iframe-friendly schedule (their normal pages refuse to be framed).
+ * Bookings: dates and tickets live in src/data/runs/ (one JSON module per course run, made with
+ * the `new-course` Claude skill); payment is taken by Stripe Payment Links.
  */
-export const bookwhen = {
-  account: 'justselfdefence',
-  timetableUrl: 'https://bookwhen.com/justselfdefence',
-  embedUrl: 'https://bookwhen.com/justselfdefence/iframe',
-  eventUrl: (eventId: string) => `https://bookwhen.com/justselfdefence/e/${eventId}`,
+export const booking = {
   /**
    * Optional: URL of the places Worker (see worker/README.md). When set, place counts on the
-   * site refresh in the visitor's browser every few minutes instead of only at each rebuild.
+   * site refresh in the visitor's browser every minute instead of only at each rebuild, and
+   * the Worker keeps every ticket's Stripe limit in step so a course can't be overbooked.
    * e.g. 'https://jsd-places.<your-subdomain>.workers.dev'
    */
   livePlacesUrl: '',
   /** At or below this many places, the card says "Only N places left". */
   lowPlaces: 4,
+  /** Shown on event pages and the confirmation page. */
+  refundPolicy:
+    'Full refund if we cancel. Deposits are refundable until the week before the course starts. [Refunds after that at Chris’s discretion.]',
 } as const;
 
 /**

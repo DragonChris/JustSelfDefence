@@ -5,22 +5,32 @@
  * `data-places` lets LivePlaces refresh the place count in the browser.
  */
 import Icon from './Icon.astro';
-import { bookwhen } from '../config';
-import { dateParts, placesText, scheduleText, type BookwhenEvent } from '../data/events';
+import { booking } from '../config';
+import { url } from '../lib/url';
+import { dateParts, placesText, scheduleText, type CourseEvent } from '../data/events';
 
 interface Props {
-  event: BookwhenEvent;
+  event: CourseEvent;
   variant?: 'card' | 'row';
 }
 const { event, variant = 'card' } = Astro.props;
 const d = dateParts(event.start);
 const [name, level] = event.title.split(' · ');
 const full = event.placesLeft === 0;
-const low = !full && event.placesLeft != null && event.placesLeft <= bookwhen.lowPlaces;
-const state = full ? 'full' : low ? 'low' : 'ok';
+const low = !full && event.placesLeft != null && event.placesLeft <= booking.lowPlaces;
+const state = full || !event.onSale ? 'full' : low ? 'low' : 'ok';
 const taken = event.capacity && event.placesLeft != null ? event.capacity - event.placesLeft : 0;
 const pct = event.capacity ? Math.round((taken / event.capacity) * 100) : 0;
-const label = full ? (event.waitingList ? 'Join waiting list' : 'Fully booked') : variant === 'card' ? 'Book your place' : 'Book';
+const label = !event.onSale
+  ? 'View details'
+  : full
+    ? event.waitingList
+      ? 'Join waiting list'
+      : 'Fully booked'
+    : variant === 'card'
+      ? 'Book your place'
+      : 'Book';
+const href = url(event.bookingUrl);
 const bookLabel = `${label}: ${event.title}, starting ${d.long}`;
 const places = {
   'data-places': event.id,
@@ -67,7 +77,7 @@ const places = {
         )}
       </div>
 
-      <a class="btn btn--primary event-card__btn" href={event.bookingUrl} aria-label={bookLabel} data-places-btn>
+      <a class="btn btn--primary event-card__btn" href={href} aria-label={bookLabel} data-places-btn>
         {label}
       </a>
     </li>
@@ -89,7 +99,7 @@ const places = {
         <div>{event.price}</div>
         <div class="places__text" data-places-text aria-live="polite">{placesText(event)}</div>
       </div>
-      <a class="btn btn--primary" href={event.bookingUrl} aria-label={bookLabel} data-places-btn>{label}</a>
+      <a class="btn btn--primary" href={href} aria-label={bookLabel} data-places-btn>{label}</a>
     </li>
   )
 }

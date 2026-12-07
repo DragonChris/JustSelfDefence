@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Rebuild hourly so classes added in Bookwhen (and place counts) appear on the site
-  # without anyone touching the code. Bookwhen can't notify GitHub, so we check on a timer.
+  # Rebuild hourly so place counts (and dates passing) stay current without anyone touching
+  # the code. Stripe can't trigger a GitHub Pages rebuild, so we check on a timer.
   schedule:
     - cron: '7 * * * *'
 
@@ -22,11 +22,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # Bookwhen → Settings → API → create a token, then add it as a repository secret.
-      # Without it the build still works, using the fallback dates in src/data/events.ts.
-      BOOKWHEN_API_KEY: ${{ secrets.BOOKWHEN_API_KEY }}
+      # Stripe restricted key, read-only on Payment Links: places left at build time.
+      # Without it the build still works and cards say "Places available".
+      STRIPE_API_KEY: ${{ secrets.STRIPE_API_KEY }}
+      # Optional: restricted key with write on Payment Links. Keeps every ticket's limit in step
+      # with the places left (and switches links off when full). Not needed if the Worker runs.
+      STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SYNC_KEY }}
     steps:
       - uses: actions/checkout@v4
+      - name: Keep Stripe place limits in step
+        if: env.STRIPE_SECRET_KEY != ''
+        run: node scripts/stripe-course.mjs sync
       - uses: withastro/action@v3
         with:
           node-version: 22

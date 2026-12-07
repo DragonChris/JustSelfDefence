@@ -16,8 +16,8 @@ const columns = courses.map((c) => {
     course: c,
     popular: c.slug === 'level-1',
     meta: c.slug === 'one-day-course' ? '4 hrs in one day' : '1 hr a week × 10',
-    price: c.price.split(',')[0],
-    priceNote: c.slug === 'one-day-course' ? 'one-off' : 'or £10 a week',
+    price: c.price.split(/[,·]/)[0].trim(),
+    priceNote: c.slug === 'one-day-course' ? 'one-off' : '£10 deposit, week 1 free, then £10 a week',
     next: next ? dateParts(next.start).short : '[Date]',
     href: `/${c.slug}`,
   };
@@ -181,7 +181,7 @@ const cellNotes: Record<string, string> = {
 
   <CtaBand
     title="Not sure? Start with the 10 Week Course."
-    text="A £10 deposit secures your place. Missed a week? Join a catch-up session to cover what you missed."
+    text="A £10 deposit secures your place and week 1 is free. Missed a week? Join a catch-up session to cover what you missed."
     href={url(nextBookingUrl(level1.tag))}
     label="Book the 10 Week Course"
   />

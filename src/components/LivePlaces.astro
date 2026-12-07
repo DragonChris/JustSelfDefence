@@ -1,16 +1,16 @@
 ---
 /**
  * Keeps "N of M places left" current between rebuilds.
- * Only runs when `bookwhen.livePlacesUrl` is set (the Worker in /worker). It fetches
- * { "<event id>": { "capacity": 14, "left": 6, "waitingList": false } } and updates every
- * element marked data-places="<event id>". Without the Worker, counts are as of the last build.
+ * Only runs when `booking.livePlacesUrl` is set (the Worker in /worker). It fetches
+ * { "<run id>": { "capacity": 14, "left": 6, "waitingList": false } } and updates every
+ * element marked data-places="<run id>". Without the Worker, counts are as of the last build.
  */
-import { bookwhen } from '../config';
+import { booking } from '../config';
 ---
 
 {
-  bookwhen.livePlacesUrl && (
-    <script is:inline define:vars={{ endpoint: bookwhen.livePlacesUrl, low: bookwhen.lowPlaces }}>
+  booking.livePlacesUrl && (
+    <script is:inline define:vars={{ endpoint: booking.livePlacesUrl, low: booking.lowPlaces }}>
       (function () {
         const text = (p) =>
           p.left == null ? 'Places available'

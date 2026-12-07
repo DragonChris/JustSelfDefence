@@ -1,5 +1,6 @@
 /**
- * The public courses. Brochure facts live here; dates, places and checkout live in Bookwhen.
+ * The public courses. Brochure facts live here; dates, places and tickets live in
+ * src/data/runs/ (one module per course run); payment is by Stripe.
  * Text in [square brackets] is a fact still to confirm with Chris.
  */
 
@@ -15,7 +16,7 @@ export interface Fact {
 
 export interface Course {
   slug: CourseSlug;
-  /** Bookwhen tag that links events to this course. */
+  /** Links course runs (src/data/runs/*.json "course") to this course. */
   tag: CourseSlug;
   name: string;
   level: 'Level 1' | 'Level 2';
@@ -53,17 +54,17 @@ export const courses: Course[] = [
     pageTitle: '10 Week self-defence course in Swillington',
     intro:
       'One hour a week for ten consecutive weeks. You’ll go from complete beginner to knowing exactly what to do, and what not to do, if trouble starts.',
-    highlights: ['1 hr a week for 10 weeks', `Sundays 10:30, ${venueName}`, '£10 deposit · £80 in full'],
+    highlights: ['1 hr a week for 10 weeks', `Sundays 10:30, ${venueName}`, '£10 deposit · week 1 free · £90 in total'],
     length: '1 hr a week for 10 weeks',
     where: venueName,
-    price: '£80, or £10 a week · £10 deposit',
+    price: '£90 · £10 deposit, week 1 free, then £10 a week',
     ticketNote: 'One ticket covers all 10 weeks',
     facts: [
       { icon: 'users', label: 'Who it’s for', value: 'Complete beginners' },
       { icon: 'clock', label: 'Length', value: '1 hour a week for 10 consecutive weeks' },
       { icon: 'calendar', label: 'When', value: 'Sundays 10:30–11:30' },
       { icon: 'pin', label: 'Venue', value: venueName },
-      { icon: 'pound', label: 'Price', value: '£80 in full, or £10 a week. £10 deposit, refundable until the week before.' },
+      { icon: 'pound', label: 'Price', value: '£90 in total. A £10 deposit secures your place for all 10 weeks. Week 1 is free, then it’s £10 a week. Deposit refundable until the week before.' },
       { icon: 'group', label: 'Group size', value: 'Up to 14' },
       { icon: 'person', label: 'Age', value: 'Under-16s with a participating adult' },
       { icon: 'shirt', label: 'What to wear', value: 'Comfortable clothes and trainers' },
@@ -136,17 +137,17 @@ export const courses: Course[] = [
     pageTitle: 'Level 2: the 10 Week follow-on course',
     intro:
       'Build on what you learned at Level 1 over another ten weeks, with catch-up sessions if you miss one.',
-    highlights: ['1 hr a week for 10 weeks', venueName, '£10 a week · £80 in full'],
+    highlights: ['1 hr a week for 10 weeks', venueName, '£10 deposit · week 1 free · £90 in total'],
     length: '1 hr a week for 10 weeks',
     where: venueName,
-    price: '£80, or £10 a week',
+    price: '£90 · £10 deposit, week 1 free, then £10 a week',
     ticketNote: 'One ticket covers all 10 weeks',
     facts: [
       { icon: 'users', label: 'Who it’s for', value: 'Anyone who’s completed any Level 1 course, including the Teenagers only course' },
       { icon: 'clock', label: 'Length', value: '1 hour a week for 10 consecutive weeks' },
       { icon: 'calendar', label: 'When', value: '[Day and time]' },
       { icon: 'pin', label: 'Venue', value: venueName },
-      { icon: 'pound', label: 'Price', value: '£80 in full, or £10 a week.' },
+      { icon: 'pound', label: 'Price', value: '£90 in total. A £10 deposit secures your place for all 10 weeks. Week 1 is free, then it’s £10 a week. Deposit refundable until the week before.' },
       { icon: 'group', label: 'Group size', value: 'Up to 12' },
       { icon: 'person', label: 'Age', value: 'Under-16s with a participating adult' },
       { icon: 'shirt', label: 'What to wear', value: 'Comfortable clothes and trainers' },
