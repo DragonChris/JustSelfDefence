@@ -1,0 +1,29 @@
+{
+  "id": "2027-06-one-day-course",
+  "course": "one-day-course",
+  "status": "on-sale",
+  "capacity": 14,
+  "bookedOffline": 0,
+  "waitingList": true,
+  "note": "Sunday 20 June 2027, 10:30 to 14:30.",
+  "sessions": [
+    {
+      "start": "2027-06-20T10:30",
+      "end": "2027-06-20T14:30"
+    }
+  ],
+  "tickets": [
+    {
+      "id": "full",
+      "name": "Essentials Course",
+      "price": 4500,
+      "description": "The full four-hour course.",
+      "stripe": {
+        "productId": "prod_VlWMMZQZfBefOk",
+        "priceId": "price_1UjzKJPm6sFh2RLRXt0cNQgF",
+        "paymentLinkId": "plink_1UjzKSPm6sFh2RLRuMe5A0oH",
+        "url": "https://book.stripe.com/14A3cxgivcZz5Omflr4ZG07"
+      }
+    }
+  ]
+}
