@@ -6,7 +6,6 @@ import EventCard from '../components/EventCard.astro';
 import LiveNote from '../components/LiveNote.astro';
 import HidePastEvents from '../components/HidePastEvents.astro';
 import LivePlaces from '../components/LivePlaces.astro';
-import BookwhenEmbed from '../components/BookwhenEmbed.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import { courses } from '../data/courses';
@@ -82,21 +81,17 @@ for (const e of events) {
   <HidePastEvents />
 <LivePlaces />
 
-  <section class="section section--flush-top" aria-labelledby="schedule-title">
+  <section class="section section--flush-top" aria-labelledby="how-title">
     <div class="container">
-      <details class="schedule" id="schedule" open>
-        <summary>
-          <span>
-            <span class="eyebrow">Live from Bookwhen</span>
-            <span id="schedule-title" class="schedule__title">Full timetable and booking</span>
-            <span class="muted small schedule__sub">Always up to date. Pick a date, choose a ticket and pay securely.</span>
-          </span>
-          <Icon name="chevronDown" color="var(--c-white)" size={24} class="schedule__chev" />
-        </summary>
-        <div class="schedule__body">
-          <BookwhenEmbed />
-        </div>
-      </details>
+      <div class="how card">
+        <h2 id="how-title" class="how__title">How booking works</h2>
+        <ol class="how__steps">
+          <li><strong>Pick a date</strong><span class="muted">Open a course to see every class date, the venue and the tickets.</span></li>
+          <li><strong>Choose a ticket</strong><span class="muted">Pay in full or pay a deposit, where the course offers one.</span></li>
+          <li><strong>Pay securely</strong><span class="muted">Card, Apple Pay or Google Pay, handled by Stripe. We never see your card details.</span></li>
+          <li><strong>You’re booked</strong><span class="muted">A receipt by email, a calendar file for every class, and joining details from Chris.</span></li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -249,54 +244,39 @@ for (const e of events) {
     display: none;
   }
 
-  .schedule {
-    border: 1px solid var(--c-rule);
-    border-radius: var(--radius);
-    background: var(--c-navy);
+  .how {
+    --card-pad: 28px;
   }
-  .schedule summary {
-    list-style: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 24px;
-  }
-  .schedule summary::-webkit-details-marker {
-    display: none;
-  }
-  .schedule .eyebrow {
-    display: block;
-    margin-bottom: 4px;
-  }
-  .schedule__title {
-    display: block;
-    font-family: var(--font-display);
+  .how__title {
+    margin-bottom: 20px;
     font-size: 28px;
-    font-weight: 700;
-    line-height: 1.1;
-    text-transform: uppercase;
   }
-  .schedule__sub {
-    display: block;
-    margin-top: 4px;
+  .how__steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
   }
-  .schedule :global(.schedule__chev) {
-    transition: transform 0.2s ease;
+  .how__steps li {
+    counter-increment: step;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 15px;
   }
-  .schedule[open] :global(.schedule__chev) {
-    transform: rotate(180deg);
-  }
-  .schedule__body {
-    padding: 0 24px 24px;
-  }
-  @media (max-width: 520px) {
-    .schedule summary,
-    .schedule__body {
-      padding-left: 16px;
-      padding-right: 16px;
-    }
+  .how__steps li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--c-yellow);
+    color: var(--c-black);
+    font-weight: 800;
   }
 
   .venue__copy {

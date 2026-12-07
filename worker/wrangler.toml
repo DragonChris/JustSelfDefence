@@ -5,3 +5,5 @@ compatibility_date = "2026-11-01"
 [vars]
 # Comma-separated sites allowed to read the counts.
 ALLOWED_ORIGINS = "https://dragonchris.github.io,http://localhost:4321"
+# The site's list of runs and their Payment Links (built from src/data/runs/).
+RUNS_URL = "https://dragonchris.github.io/JustSelfDefence/book/runs.json"

@@ -1,5 +1,6 @@
 /**
- * The public courses. Brochure facts live here; dates, places and checkout live in Bookwhen.
+ * The public courses. Brochure facts live here; dates, places and tickets live in
+ * src/data/runs/ (one module per course run); payment is by Stripe.
  * Text in [square brackets] is a fact still to confirm with Chris.
  */
 
@@ -15,7 +16,7 @@ export interface Fact {
 
 export interface Course {
   slug: CourseSlug;
-  /** Bookwhen tag that links events to this course. */
+  /** Links course runs (src/data/runs/*.json "course") to this course. */
   tag: CourseSlug;
   name: string;
   level: 'Level 1' | 'Level 2';

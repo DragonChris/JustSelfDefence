@@ -1,0 +1,484 @@
+---
+/**
+ * Event page for one course run (src/data/runs/<id>.json): every class date, the venue,
+ * the tickets and the Book button that goes to Stripe checkout. Works like a Bookwhen
+ * event page, in the site's own design.
+ */
+import { url } from '../../lib/url';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Icon from '../../components/Icon.astro';
+import LivePlaces from '../../components/LivePlaces.astro';
+import { booking, venue } from '../../config';
+import { getCourse } from '../../data/courses';
+import { dateParts, getAllEvents, placesText, scheduleText, type CourseEvent } from '../../data/events';
+
+export function getStaticPaths() {
+  return getAllEvents().map((event) => ({ params: { id: event.id }, props: { event } }));
+}
+
+const { event } = Astro.props as { event: CourseEvent };
+const course = getCourse(event.tag);
+const d = dateParts(event.start);
+const last = dateParts(event.dates[event.dates.length - 1].start);
+const [name, level] = event.title.split(' · ');
+const past = new Date(event.start).getTime() < Date.now();
+const full = event.placesLeft === 0;
+const low = !full && event.placesLeft != null && event.placesLeft <= booking.lowPlaces;
+const canBook = event.onSale && !full && !past && event.status === 'on-sale';
+const state = canBook ? (low ? 'low' : 'ok') : 'full';
+const pct = event.capacity && event.placesLeft != null ? Math.round(((event.capacity - event.placesLeft) / event.capacity) * 100) : 0;
+const fact = (label: string) => course.facts.find((f) => f.label === label)?.value;
+const details = [
+  { icon: 'users', label: 'Who it’s for', value: fact('Who it’s for') },
+  { icon: 'person', label: 'Age', value: fact('Age') },
+  { icon: 'shirt', label: 'What to wear', value: fact('What to wear') },
+].filter((x) => x.value && !x.value.startsWith('[')) as { icon: 'users' | 'person' | 'shirt'; label: string; value: string }[];
+
+/** Stripe link with a reference, so payments can be matched to the run and ticket. */
+const checkoutUrl = (bookUrl: string, ticketId: string) => {
+  const u = new URL(bookUrl);
+  u.searchParams.set('client_reference_id', `${event.id}__${ticketId}`);
+  return u.href;
+};
+const tickets = event.tickets.map((t) => ({ ...t, checkout: t.bookUrl ? checkoutUrl(t.bookUrl, t.id) : undefined }));
+const firstBookable = tickets.find((t) => t.checkout);
+const when = event.sessions > 1 ? `${d.short} – ${last.short}` : d.long;
+const description = `${event.title} at ${event.location}: ${scheduleText(event)}, starting ${d.long}. Book online.`;
+---
+
+<BaseLayout title={`${event.title}, ${d.short}`} description={description}>
+  <section class="section" style="padding-top: 56px">
+    <div class="container">
+      <Breadcrumb parent={{ label: 'Book', href: '/book' }} current={`${event.title}, ${d.short}`} />
+
+      <div class="event" data-places={event.id} data-capacity={event.capacity ?? undefined} data-left={event.placesLeft ?? undefined} data-state={state}>
+        <div class="event__main stack">
+          <header class="event__head">
+            <p class="date-tile" aria-hidden="true">
+              <span class="date-tile__month">{d.month}</span>
+              <span class="date-tile__day">{d.day}</span>
+              <span class="date-tile__weekday">{d.weekday}</span>
+            </p>
+            <div>
+              <div class="btn-row" style="gap: 8px; margin-bottom: 10px">
+                <span class="tag">{course.level}</span>
+                <span class="tag tag--green">{course.badge}</span>
+              </div>
+              <h1 class="event__title">{name}{level && <span>{level}</span>}</h1>
+              <p class="event__when">{when}</p>
+            </div>
+          </header>
+
+          <ul class="event__meta">
+            <li><Icon name="clock" size={18} color="var(--c-muted)" />{scheduleText(event)}</li>
+            <li><Icon name="pin" size={18} color="var(--c-muted)" />{event.location}, {event.address}</li>
+            <li><Icon name="pound" size={18} color="var(--c-muted)" />{event.price}</li>
+          </ul>
+
+          {event.note && <p class="lead">{event.note}</p>}
+
+          <div>
+            <h2 class="event__h2">About this course</h2>
+            <p>{course.summary}</p>
+            <p style="margin-top: 12px">
+              <a class="text-link" href={url(`/${course.slug}#agenda`)}>See the class-by-class agenda <Icon name="arrowRight" size={18} /></a>
+            </p>
+          </div>
+
+          <div>
+            <h2 class="event__h2">{event.sessions > 1 ? `All ${event.sessions} dates` : 'Date and time'}</h2>
+            <ol class="sessions">
+              {
+                event.dates.map((s, i) => {
+                  const p = dateParts(s.start);
+                  return (
+                    <li data-session-end={s.end}>
+                      {event.sessions > 1 && <span class="sessions__n">{event.tag === 'one-day-course' ? 'Day' : 'Week'} {i + 1}</span>}
+                      <span class="sessions__date">{p.short}</span>
+                      <span class="sessions__time">{p.time}–{dateParts(s.end).time}</span>
+                    </li>
+                  );
+                })
+              }
+            </ol>
+            <p style="margin-top: 12px">
+              <a class="text-link" href={url(`/book/${event.id}.ics`)} download>
+                <Icon name="calendar" size={18} /> Add all dates to your calendar
+              </a>
+            </p>
+          </div>
+
+          <div>
+            <h2 class="event__h2">Where</h2>
+            <p><strong>{event.location}</strong><br /><span class="muted">{event.address}</span></p>
+            {event.location === venue.name && <p class="muted small" style="margin-top: 6px">{venue.parking}</p>}
+            <p style="margin-top: 12px">
+              <a class="text-link" href={event.location === venue.name ? venue.directionsUrl : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${event.location} ${event.address}`)}`} target="_blank" rel="noopener">
+                Get directions <Icon name="external" size={18} /><span class="sr-only"> (opens Google Maps in a new tab)</span>
+              </a>
+            </p>
+          </div>
+
+          {
+            details.length > 0 && (
+              <dl class="details">
+                {details.map((x) => (
+                  <div>
+                    <Icon name={x.icon} size={22} />
+                    <div><dt class="label">{x.label}</dt><dd>{x.value}</dd></div>
+                  </div>
+                ))}
+              </dl>
+            )
+          }
+        </div>
+
+        <aside class="event__side" aria-labelledby="tickets-title">
+          <div class="tickets card">
+            <h2 id="tickets-title" class="event__h2">Tickets</h2>
+
+            <div class="places">
+              <p class="places__text" data-places-text aria-live="polite">{past ? 'This course has started' : placesText(event)}</p>
+              {event.capacity != null && event.placesLeft != null && (
+                <div class="places__bar" aria-hidden="true"><span data-places-bar style={`width: ${pct}%`} /></div>
+              )}
+            </div>
+
+            <form class="tickets__form" data-tickets>
+              <fieldset>
+                <legend class="sr-only">Choose a ticket</legend>
+                {
+                  tickets.map((t) => (
+                    <label class:list={['ticket', { 'ticket--off': !canBook || !t.checkout }]}>
+                      <input
+                        type="radio"
+                        name="ticket"
+                        value={t.checkout ?? ''}
+                        checked={t === firstBookable}
+                        disabled={!canBook || !t.checkout}
+                      />
+                      <span class="ticket__body">
+                        <span class="ticket__name">{t.name}</span>
+                        {t.description && <span class="ticket__desc">{t.description}</span>}
+                      </span>
+                      <span class="ticket__price">{t.priceText}</span>
+                    </label>
+                  ))
+                }
+              </fieldset>
+
+              {
+                canBook && firstBookable ? (
+                  <a class="btn btn--primary tickets__btn" href={firstBookable.checkout} data-book data-places-btn>
+                    Book now
+                  </a>
+                ) : full && event.waitingList && !past ? (
+                  <a class="btn btn--primary tickets__btn" href={url('/contact?interest=dates#enquiry')}>Join waiting list</a>
+                ) : (
+                  <a class="btn btn--outline tickets__btn" href={url('/contact?interest=dates#enquiry')}>
+                    {past ? 'Get notified of new dates' : event.status === 'closed' || full ? 'Get notified of new dates' : 'Get notified when booking opens'}
+                  </a>
+                )
+              }
+            </form>
+
+            <ul class="tickets__notes">
+              <li><Icon name="shield" size={16} color="var(--c-muted)" />Secure checkout by Stripe: card, Apple Pay or Google Pay.</li>
+              <li><Icon name="mail" size={16} color="var(--c-muted)" />Receipt by email. Booking for a friend too? Book once for each person.</li>
+              <li><Icon name="check" size={16} color="var(--c-muted)" />{booking.refundPolicy}</li>
+            </ul>
+          </div>
+          <p class="muted small" style="margin-top: 12px">
+            Questions first? <a href={url('/contact?interest=booking#enquiry')}>Ask Chris</a>.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <LivePlaces />
+</BaseLayout>
+
+<script>
+  // The Book button follows the chosen ticket.
+  const form = document.querySelector<HTMLFormElement>('[data-tickets]');
+  const btn = document.querySelector<HTMLAnchorElement>('[data-book]');
+  form?.addEventListener('change', (e) => {
+    const input = e.target as HTMLInputElement;
+    if (btn && input.name === 'ticket' && input.value) btn.href = input.value;
+  });
+  form?.addEventListener('submit', (e) => e.preventDefault());
+  // Grey out classes that have already happened.
+  const now = Date.now();
+  document.querySelectorAll<HTMLElement>('[data-session-end]').forEach((li) => {
+    if (new Date(li.dataset.sessionEnd!).getTime() < now) li.classList.add('is-past');
+  });
+</script>
+
+<style>
+  .event {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: flex-start;
+  }
+  .event__main {
+    flex: 1.6 1 440px;
+    --stack-gap: 36px;
+  }
+  .event__side {
+    flex: 1 1 320px;
+    position: sticky;
+    top: 24px;
+  }
+  .event__head {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .event__title {
+    font-size: clamp(36px, 5vw, 52px);
+    line-height: 1;
+  }
+  .event__title span {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.5em;
+    color: var(--c-muted);
+  }
+  .event__when {
+    margin-top: 8px;
+    font-weight: 600;
+    color: var(--c-yellow);
+  }
+  .event__h2 {
+    margin-bottom: 12px;
+    font-size: 26px;
+  }
+  .event__meta {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--c-muted);
+  }
+  .event__meta li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .event__meta :global(svg) {
+    margin-top: 3px;
+    flex: none;
+  }
+
+  /* Date tile (same as EventCard) */
+  .date-tile {
+    flex: none;
+    width: 88px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--c-white);
+    color: var(--c-ink);
+    text-align: center;
+    line-height: 1;
+  }
+  .date-tile__month {
+    align-self: stretch;
+    padding: 5px 0 4px;
+    background: var(--c-yellow);
+    color: var(--c-black);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .date-tile__day {
+    padding-top: 6px;
+    font-family: var(--font-display);
+    font-size: 42px;
+    font-weight: 700;
+  }
+  .date-tile__weekday {
+    padding: 2px 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4a5563;
+  }
+
+  /* Sessions list */
+  .sessions {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--c-rule);
+  }
+  .sessions li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--c-rule);
+    font-size: 15px;
+  }
+  .sessions__n {
+    width: 64px;
+    font-weight: 700;
+    color: var(--c-yellow);
+  }
+  .sessions__date {
+    flex: 1 1 160px;
+    font-weight: 600;
+  }
+  .sessions__time {
+    color: var(--c-muted);
+  }
+  .sessions li.is-past {
+    opacity: 0.45;
+    text-decoration: line-through;
+  }
+
+  .details {
+    margin: 0;
+  }
+  .details > div {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-top: 1px solid var(--c-rule);
+  }
+  .details dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  /* Tickets panel */
+  .tickets {
+    --card-pad: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .tickets .event__h2 {
+    margin-bottom: 0;
+  }
+  .tickets fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ticket {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border: 1px solid var(--c-rule);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .ticket:has(input:checked) {
+    border-color: var(--c-yellow);
+    box-shadow: inset 0 0 0 1px var(--c-yellow);
+  }
+  .ticket input {
+    margin-top: 4px;
+    accent-color: var(--c-yellow);
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+  .ticket__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .ticket__name {
+    font-weight: 700;
+  }
+  .ticket__desc {
+    font-size: 14px;
+    color: var(--c-muted);
+  }
+  .ticket__price {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .ticket--off {
+    cursor: default;
+    opacity: 0.7;
+  }
+  .tickets__btn {
+    margin-top: 16px;
+    width: 100%;
+    justify-content: center;
+  }
+  .tickets__notes {
+    list-style: none;
+    margin: 0;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--c-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--c-muted);
+  }
+  .tickets__notes li {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .tickets__notes :global(svg) {
+    flex: none;
+    margin-top: 2px;
+  }
+
+  /* Places left (same as EventCard) */
+  .places__text {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--c-mint);
+  }
+  [data-state='low'] .places__text {
+    color: var(--c-yellow);
+  }
+  [data-state='full'] .places__text {
+    color: var(--c-muted);
+  }
+  .places__bar {
+    margin-top: 8px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--c-hairline);
+    overflow: hidden;
+  }
+  .places__bar span {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--c-mint);
+  }
+  [data-state='low'] .places__bar span {
+    background: var(--c-yellow);
+  }
+  [data-state='full'] .places__bar span {
+    background: var(--c-faint);
+  }
+
+  @media (max-width: 760px) {
+    .event__side {
+      position: static;
+    }
+  }
+</style>

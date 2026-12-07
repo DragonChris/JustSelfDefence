@@ -1,0 +1,120 @@
+---
+/**
+ * Where Stripe sends people after paying (set as each Payment Link's "after completion"
+ * redirect by scripts/stripe-course.mjs): /book/confirmed?run=<run id>
+ * The page is static, so the run's details are filled in from the query string.
+ */
+import { url } from '../../lib/url';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { booking, site, venue } from '../../config';
+import { dateParts, getAllEvents, scheduleText } from '../../data/events';
+
+const details = Object.fromEntries(
+  getAllEvents().map((e) => [
+    e.id,
+    {
+      title: e.title,
+      starts: dateParts(e.start).long,
+      schedule: scheduleText(e),
+      where: `${e.location}, ${e.address}`,
+      ics: url(`/book/${e.id}.ics`),
+      page: url(e.bookingUrl),
+    },
+  ]),
+);
+---
+
+<BaseLayout title="You’re booked" description="Thank you for booking with Just Self Defence.">
+  <section class="section" style="padding-top: 72px">
+    <div class="container confirm">
+      <p class="confirm__tick" aria-hidden="true"><Icon name="check" size={40} color="var(--c-black)" /></p>
+      <p class="eyebrow">Booking confirmed</p>
+      <h1>You’re booked</h1>
+      <p class="lead">Thank you. Your payment has gone through and your place is held. Stripe has emailed your receipt.</p>
+
+      <div class="card confirm__run" data-run hidden>
+        <h2 data-run-title></h2>
+        <ul class="icon-list">
+          <li><Icon name="calendar" size={18} /><span>Starts <span data-run-starts></span></span></li>
+          <li><Icon name="clock" size={18} /><span data-run-schedule></span></li>
+          <li><Icon name="pin" size={18} /><span data-run-where></span></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn--primary" data-run-ics download><Icon name="calendar" size={18} color="var(--c-black)" /> Add to calendar</a>
+          <a class="text-link" data-run-page>Course details <Icon name="arrowRight" size={18} /></a>
+        </div>
+      </div>
+
+      <h2 class="confirm__h2">What happens next</h2>
+      <ol class="confirm__steps">
+        <li>Chris will email you joining details before the first class. {site.replyTime}</li>
+        <li>Arrive about 10 minutes early. {venue.parking}</li>
+        <li>Wear comfortable clothes and trainers, and bring a drink of water. No fitness needed.</li>
+      </ol>
+      <p class="muted small">{booking.refundPolicy}</p>
+      <p class="muted small" style="margin-top: 8px">
+        Something not right? Email <a href={`mailto:${site.email}`}>{site.email}</a> or call
+        <a href={site.phone.href}>{site.phone.display}</a>.
+      </p>
+      <p style="margin-top: 32px"><a class="btn btn--outline" href={url('/')}>Back to the home page</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline define:vars={{ details }}>
+  const run = details[new URLSearchParams(location.search).get('run') ?? ''];
+  if (run) {
+    const box = document.querySelector('[data-run]');
+    const set = (sel, text) => (box.querySelector(sel).textContent = text);
+    set('[data-run-title]', run.title);
+    set('[data-run-starts]', run.starts);
+    set('[data-run-schedule]', run.schedule);
+    set('[data-run-where]', run.where);
+    box.querySelector('[data-run-ics]').href = run.ics;
+    box.querySelector('[data-run-page]').href = run.page;
+    box.hidden = false;
+  }
+</script>
+
+<style>
+  .confirm {
+    max-width: 760px;
+  }
+  .confirm__tick {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    background: var(--c-mint);
+  }
+  .confirm h1 {
+    margin-bottom: 12px;
+  }
+  .confirm__run {
+    margin: 32px 0 8px;
+    --card-pad: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .confirm__run[hidden] {
+    display: none;
+  }
+  .confirm__run h2 {
+    font-size: 28px;
+  }
+  .confirm__h2 {
+    margin: 40px 0 12px;
+    font-size: 28px;
+  }
+  .confirm__steps {
+    margin: 0 0 20px;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+</style>
