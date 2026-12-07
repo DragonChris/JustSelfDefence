@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Just Self Defence · brand tokens (v1.0, December 2026)
+   Source of truth for colour, type and shape across the website,
+   e-learning, ebooks, posters and social graphics.
+   The website's src/styles/global.css uses the same values.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ---- Core palette ---- */
+  --jsd-black: #000000;        /* Ground. Every page starts here. */
+  --jsd-navy: #051d40;         /* Primary panel / card colour */
+  --jsd-yellow: #e1c340;       /* The accent: CTAs, eyebrows, links, focus */
+  --jsd-white: #ffffff;        /* Body text on dark */
+
+  /* ---- Supporting palette ---- */
+  --jsd-navy-raised: #254159;  /* Card on a navy section, pills */
+  --jsd-green: #36594c;        /* Alternate panel (trust, community) */
+  --jsd-red: #8c0303;          /* Logo red. Tags and alerts only */
+  --jsd-ink: #111111;          /* Text on white or yellow */
+
+  /* ---- Text tints ---- */
+  --jsd-muted: #c7cdd6;        /* Secondary text on dark */
+  --jsd-muted-on-green: #e8eeea;
+  --jsd-faint: #6b7685;        /* Large / decorative text on black only */
+
+  /* ---- Status ---- */
+  --jsd-mint: #9fd8b9;         /* Positive note text */
+  --jsd-live: #5fbf8f;         /* "Places left" live dot */
+
+  /* ---- Lines ---- */
+  --jsd-hairline: rgba(255, 255, 255, 0.12);
+  --jsd-rule: rgba(255, 255, 255, 0.18);
+  --jsd-field-border: #8a94a3;
+
+  /* ---- Typography ---- */
+  --jsd-font-display: 'Barlow Condensed', 'Helvetica Neue', Arial, sans-serif;
+  --jsd-font-body: Poppins, 'Helvetica Neue', Arial, sans-serif;
+  --jsd-font-print: Georgia, 'Times New Roman', serif; /* long-form documents and books */
+
+  --jsd-fs-h1: clamp(44px, 6vw, 84px);
+  --jsd-fs-h2: clamp(34px, 4vw, 52px);
+  --jsd-fs-band: clamp(30px, 3.6vw, 44px);
+  --jsd-fs-h3: 26px;
+  --jsd-fs-lead: 19px;
+  --jsd-fs-body: 17px;
+  --jsd-fs-small: 14px;
+  --jsd-fs-eyebrow: 13px;
+  --jsd-fs-label: 12px;
+
+  --jsd-lh-display: 1.05;
+  --jsd-lh-body: 1.7;
+  --jsd-tracking-eyebrow: 0.14em;
+  --jsd-tracking-label: 0.1em;
+
+  /* ---- Shape and space ---- */
+  --jsd-radius: 10px;
+  --jsd-radius-tag: 4px;
+  --jsd-radius-pill: 50px;
+  --jsd-container: 1200px;
+  --jsd-gutter: 40px;          /* 20px under 720px */
+  --jsd-section-y: 88px;       /* 60px under 720px */
+  --jsd-card-pad: 28px;
+  --jsd-touch-min: 44px;
+  --jsd-button-min: 48px;
+  --jsd-focus: 3px solid var(--jsd-yellow);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --jsd-gutter: 20px;
+    --jsd-section-y: 60px;
+  }
+}
