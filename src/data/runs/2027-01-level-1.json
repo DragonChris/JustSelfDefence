@@ -56,14 +56,22 @@
       "description": "All 10 weeks, paid in full.",
       "stripe": {
         "productId": "prod_VhgHifA5JAp0FL",
-        "priceId": "price_1UgGuoPm6sFh2RLRDD58lcj2"
+        "priceId": "price_1UgGuoPm6sFh2RLRDD58lcj2",
+        "paymentLinkId": "plink_1UjykwPm6sFh2RLRkWboHAHA",
+        "url": "https://book.stripe.com/6oUaEZ7LZf7Ha4Cb5b4ZG03"
       }
     },
     {
       "id": "deposit",
       "name": "Deposit",
       "price": 1000,
-      "description": "Secures your place, then £80 to pay [before the first class]. Refundable until the week before the course starts."
+      "description": "Secures your place for all 10 weeks. Week 1 is free, then it’s £10 a week: £90 in total, deposit included. Refundable until the week before the course starts.",
+      "stripe": {
+        "productId": "prod_VhgHifA5JAp0FL",
+        "priceId": "price_1UjykWPm6sFh2RLRZxxJxMgq",
+        "paymentLinkId": "plink_1Ujyl0Pm6sFh2RLRSDMs2vlp",
+        "url": "https://book.stripe.com/eVqfZjc2fbVva4C4GN4ZG04"
+      }
     }
   ]
 }

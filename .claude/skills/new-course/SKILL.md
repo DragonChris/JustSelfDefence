@@ -25,7 +25,7 @@ and the facts in `src/data/courses.ts`:
 | End time | no | Level 1/2: +1 hr; Essentials: +4 hrs |
 | Number of weekly classes | no | 10 (Essentials: 1) |
 | Places | no | Level 1: 14, Level 2: 12, Essentials: 14 |
-| Tickets and prices | no | Level 1: Full course £90, or Deposit £10 (then £80 to pay); Level 2: Full £80; Essentials: £45 |
+| Tickets and prices | no | Level 1 and 2: Full course £90, or Deposit £10 (week 1 free, then £10 a week; £90 total); Essentials: £45 |
 | Note for the event page | no | e.g. "Sundays from 11 April 2027." |
 | Venue | no | Swillington Village Hall |
 

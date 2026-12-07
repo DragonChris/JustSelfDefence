@@ -52,7 +52,7 @@ const COURSES = {
         id: 'deposit',
         name: 'Deposit',
         price: 1000,
-        description: 'Secures your place, then £80 to pay [before the first class]. Refundable until the week before the course starts.',
+        description: 'Secures your place for all 10 weeks. Week 1 is free, then it’s £10 a week: £90 in total, deposit included. Refundable until the week before the course starts.',
       },
     ],
   },
@@ -68,7 +68,10 @@ const COURSES = {
     weeks: 10,
     minutes: 60,
     capacity: 12,
-    tickets: [{ id: 'full', name: 'Full course', price: 8000, description: 'All 10 weeks, paid in full.' }],
+    tickets: [
+      { id: 'full', name: 'Full course', price: 9000, description: 'All 10 weeks, paid in full.' },
+      { id: 'deposit', name: 'Deposit', price: 1000, description: 'Secures your place for all 10 weeks. Week 1 is free, then it’s £10 a week: £90 in total, deposit included. Refundable until the week before the course starts.' },
+    ],
   },
 };
 

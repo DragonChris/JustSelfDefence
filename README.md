@@ -70,9 +70,8 @@ post directly; until then it opens the visitor's email app with the message fill
 - [ ] Real photos for course/teen pages, ebook cover, venue map
 - [ ] Policy PDFs in `public/documents/` and their `href`s in `src/pages/safeguarding.astro`
 - [ ] Replace the example agenda in `src/data/agenda.ts`
-- [ ] Stripe: publish the January 2027 run (`node scripts/stripe-course.mjs publish 2027-01-level-1`). It reuses the
-      existing "10 Week Course Jan 2027" product and £90 price; afterwards switch off the old £90 link (no limit or redirect)
-- [ ] Stripe: add repository secrets `STRIPE_API_KEY` (and optionally `STRIPE_SYNC_KEY`); confirm when the £80 balance is paid
+- [x] Stripe: January 2027 run published (Full course £90, Deposit £10); old £90 link switched off
+- [ ] Stripe: add repository secrets `STRIPE_API_KEY` (and optionally `STRIPE_SYNC_KEY`)
       and refund policy (`booking.refundPolicy` in `src/config.ts`)
 - [ ] Cancel the Bookwhen subscription once the first Stripe booking has gone through
 - [ ] Teen ages: the design says 13–17 in some places and 12–18 in others (`teenAges` in `src/data/content.ts`)
