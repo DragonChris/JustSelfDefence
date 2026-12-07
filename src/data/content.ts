@@ -7,8 +7,8 @@ export interface Faq {
 
 export const phases = [
   { n: '01', name: 'Awareness', text: 'Spot trouble early, read the signs and stay out of it before it starts.' },
-  { n: '02', name: 'Voice', text: 'Use your words, tone and body language to stop a situation escalating.' },
-  { n: '03', name: 'Guard', text: 'Protect your space with a simple, strong guard when someone closes in.' },
+  { n: '02', name: 'Guard', text: 'Protect your space with a simple, strong guard when someone closes in.' },
+  { n: '03', name: 'Voice', text: 'Use your words, tone and body language to stop a situation escalating.' },
   { n: '04', name: 'Defence', text: 'Respond physically only when you have to, then get away safely.' },
 ] as const;
 
