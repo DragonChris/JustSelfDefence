@@ -5,7 +5,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import Icon from '../components/Icon.astro';
-import groupImage from '../assets/community-group-certificates.jpg';
+import hamaraImage from '../assets/hamara-group-certificates.jpg';
+import involveImage from '../assets/group-certificates-names-blurred.jpg';
 import { site } from '../config';
 import { teenAges } from '../data/content';
 
@@ -55,7 +56,24 @@ const offers = [
         </div>
       </div>
       <div class="split__media">
-        <Image src={groupImage} alt="A community group with their Just Self Defence course certificates" class="rounded-img" loading="eager" />
+        <div class="media-stack">
+          <Image
+            src={hamaraImage}
+            alt="Women from a Hamara Leeds course with Chris Renton, holding their Just Self Defence certificates"
+            class="rounded-img"
+            loading="eager"
+            widths={[480, 800, 1200]}
+            sizes="(max-width: 900px) 100vw, 560px"
+          />
+          <Image
+            src={involveImage}
+            alt="An Involve Leeds group with Chris Renton, holding their Just Self Defence certificates"
+            class="rounded-img"
+            loading="eager"
+            widths={[480, 800, 1200]}
+            sizes="(max-width: 900px) 100vw, 560px"
+          />
+        </div>
       </div>
     </div>
   </section>
@@ -148,6 +166,11 @@ const offers = [
   }
   .split__copy {
     flex: 1.1 1 460px;
+  }
+  .media-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
   .split__media {
     flex: 1 1 400px;

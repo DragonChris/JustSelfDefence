@@ -7,6 +7,7 @@ import PhaseGrid from '../components/PhaseGrid.astro';
 import Icon from '../components/Icon.astro';
 import chrisImage from '../assets/chris-renton.jpg';
 import hallOfFameImage from '../assets/hall-of-fame-certificates.jpg';
+import blackBeltImage from '../assets/black-belt-hall-of-fame-2026.jpg';
 import { credentials } from '../data/content';
 import { nextBookingUrl } from '../data/events';
 ---
@@ -83,6 +84,11 @@ import { nextBookingUrl } from '../data/events';
           alt="UK Martial Arts Show Hall of Fame certificates for 2025 and 2026 awarded to Chris Renton"
           class="rounded-img"
         />
+        <Image
+          src={blackBeltImage}
+          alt="Certificate: Chris Renton inducted into the 2026 Black Belt Hall of Fame, 8 November 2026"
+          class="rounded-img"
+        />
       </div>
       <div class="stack fame__copy" style="--stack-gap: 16px">
         <SectionHeading eyebrow="Recognition" title="Hall of Fame recognition" />
@@ -153,6 +159,10 @@ import { nextBookingUrl } from '../data/events';
   }
   .fame__media {
     flex: 1 1 440px;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    align-items: center;
+    gap: 16px;
   }
   .fame__copy {
     flex: 1 1 380px;
