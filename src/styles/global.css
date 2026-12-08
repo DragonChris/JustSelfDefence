@@ -99,6 +99,10 @@ a:hover {
   outline-offset: 3px;
   border-radius: 4px;
 }
+/* On yellow sections a yellow outline disappears, so keyboard focus shows in black there. */
+.bg-yellow :focus-visible {
+  outline-color: var(--c-black);
+}
 
 h1,
 h2,
