@@ -11,6 +11,10 @@ import { getCourse, type CourseSlug } from '../data/courses';
 import { phases } from '../data/content';
 import { getUpcomingEvents, nextBookingUrl } from '../data/events';
 import { courseAgendas, type AgendaItem } from '../data/course-agendas';
+import { Image } from 'astro:assets';
+import level1Photo from '../assets/class-hair-pull-defence.jpg';
+import essentialsPhoto from '../assets/hero-students.jpg';
+import level2Photo from '../assets/class-ground-defence.jpg';
 
 interface Props {
   slug: CourseSlug;
@@ -24,6 +28,12 @@ const agenda = courseAgendas[slug];
 const itemText = (i: AgendaItem) => (typeof i === 'string' ? i : i.text);
 const itemSub = (i: AgendaItem) => (typeof i === 'string' ? [] : i.sub);
 
+const photos = {
+  'level-1': { src: level1Photo, alt: 'Students practising defence against a hair pull outdoors on a Just Self Defence course' },
+  'one-day-course': { src: essentialsPhoto, alt: 'Chris Renton with a smiling group of Just Self Defence students outdoors' },
+  'level-2': { src: level2Photo, alt: 'Chris Renton demonstrating ground defence on the grass during an outdoor training session' },
+} as const;
+const photo = photos[slug];
 const isEssentials = slug === 'one-day-course';
 const showLaw = !isEssentials;
 const expectTitle = isEssentials ? 'What to expect from a 4-hour Just Self Defence course' : 'What to expect';
@@ -80,9 +90,7 @@ const steps = isEssentials ? essentialsSteps : classSteps;
         </div>
         <div class="hero__media">
           <slot name="media">
-            <div class="placeholder" role="img" aria-label={`Photo: ${course.fullName} class at Swillington Village Hall`}>
-              [Photo: {course.fullName} class at Swillington Village Hall]
-            </div>
+            <Image src={photo.src} alt={photo.alt} class="rounded-img hero__img" loading="eager" widths={[480, 800, 1080]} sizes="(max-width: 900px) 100vw, 560px" />
           </slot>
         </div>
       </div>
@@ -314,8 +322,9 @@ const steps = isEssentials ? essentialsSteps : classSteps;
   .hero__media {
     flex: 1 1 380px;
   }
-  .hero__media .placeholder {
-    min-height: 420px;
+  .hero__img {
+    display: block;
+    max-height: 560px;
   }
   .course-h1 {
     font-size: clamp(44px, 5.5vw, 80px);

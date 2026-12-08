@@ -22,6 +22,8 @@ const covered = [
   ['Voice', 'Using words and body language to stop trouble with peers or strangers.'],
   ['Defence', 'Simple, age-appropriate physical responses, and when and how to get help.'],
 ];
+import { Image } from 'astro:assets';
+import groupPhoto from '../assets/group-certificates-names-blurred.jpg';
 ---
 
 <BaseLayout
@@ -48,9 +50,14 @@ const covered = [
           </div>
         </div>
         <div class="split__media">
-          <div class="placeholder" role="img" aria-label="Photo: a teen session (with photo consent)">
-            [Photo: a teen session (with photo consent)]
-          </div>
+          <Image
+            src={groupPhoto}
+            alt="Chris Renton with a group of students, including teenagers, holding their Just Self Defence certificates"
+            class="rounded-img"
+            loading="eager"
+            widths={[480, 800, 1200]}
+            sizes="(max-width: 900px) 100vw, 560px"
+          />
         </div>
       </div>
     </div>
@@ -128,9 +135,6 @@ const covered = [
   }
   .split__media {
     flex: 1 1 380px;
-  }
-  .split__media .placeholder {
-    min-height: 400px;
   }
   .h1-course {
     font-size: clamp(44px, 5.5vw, 80px);
