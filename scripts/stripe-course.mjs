@@ -69,8 +69,12 @@ const COURSES = {
     minutes: 60,
     capacity: 12,
     tickets: [
-      { id: 'full', name: 'Full course', price: 9000, description: 'All 10 weeks, paid in full.' },
-      { id: 'deposit', name: 'Deposit', price: 1000, description: 'Secures your place for all 10 weeks. Week 1 is free, then it’s £10 a week: £90 in total, deposit included. Refundable until the week before the course starts.' },
+      {
+        id: 'class',
+        name: 'First class',
+        price: 1000,
+        description: 'Books your place and pays for your first class. After that it’s £10 a class, paid at the start of each class. Level 2 runs once enough people sign up; if it doesn’t run, you get a full refund.',
+      },
     ],
   },
 };

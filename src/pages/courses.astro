@@ -17,7 +17,12 @@ const columns = courses.map((c) => {
     popular: c.slug === 'level-1',
     meta: c.slug === 'one-day-course' ? '4 hrs in one day' : '1 hr a week × 10',
     price: c.price.split(/[,·]/)[0].trim(),
-    priceNote: c.slug === 'one-day-course' ? 'one-off' : '£10 deposit, week 1 free, then £10 a week',
+    priceNote:
+      c.slug === 'one-day-course'
+        ? 'one-off'
+        : c.slug === 'level-2'
+          ? 'runs once enough people sign up'
+          : '£10 deposit, week 1 free, then £10 a week',
     next: next ? dateParts(next.start).short : '[Date]',
     href: `/${c.slug}`,
   };
