@@ -48,7 +48,7 @@ export const agenda: AgendaGroup[] = [
       { label: 'Sweeps, hooks, trips and takedowns', cells: ['Classes 3–4', null, 'Class 3'] },
       { label: 'Close-range defence and chokeholds/headlocks', cells: ['Class 4', 'yes', 'Class 4'] },
       { label: 'Multiple attackers', cells: ['Class 5', 'yes', 'Class 5'] },
-      { label: 'Human Target (feeling what it’s like to be hit)', cells: ['Class 5', null, null] },
+      { label: 'Human Target', cells: ['Class 5', null, null] },
       { label: 'Ground defence: chokehold on the ground, attacker on top', cells: ['Classes 5 & 7', 'Optional', 'Classes 3–4'] },
       { label: 'Law on Weapons, Empty Your Bag, Use Anything at Hand', cells: ['Class 6', 'yes', 'Classes 2 & 5–8'] },
       { label: 'Baton defence', cells: ['Class 6', 'yes', 'Class 6'] },
