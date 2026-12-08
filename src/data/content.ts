@@ -29,7 +29,8 @@ export const credentials = [
   'Life member of the Self Defence Federation since 2006',
   'ASMAA member',
   'DBS-checked and fully insured',
-  'UK Martial Arts Show Hall of Fame: Top Martial Artist 2025, Top Instructor 2026',
+  'UK Martial Arts Show Hall of Fame: Top Martial Artist 2025, Top Instructor Award 2026',
+  'Black Belt Hall of Fame 2026',
 ] as const;
 
 export const homeFaqs: Faq[] = [

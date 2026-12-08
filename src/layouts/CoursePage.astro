@@ -24,12 +24,34 @@ const agenda = courseAgendas[slug];
 const itemText = (i: AgendaItem) => (typeof i === 'string' ? i : i.text);
 const itemSub = (i: AgendaItem) => (typeof i === 'string' ? [] : i.sub);
 
-const steps = [
+const isEssentials = slug === 'one-day-course';
+const showLaw = !isEssentials;
+const expectTitle = isEssentials ? 'What to expect from a 4-hour Just Self Defence course' : 'What to expect';
+const essentialsSteps = [
+  {
+    title: 'Develop Your Awareness',
+    text: 'Learn to recognise potential risks, spot warning signs and become more aware of your surroundings.',
+  },
+  {
+    title: 'Build Confidence and Your Guard',
+    text: 'Understand body language, personal space, posture and how to present yourself confidently.',
+  },
+  {
+    title: 'Learn to Communicate and Avoid Confrontation',
+    text: 'Practise setting boundaries, using your voice and making better decisions when faced with challenging situations.',
+  },
+  {
+    title: 'Practical Self-Defence Skills',
+    text: 'Learn simple, effective ways to protect yourself, create space and respond if a situation becomes physical.',
+  },
+];
+const classSteps = [
   { title: 'Arrive', text: 'Get there about 10 minutes early. Chris will meet you at the door and take the register.' },
   { title: 'Warm up', text: 'A gentle warm-up. No fitness test, and you can sit out any drill.' },
   { title: 'Learn and practise', text: 'Short demonstrations, then practise in pairs at your own pace.' },
   { title: 'Wrap up', text: 'A recap of what you covered and time for questions.' },
 ];
+const steps = isEssentials ? essentialsSteps : classSteps;
 ---
 
 <BaseLayout title={course.fullName} description={description}>
@@ -85,7 +107,11 @@ const steps = [
   <section class="section section--flush-top" aria-labelledby="what-youll-learn">
     <div class="container">
       <div class="learn-head">
-        <SectionHeading eyebrow="What you’ll learn" title="All four phases, plus the law" id="what-youll-learn" />
+        <SectionHeading
+          eyebrow="What you’ll learn"
+          title={showLaw ? 'All four phases, plus the law' : 'All four phases'}
+          id="what-youll-learn"
+        />
         <a class="text-link" href={url('/courses#compare')}>Class-by-class breakdown <Icon name="arrowRight" size={18} /></a>
       </div>
       <div class="row">
@@ -102,16 +128,20 @@ const steps = [
           ))
         }
       </div>
-      <div class="card card--black law">
-        <Icon name="scale" size={28} />
-        <div>
-          <strong>The law on self-defence</strong>
-          <p class="muted">
-            What the law allows, what to expect afterwards, and what to say, so you protect yourself legally as well as
-            physically.
-          </p>
-        </div>
-      </div>
+      {
+        showLaw && (
+          <div class="card card--black law">
+            <Icon name="scale" size={28} />
+            <div>
+              <strong>The law on self-defence</strong>
+              <p class="muted">
+                What the law allows, what to expect afterwards, and what to say, so you protect yourself legally as well as
+                physically.
+              </p>
+            </div>
+          </div>
+        )
+      }
     </div>
   </section>
 
@@ -191,7 +221,7 @@ const steps = [
           </div>
         )
       }
-      <SectionHeading eyebrow="On the day" title="What to expect" />
+      <SectionHeading eyebrow="On the day" title={expectTitle} />
       <ol class="steps">
         {
           steps.map((s, i) => (

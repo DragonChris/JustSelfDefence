@@ -73,8 +73,9 @@ const p = (name: string) => `${id}-${name}`;
     </p>
   </form>
   <div class="enquiry__done" role="status" tabindex="-1" data-done hidden>
-    <p class="h3-display">Thanks, your message is on its way.</p>
-    <p class="muted">Chris will reply to the email address you gave.</p>
+    <p class="h3-display" data-done-title>Thanks, your message is on its way.</p>
+    <p class="muted" data-done-text>Chris will reply to the email address you gave.</p>
+    <p><button type="button" class="text-link enquiry__again" data-again>Send another enquiry</button></p>
   </div>
 </div>
 
@@ -90,6 +91,24 @@ const p = (name: string) => `${id}-${name}`;
 
     const error = form.querySelector<HTMLElement>('[data-error]')!;
     const done = form.parentElement!.querySelector<HTMLElement>('[data-done]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+    // Once sent, clear the form so the details don't stay on the page.
+    const showDone = (title: string, text: string) => {
+      form.reset();
+      button.disabled = false;
+      button.textContent = 'Send enquiry';
+      done.querySelector('[data-done-title]')!.textContent = title;
+      done.querySelector('[data-done-text]')!.textContent = text;
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    };
+    done.querySelector('[data-again]')!.addEventListener('click', () => {
+      done.hidden = true;
+      form.hidden = false;
+      form.querySelector<HTMLElement>('[name]')?.focus();
+    });
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -122,19 +141,20 @@ const p = (name: string) => `${id}-${name}`;
         ].join('\n');
         const subject = `Website enquiry: ${interestLabel}`;
         location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        showDone(
+          'Your email is ready to send.',
+          `Your email app has opened with your message. Press Send there and Chris will reply. If it didn’t open, email ${form.dataset.email}.`,
+        );
         return;
       }
 
-      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
       button.disabled = true;
       button.textContent = 'Sending…';
       try {
         data.set('interest', interestLabel);
         const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(String(res.status));
-        form.hidden = true;
-        done.hidden = false;
-        done.focus();
+        showDone('Thanks, your message is on its way.', 'Chris will reply to the email address you gave.');
       } catch {
         error.textContent = `Sorry, that didn’t send. Please email ${form.dataset.email} instead.`;
         error.hidden = false;
@@ -153,6 +173,13 @@ const p = (name: string) => `${id}-${name}`;
     .enquiry {
       --card-pad: 24px;
     }
+  }
+  .enquiry__again {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
   }
   .enquiry > h3 {
     font-size: 28px;
