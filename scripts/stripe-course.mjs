@@ -61,7 +61,15 @@ const COURSES = {
     weeks: 1,
     minutes: 240,
     capacity: 14,
-    tickets: [{ id: 'full', name: 'Essentials Course', price: 4500, description: 'The full four-hour course.' }],
+    tickets: [
+      { id: 'full', name: 'Essentials Course', price: 4500, description: 'The full four-hour course, paid in full.' },
+      {
+        id: 'deposit',
+        name: 'Deposit',
+        price: 1000,
+        description: 'Secures your place on the four-hour course. Pay the rest on the day. Refundable until the week before the course.',
+      },
+    ],
   },
   'level-2': {
     name: '10 Week Course · Level 2',

@@ -11,7 +11,7 @@ These terms apply to every Just Self Defence (JSD) course you book with us. By b
 
 - **Booking.** Book online through our [booking page](book), or contact Chris directly. Your place is confirmed once your deposit or full payment is received. Payments are taken securely by Stripe, which emails your receipt.
 - **10 Week Course, Level 1.** £90 in total. Pay £90 in full, or pay a £10 deposit to secure your place: week 1 is then free, and it's £10 a week after that (£90 in total, deposit included).
-- **Essentials Course (4 hours).** The price shown on the course page, which varies by venue. Early-bird prices may be offered when dates and the venue are announced.
+- **Essentials Course (4 hours).** The price shown on the course page, which varies by venue. Pay in full, or pay a £10 deposit to secure your place and the rest on the day. Early-bird prices may be offered when dates and the venue are announced.
 - **10 Week Course, Level 2.** £10 a class. Open only to people who have completed a Level 1 course. It runs once enough students sign up.
 - **Catch-up classes.** If you have completed any Level 1 course, you can join any class on a 10 Week Course at a discounted price.
 - **Teenagers only course.** £35 per person. Schools and colleges get a discounted rate on request.
@@ -24,7 +24,7 @@ These terms apply to every Just Self Defence (JSD) course you book with us. By b
 | --- | --- |
 | You cancel more than a week before the course starts | Your deposit is refunded in full |
 | You cancel within a week of the start | Your deposit is not refunded |
-| You paid £90 in full and cancel more than a week before the course starts | You get the full £90 back |
+| You paid £90 in full and cancel any time before the course starts | You get the full £90 back |
 | We cancel or postpone for unforeseen circumstances | You get a full refund of everything paid, or you can move to another date |
 | A Level 2 course doesn't get enough students to run | You get a full refund of anything paid |
 | You stop attending part way through a course | Classes already paid for are not refunded; you can use catch-up classes to make up what you missed |

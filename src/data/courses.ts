@@ -96,7 +96,7 @@ export const courses: Course[] = [
     pageTitle: 'Essentials self-defence course in one day',
     intro:
       'All four phases of Just Self Defence in a single four-hour day. Ideal if you can’t commit to ten weeks, and it counts as Level 1.',
-    highlights: ['4 hours in one day', venueName, '£45'],
+    highlights: ['4 hours in one day', venueName, '£45 · £10 deposit secures your place'],
     length: '4 hours in one day',
     where: venueName,
     price: '£45',
@@ -105,7 +105,7 @@ export const courses: Course[] = [
       { icon: 'clock', label: 'Length', value: '4 hours in one day' },
       { icon: 'calendar', label: 'When', value: 'Coming soon' },
       { icon: 'pin', label: 'Venue', value: venueName },
-      { icon: 'pound', label: 'Price', value: '£45 at Swillington Village Hall. Prices at other venues may vary.' },
+      { icon: 'pound', label: 'Price', value: '£45 at Swillington Village Hall. Pay in full, or a £10 deposit secures your place and you pay the rest on the day. Prices at other venues may vary.' },
       { icon: 'group', label: 'Group size', value: 'Up to 14' },
       { icon: 'person', label: 'Age', value: 'Under-16s with a participating adult' },
       { icon: 'shirt', label: 'What to wear', value: 'Comfortable clothes and trainers' },
