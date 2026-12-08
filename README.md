@@ -7,12 +7,12 @@ Dates, tickets and bookings are built into the site (one JSON module per course 
 
 ```bash
 npm install
-npm run dev      # http://localhost:4321/JustSelfDefence/
+npm run dev      # http://localhost:4321/
 npm run build    # type-checks, then builds to dist/
 ```
 
 Hosted on **GitHub Pages**: every push to `main` builds and deploys via `.github/workflows/deploy.yml`
-(repo Settings → Pages → Source: **GitHub Actions**). Live at https://dragonchris.github.io/JustSelfDefence/.
+(repo Settings → Pages → Source: **GitHub Actions**). Live at https://www.justselfdefence.co.uk/.
 Internal links go through `url()` in `src/lib/url.ts`, so moving to a custom domain is a one-line change in `astro.config.mjs`.
 
 ## Where things live

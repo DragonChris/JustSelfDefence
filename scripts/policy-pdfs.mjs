@@ -14,7 +14,9 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const PORT = 4329;
-const BASE = `http://localhost:${PORT}/JustSelfDefence`;
+const BASE = `http://localhost:${PORT}`;
+/** Where links inside the PDFs point (not the local preview server). */
+const LIVE = 'https://www.justselfdefence.co.uk';
 const pages = [
   ['/safeguarding-policy', 'public/documents/jsd-safeguarding-policy.pdf'],
   ['/booking-terms', 'public/documents/jsd-booking-terms.pdf'],
@@ -42,6 +44,12 @@ try {
   for (const [path, out] of pages) {
     await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' });
     await page.emulateMedia({ media: 'print' });
+    // Point links to site pages at the live site, not the local preview.
+    await page.evaluate(([base, live]) => {
+      for (const a of document.querySelectorAll('a[href]')) {
+        if (a.href.startsWith(base)) a.href = live + a.href.slice(base.length);
+      }
+    }, [BASE, LIVE]);
     await page.pdf({
       path: out,
       format: 'A4',

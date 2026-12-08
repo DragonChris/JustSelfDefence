@@ -30,7 +30,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const runsDir = join(root, 'src/data/runs');
-const SITE_URL = (process.env.SITE_URL ?? 'https://dragonchris.github.io/JustSelfDefence').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL ?? 'https://www.justselfdefence.co.uk').replace(/\/$/, '');
 const KEY = process.env.STRIPE_SECRET_KEY?.trim();
 const API = (process.env.STRIPE_API_BASE ?? 'https://api.stripe.com').replace(/\/$/, '');
 const args = process.argv.slice(2);

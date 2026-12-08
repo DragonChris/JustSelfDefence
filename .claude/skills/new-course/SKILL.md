@@ -74,7 +74,7 @@ livemode true), do what `cmdPublish` in the script does, per ticket:
 3. `PostPaymentLinks`: `line_items[0][price]`, `line_items[0][quantity]` 1,
    `metadata[run_id]`, `metadata[ticket_id]`,
    `after_completion[type]` redirect, `after_completion[redirect][url]`
-   `https://dragonchris.github.io/JustSelfDefence/book/confirmed?run=<id>` (the site's real domain once it moves),
+   `https://www.justselfdefence.co.uk/book/confirmed?run=<id>`,
    `phone_number_collection[enabled]` true, `name_collection[individual][enabled]` true,
    custom field `medical` "Injuries or medical conditions?" (text, optional),
    `restrictions[completed_sessions][limit]` = capacity, `submit_type` book,
@@ -93,7 +93,7 @@ prices it would add VAT on top of the advertised price.
 3. Commit only `src/data/runs/<id>.json` (not `dist/`), with a message like
    "Add 10 Week Course Level 1 from 11 April 2027", and push. Pushing to `main` deploys the site
    (GitHub Actions); on another branch, say a merge is needed to go live.
-4. Tell the user the event page URL (`https://dragonchris.github.io/JustSelfDefence/book/<id>`)
+4. Tell the user the event page URL (`https://www.justselfdefence.co.uk/book/<id>`)
    and the Stripe links.
 
 ## Other jobs on an existing run
