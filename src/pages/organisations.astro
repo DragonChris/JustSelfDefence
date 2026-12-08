@@ -17,7 +17,7 @@ const offers = [
     facts: [
       ['Ages', teenAges],
       ['Level', '1'],
-      ['Length', '[Confirm]'],
+      ['Length', '3 hours'],
       ['Where', 'Your venue'],
     ],
     cta: { label: 'Enquire about the teen course', href: '/teens-and-schools' },
@@ -94,7 +94,11 @@ const offers = [
           A six-week course in Hunslet, funded by Get Set Leeds Local with Involve Community Centre, was covered by South
           Leeds Life.
         </p>
-        <p class="muted small">[Link to the South Leeds Life article]</p>
+        <p class="small">
+          <a class="text-link" href="https://southleedslife.com/womens-self-defence-classes-a-success/" target="_blank" rel="noopener">
+            Read the South Leeds Life article<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
       </div>
       <div class="card safeguard">
         <Icon name="shield" size={32} />
@@ -102,7 +106,7 @@ const offers = [
         <ul class="icon-list icon-list--inline">
           <li><Icon name="check" size={18} />DBS-checked</li>
           <li><Icon name="check" size={18} />Fully insured</li>
-          <li><Icon name="check" size={18} />[First aid trained: confirm]</li>
+          <li><Icon name="check" size={18} />First-aid kit at every class</li>
           <li><Icon name="check" size={18} />Consent forms collected</li>
         </ul>
         <a class="text-link" href={url('/safeguarding')}>Safety and safeguarding <Icon name="arrowRight" size={18} /></a>
