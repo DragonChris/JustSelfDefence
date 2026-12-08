@@ -105,7 +105,7 @@ export const courses: Course[] = [
       { icon: 'clock', label: 'Length', value: '4 hours in one day' },
       { icon: 'calendar', label: 'When', value: '[Day and start time]' },
       { icon: 'pin', label: 'Venue', value: venueName },
-      { icon: 'pound', label: 'Price', value: '£45' },
+      { icon: 'pound', label: 'Price', value: '£45 at Swillington Village Hall. Prices at other venues may vary.' },
       { icon: 'group', label: 'Group size', value: '[Up to n]' },
       { icon: 'person', label: 'Age', value: 'Under-16s with a participating adult' },
       { icon: 'shirt', label: 'What to wear', value: 'Comfortable clothes and trainers' },
