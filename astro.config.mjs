@@ -1,13 +1,12 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-/** Deploy path on GitHub Pages. Set to '' when the site moves to its own domain. */
-const base = '/JustSelfDefence';
+/** Deploy path. '' now the site is served from its own domain (was '/JustSelfDefence' on github.io). */
+const base = '';
 
 export default defineConfig({
-  // Hosted on GitHub Pages at https://dragonchris.github.io/JustSelfDefence/
-  // With a custom domain later: set `site` to it and `base` above to '' (all links follow automatically).
-  site: 'https://dragonchris.github.io',
+  // Hosted on GitHub Pages with the custom domain www.justselfdefence.co.uk.
+  site: 'https://www.justselfdefence.co.uk',
   base: base || undefined,
   trailingSlash: 'never',
   build: { format: 'file' },
@@ -17,5 +16,10 @@ export default defineConfig({
     '/one-day-course-2027': `${base}/one-day-course`,
     '/switch/workshop': `${base}/contact`,
     '/hamara': `${base}/host`,
+    '/teenager-self-protection-course-just-self-defence': `${base}/teens-and-schools`,
+    '/training': `${base}/courses`,
+    '/host-pack-access': `${base}/host`,
+    '/just-self-defence-blog': `${base}/`,
+    // '/en-gb/' (with the slash) is handled by public/en-gb/index.html.
   },
 });
