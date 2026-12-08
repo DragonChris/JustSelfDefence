@@ -5,7 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import Icon from '../components/Icon.astro';
-import logo from '../assets/logo.png';
+import groupImage from '../assets/involve-leeds-group.jpg';
 import { site } from '../config';
 import { teenAges } from '../data/content';
 
@@ -55,7 +55,7 @@ const offers = [
         </div>
       </div>
       <div class="split__media">
-        <Image src={logo} alt="Just Self Defence logo" width={240} height={240} class="split__logo" loading="eager" />
+        <Image src={groupImage} alt="Chris with a mixed group of teenagers and adults holding their Just Self Defence certificates after a course with Involve Leeds" class="rounded-img" loading="eager" />
       </div>
     </div>
   </section>
@@ -147,12 +147,6 @@ const offers = [
   }
   .split__media {
     flex: 1 1 400px;
-    display: flex;
-    justify-content: center;
-  }
-  .split__logo {
-    width: 240px;
-    height: auto;
   }
   .offers {
     margin-top: 40px;
