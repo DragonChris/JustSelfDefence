@@ -5,7 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import Icon from '../components/Icon.astro';
-import groupImage from '../assets/community-group-certificates.jpg';
+import logo from '../assets/logo.png';
 import { site } from '../config';
 import { teenAges } from '../data/content';
 
@@ -55,7 +55,7 @@ const offers = [
         </div>
       </div>
       <div class="split__media">
-        <Image src={groupImage} alt="A community group with their Just Self Defence course certificates" class="rounded-img" loading="eager" />
+        <Image src={logo} alt="Just Self Defence logo" width={240} height={240} class="split__logo" loading="eager" />
       </div>
     </div>
   </section>
@@ -147,6 +147,12 @@ const offers = [
   }
   .split__media {
     flex: 1 1 400px;
+    display: flex;
+    justify-content: center;
+  }
+  .split__logo {
+    width: 240px;
+    height: auto;
   }
   .offers {
     margin-top: 40px;
