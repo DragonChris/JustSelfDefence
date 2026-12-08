@@ -8,6 +8,7 @@ import HidePastEvents from '../components/HidePastEvents.astro';
 import LivePlaces from '../components/LivePlaces.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
+import VenueMap from '../components/VenueMap.astro';
 import { courses } from '../data/courses';
 import { dateParts, getUpcomingEvents } from '../data/events';
 import { venue } from '../config';
@@ -69,7 +70,7 @@ for (const e of events) {
         <div>
           <h3>No date that suits?</h3>
           <p class="muted">
-            Leave your email and we’ll tell you as soon as new dates go live. Missed a week? Join a catch-up session to
+            Leave your email and we’ll tell you as soon as new dates go live. Missed a class? Join a catch-up class to
             cover what you missed.
           </p>
         </div>
@@ -120,7 +121,7 @@ for (const e of events) {
         </a>
       </div>
       <div class="venue__map">
-        <div class="placeholder" role="img" aria-label={`Map: ${venue.name}`}>[Map: {venue.name}]</div>
+        <VenueMap />
       </div>
     </div>
   </section>
@@ -284,10 +285,6 @@ for (const e of events) {
   }
   .venue__map {
     flex: 1.3 1 440px;
-  }
-  .venue__map .placeholder {
-    height: 100%;
-    min-height: 320px;
   }
   .venue__list {
     margin: 24px 0 12px;

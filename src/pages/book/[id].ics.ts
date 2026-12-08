@@ -30,7 +30,7 @@ export const GET: APIRoute = ({ props }) => {
       `DTEND:${stamp(s.end)}`,
       `SUMMARY:${esc(event.sessions > 1 ? `${event.title} (week ${i + 1} of ${event.sessions})` : event.title)}`,
       `LOCATION:${esc(`${event.location}, ${event.address}`)}`,
-      `DESCRIPTION:${esc(`Just Self Defence. Wear comfortable clothes and trainers. Questions: ${site.email} or ${site.phone.display}.`)}`,
+      `DESCRIPTION:${esc(`Just Self Defence. Wear comfortable clothes and trainers. Questions: ${site.email}.`)}`,
       'END:VEVENT',
     ]),
     'END:VCALENDAR',

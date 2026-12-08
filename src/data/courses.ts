@@ -79,7 +79,7 @@ export const courses: Course[] = [
       eyebrow: 'Next step',
       name: '10 Week Course',
       level: 'Level 2',
-      text: 'Finished Level 1? Level 2 builds on it over another ten weeks, with catch-up sessions too.',
+      text: 'Finished Level 1? Level 2 builds on it over another ten weeks, with catch-up classes too.',
       href: '/level-2',
       label: 'About Level 2',
     },
@@ -136,7 +136,7 @@ export const courses: Course[] = [
     summary: 'Build on what you learned. Open to anyone who has completed a Level 1 course.',
     pageTitle: 'Level 2: the 10 Week follow-on course',
     intro:
-      'Build on what you learned at Level 1 over another ten weeks, with catch-up sessions if you miss one.',
+      'Build on what you learned at Level 1 over another ten weeks, with catch-up classes if you miss one.',
     highlights: ['1 hr a week for 10 weeks', venueName, '£10 deposit · week 1 free · £90 in total'],
     length: '1 hr a week for 10 weeks',
     where: venueName,

@@ -1,0 +1,96 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Just Self Defence//Courses//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-01-level-1-1@justselfdefence
+DTSTAMP:20261208T002614Z
+DTSTART:20270110T103000Z
+DTEND:20270110T113000Z
+SUMMARY:10 Week Course · Level 1 (week 1 of 10)
+LOCATION:Swillington Village Hall\, Church Lane\, Swillington\, Leeds LS26 8DX
+DESCRIPTION:Just Self Defence. Wear comfortable clothes and trainers. Questions: justselfdefence@gmail.com.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-level-1-2@justselfdefence
+DTSTAMP:20261208T002614Z
+DTSTART:20270117T103000Z
+DTEND:20270117T113000Z
+SUMMARY:10 Week Course · Level 1 (week 2 of 10)
+LOCATION:Swillington Village Hall\, Church Lane\, Swillington\, Leeds LS26 8DX
+DESCRIPTION:Just Self Defence. Wear comfortable clothes and trainers. Questions: justselfdefence@gmail.com.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-level-1-3@justselfdefence
+DTSTAMP:20261208T002614Z
+DTSTART:20270124T103000Z
+DTEND:20270124T113000Z
+SUMMARY:10 Week Course · Level 1 (week 3 of 10)
+LOCATION:Swillington Village Hall\, Church Lane\, Swillington\, Leeds LS26 8DX
+DESCRIPTION:Just Self Defence. Wear comfortable clothes and trainers. Questions: justselfdefence@gmail.com.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-level-1-4@justselfdefence
+DTSTAMP:20261208T002614Z
+DTSTART:20270131T103000Z
+DTEND:20270131T113000Z
+SUMMARY:10 Week Course · Level 1 (week 4 of 10)
+LOCATION:Swillington Village Hall\, Church Lane\, Swillington\, Leeds LS26 8DX
+DESCRIPTION:Just Self Defence. Wear comfortable clothes and trainers. Questions: justselfdefence@gmail.com.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-level-1-5@justselfdefence
+DTSTAMP:20261208T002614Z
+DTSTART:20270207T103000Z
+DTEND:20270207T113000Z
+SUMMARY:10 Week Course · Level 1 (week 5 of 10)
+LOCATION:Swillington Village Hall\, Church Lane\, Swillington\, Leeds LS26 8DX
+DESCRIPTION:Just Self Defence. Wear comfortable clothes and trainers. Questions: justselfdefence@gmail.com.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-level-1-6@justselfdefence
+DTSTAMP:20261208T002614Z
+DTSTART:20270214T103000Z
+DTEND:20270214T113000Z
+SUMMARY:10 Week Course · Level 1 (week 6 of 10)
+LOCATION:Swillington Village Hall\, Church Lane\, Swillington\, Leeds LS26 8DX
+DESCRIPTION:Just Self Defence. Wear comfortable clothes and trainers. Questions: justselfdefence@gmail.com.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-level-1-7@justselfdefence
+DTSTAMP:20261208T002614Z
+DTSTART:20270221T103000Z
+DTEND:20270221T113000Z
+SUMMARY:10 Week Course · Level 1 (week 7 of 10)
+LOCATION:Swillington Village Hall\, Church Lane\, Swillington\, Leeds LS26 8DX
+DESCRIPTION:Just Self Defence. Wear comfortable clothes and trainers. Questions: justselfdefence@gmail.com.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-level-1-8@justselfdefence
+DTSTAMP:20261208T002614Z
+DTSTART:20270228T103000Z
+DTEND:20270228T113000Z
+SUMMARY:10 Week Course · Level 1 (week 8 of 10)
+LOCATION:Swillington Village Hall\, Church Lane\, Swillington\, Leeds LS26 8DX
+DESCRIPTION:Just Self Defence. Wear comfortable clothes and trainers. Questions: justselfdefence@gmail.com.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-level-1-9@justselfdefence
+DTSTAMP:20261208T002614Z
+DTSTART:20270307T103000Z
+DTEND:20270307T113000Z
+SUMMARY:10 Week Course · Level 1 (week 9 of 10)
+LOCATION:Swillington Village Hall\, Church Lane\, Swillington\, Leeds LS26 8DX
+DESCRIPTION:Just Self Defence. Wear comfortable clothes and trainers. Questions: justselfdefence@gmail.com.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-level-1-10@justselfdefence
+DTSTAMP:20261208T002614Z
+DTSTART:20270314T103000Z
+DTEND:20270314T113000Z
+SUMMARY:10 Week Course · Level 1 (week 10 of 10)
+LOCATION:Swillington Village Hall\, Church Lane\, Swillington\, Leeds LS26 8DX
+DESCRIPTION:Just Self Defence. Wear comfortable clothes and trainers. Questions: justselfdefence@gmail.com.
+END:VEVENT
+END:VCALENDAR

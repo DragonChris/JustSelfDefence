@@ -11,6 +11,7 @@ import Icon from '../../components/Icon.astro';
 import LivePlaces from '../../components/LivePlaces.astro';
 import { booking, venue } from '../../config';
 import { getCourse } from '../../data/courses';
+import { refundsHref } from '../../data/policies';
 import { dateParts, getAllEvents, placesText, scheduleText, type CourseEvent } from '../../data/events';
 
 export function getStaticPaths() {
@@ -186,8 +187,13 @@ const description = `${event.title} at ${event.location}: ${scheduleText(event)}
             <ul class="tickets__notes">
               <li><Icon name="shield" size={16} color="var(--c-muted)" />Secure checkout by Stripe: card, Apple Pay or Google Pay.</li>
               <li><Icon name="mail" size={16} color="var(--c-muted)" />Receipt by email. Booking for a friend too? Book once for each person.</li>
-              <li><Icon name="check" size={16} color="var(--c-muted)" />{booking.refundPolicy}</li>
+              <li><Icon name="check" size={16} color="var(--c-muted)" /><span>{booking.refundPolicy} <a href={url(refundsHref)}>Refund terms</a></span></li>
             </ul>
+            <p class="muted small tickets__terms">
+              By booking you agree to our <a href={url('/booking-terms')}>booking terms</a>. Any health note you add at
+              checkout is used as set out in our <a href={url('/health-information')}>health information</a> and
+              <a href={url('/privacy-policy')}>privacy policy</a>.
+            </p>
           </div>
           <p class="muted small" style="margin-top: 12px">
             Questions first? <a href={url('/contact?interest=booking#enquiry')}>Ask Chris</a>.
@@ -442,6 +448,14 @@ const description = `${event.title} at ${event.location}: ${scheduleText(event)}
   .tickets__notes :global(svg) {
     flex: none;
     margin-top: 2px;
+  }
+  .tickets__notes a,
+  .tickets__terms a {
+    color: inherit;
+  }
+  .tickets__terms {
+    margin: 12px 0 0;
+    font-size: 13px;
   }
 
   /* Places left (same as EventCard) */

@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const fullTitle = title === 'Home' ? 'Just Self Defence · Practical self-defence classes in Leeds' : `${title} · Just Self Defence`;
+const fullTitle = title === 'Home' ? 'Just Self Defence · Practical self-defence courses in Yorkshire' : `${title} · Just Self Defence`;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
 

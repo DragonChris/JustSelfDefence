@@ -3,6 +3,7 @@ import { url } from '../lib/url';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import { site, venue } from '../config';
+import { refundsHref } from '../data/policies';
 
 const columns = [
   {
@@ -27,19 +28,20 @@ const columns = [
     title: 'Contact',
     links: [
       { label: site.email, href: `mailto:${site.email}` },
-      { label: site.phone.display, href: site.phone.href },
       ...(site.facebookUrl ? [{ label: 'Facebook', href: site.facebookUrl, external: true }] : []),
       { label: 'Contact form', href: '/contact#enquiry' },
-      { label: 'The ebook', href: '/books' },
+      { label: 'Getting Home Safely (book)', href: '/books' },
     ],
   },
   {
     title: 'Policies',
     links: [
-      { label: 'Privacy policy', href: '/safeguarding#policies' },
-      { label: 'Booking terms', href: '/safeguarding#policies' },
-      { label: 'Refunds', href: '/safeguarding#policies' },
-      { label: 'Safeguarding', href: '/safeguarding' },
+      { label: 'Booking terms', href: '/booking-terms' },
+      { label: 'Refunds', href: refundsHref },
+      { label: 'Privacy policy', href: '/privacy-policy' },
+      { label: 'Safeguarding policy', href: '/safeguarding-policy' },
+      { label: 'Health information', href: '/health-information' },
+      { label: 'Safety and safeguarding', href: '/safeguarding' },
     ],
   },
 ];
@@ -51,7 +53,7 @@ const columns = [
       <div class="site-footer__brand stack" style="--stack-gap: 14px">
         <Image src={logo} alt="Just Self Defence logo" width={72} height={72} />
         <p class="muted">{site.tagline}</p>
-        <div><a href={url('/book')} class="btn btn--primary">Book a class</a></div>
+        <div><a href={url('/book')} class="btn btn--primary">Book a course</a></div>
       </div>
       {
         columns.map((col) => (

@@ -79,6 +79,6 @@ export const details: { label: string; cells: [Cell, Cell, Cell] }[] = [
   { label: 'Group size', cells: ['Up to 14', '[Up to n]', 'Up to 12'] },
   { label: 'Where', cells: ['Swillington Village Hall', 'Swillington Village Hall', 'Swillington Village Hall'] },
   { label: 'Deposit to secure a place', cells: ['£10', '[–]', '£10'] },
-  { label: 'Catch-up sessions', cells: ['yes', null, 'yes'] },
+  { label: 'Catch-up classes', cells: ['yes', null, 'yes'] },
   { label: 'Leads to Level 2', cells: ['yes', 'yes', null] },
 ];

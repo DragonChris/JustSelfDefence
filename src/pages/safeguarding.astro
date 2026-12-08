@@ -7,28 +7,23 @@ import FaqList from '../components/FaqList.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../config';
 import { safeguardingFaqs, teenAges } from '../data/content';
+import { policies } from '../data/policies';
 
 const points = [
-  { icon: 'shield' as const, title: 'Checked and insured', text: 'Chris is DBS-checked and fully insured. Copies are available on request for schools and organisations.' },
-  { icon: 'users' as const, title: 'Teenagers', text: `Teenagers aged ${teenAges} learn on the Teenagers only course, booked by their school or youth group. Staff stay in the room.` },
-  { icon: 'heart' as const, title: 'Health and injuries', text: 'We ask about health or injury notes when you book. They’re seen only by Chris and kept [for how long].' },
-  { icon: 'camera' as const, title: 'Photos', text: 'We only take or share photos of people who’ve given consent at booking. You can change your mind at any time.' },
-  { icon: 'firstAid' as const, title: 'First aid', text: 'Chris is first-aid trained and a first-aid kit is at every session. If anyone is hurt, we stop the class and deal with it straight away, and let the school or a parent know.' },
+  { icon: 'shield' as const, title: 'Checked and insured', text: 'Chris is DBS-checked and holds £5 million instructor public liability insurance. Copies are available on request for schools and organisations.' },
+  { icon: 'users' as const, title: 'Teenagers', text: `Teenagers aged ${teenAges} learn on the Teenagers only course, booked by their school or youth group. Staff stay in the room throughout. On public courses the minimum age is 10, and under-16s attend with a participating adult.` },
+  { icon: 'heart' as const, title: 'Health and injuries', text: 'We ask about health or injury notes when you book. Telling us is your choice. Only Chris sees them, and they’re deleted 3 months after your course ends.', link: { href: '/health-information', label: 'Health information' } },
+  { icon: 'camera' as const, title: 'Photos', text: 'We ask for consent before taking or sharing any photo; for under-18s we ask a parent, guardian or the school. We never publish a child’s full name, and blur any name in shot. You can change your mind at any time.' },
+  { icon: 'firstAid' as const, title: 'First aid', text: 'A first-aid kit is at every class. If anyone is hurt, we stop the class and deal with it straight away, and let the school or a parent know the same day.' },
 ];
 
-/** Add each PDF to /public/documents and set its href. Until then the row says "Coming soon". */
-const documents: { title: string; href?: string }[] = [
-  { title: 'Safeguarding policy' },
-  { title: 'Booking terms and refunds' },
-  { title: 'Privacy policy' },
-  { title: '[Risk assessment template for schools]' },
-];
-const policyPdf = documents[0].href;
+/** Risk assessments are written for each organisation's venue, so they're sent on request. */
+const onRequest = [{ title: 'Risk assessment for schools and organisations', text: 'Written for your venue and sent on request.' }];
 ---
 
 <BaseLayout
   title="Safety and safeguarding"
-  description="How Just Self Defence keeps every course safe: DBS checks, insurance, first aid, photo consent and safeguarding for teenagers. For parents and schools."
+  description="How Just Self Defence keeps every course safe: safeguarding policy, insurance, first aid, photo consent, health information and booking terms. For parents and schools."
 >
   <section class="section" style="padding-top: 56px">
     <div class="container">
@@ -40,16 +35,9 @@ const policyPdf = documents[0].href;
           before booking is on this page.
         </p>
         <div class="btn-row">
-          {
-            policyPdf ? (
-              <a class="btn btn--primary" href={url(policyPdf)} download>
-                <Icon name="download" size={18} color="currentColor" /> Download the policy (PDF)
-              </a>
-            ) : (
-              <a class="btn btn--primary" href="#policies">See our policies</a>
-            )
-          }
-          <a class="btn btn--outline" href="#concern">Contact the safeguarding lead</a>
+          <a class="btn btn--primary" href={url('/safeguarding-policy')}>Read the safeguarding policy</a>
+          <a class="btn btn--outline" href="#policies">All policies</a>
+          <a class="text-link" href="#concern">Contact the safeguarding lead</a>
         </div>
       </div>
     </div>
@@ -63,6 +51,9 @@ const policyPdf = documents[0].href;
             <Icon name={p.icon} size={30} />
             <h2 class="point__title h3-display">{p.title}</h2>
             <p class="muted">{p.text}</p>
+            {'link' in p && p.link && (
+              <a class="text-link" href={url(p.link.href)}>{p.link.label} <Icon name="arrowRight" size={18} /></a>
+            )}
           </div>
         ))
       }
@@ -70,9 +61,10 @@ const policyPdf = documents[0].href;
         <Icon name="flag" size={30} />
         <h2 class="point__title h3-display">Raising a concern</h2>
         <p class="muted">
-          Contact Chris at <a href={`mailto:${site.email}`}>{site.email}</a> or
-          <a href={site.phone.href}>{site.phone.display}</a>.
+          Email Chris Renton, our Designated Safeguarding Lead, at <a href={`mailto:${site.email}`}>{site.email}</a>.
+          If anyone is in immediate danger, call 999.
         </p>
+        <a class="text-link" href={url('/safeguarding-policy#reporting-and-useful-contacts')}>Who else you can contact <Icon name="arrowRight" size={18} /></a>
       </div>
     </div>
   </section>
@@ -84,19 +76,39 @@ const policyPdf = documents[0].href;
       </div>
       <ul class="docs">
         {
-          documents.map((d) => (
+          policies.map((d) => (
             <li>
               <span class="docs__name">
                 <Icon name="document" size={22} />
-                {d.title}
+                <span>
+                  <a href={url(d.href)}>{d.title}</a>
+                  <span class="docs__summary muted small">{d.summary}</span>
+                </span>
               </span>
-              {d.href ? (
-                <a href={url(d.href)} download class="text-link">
-                  Download PDF<span class="sr-only">: {d.title}</span>
+              <span class="docs__links">
+                <a href={url(d.href)} class="text-link">
+                  Read<span class="sr-only">: {d.title}</span>
                 </a>
-              ) : (
-                <span class="muted small">Coming soon</span>
-              )}
+                <a href={url(d.pdf)} download class="text-link">
+                  PDF<span class="sr-only">: {d.title}</span>
+                </a>
+              </span>
+            </li>
+          ))
+        }
+        {
+          onRequest.map((d) => (
+            <li>
+              <span class="docs__name">
+                <Icon name="document" size={22} />
+                <span>
+                  {d.title}
+                  <span class="docs__summary muted small">{d.text}</span>
+                </span>
+              </span>
+              <a href={`mailto:${site.email}?subject=${encodeURIComponent('Risk assessment request')}`} class="text-link">
+                Request
+              </a>
             </li>
           ))
         }
@@ -157,7 +169,23 @@ const policyPdf = documents[0].href;
   .docs__name {
     display: flex;
     gap: 12px;
-    align-items: center;
+    align-items: flex-start;
     font-weight: 600;
+    flex: 1 1 320px;
+  }
+  .docs__name a {
+    color: var(--c-white);
+  }
+  .docs__name a:hover {
+    color: var(--c-yellow);
+  }
+  .docs__summary {
+    display: block;
+    font-weight: 400;
+    margin-top: 2px;
+  }
+  .docs__links {
+    display: flex;
+    gap: 20px;
   }
 </style>

@@ -4,8 +4,12 @@
  */
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-export const url = (path: string): string =>
-  path.startsWith('/') && !path.startsWith('//') ? `${base}${path}` : path;
+export const url = (path: string): string => {
+  if (!path.startsWith('/') || path.startsWith('//')) return path;
+  // Already prefixed (e.g. a component calling url() on an href a page already passed through url()).
+  if (base && (path === base || path.startsWith(`${base}/`) || path.startsWith(`${base}#`) || path.startsWith(`${base}?`))) return path;
+  return `${base}${path}`;
+};
 
 /** Current path without the base or a trailing .html, for "active page" checks. */
 export const stripBase = (pathname: string): string =>

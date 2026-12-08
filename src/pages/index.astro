@@ -6,25 +6,26 @@ import SectionHeading from '../components/SectionHeading.astro';
 import UpcomingDates from '../components/UpcomingDates.astro';
 import CourseCard from '../components/CourseCard.astro';
 import PhaseGrid from '../components/PhaseGrid.astro';
-import PathwayCards from '../components/PathwayCards.astro';
+import EbookCover from '../components/EbookCover.astro';
+import BuyButton from '../components/BuyButton.astro';
 import FaqList from '../components/FaqList.astro';
 import Icon from '../components/Icon.astro';
 import chrisImage from '../assets/chris-renton.jpg';
 import { courses } from '../data/courses';
-import { homeFaqs, trustStats } from '../data/content';
-import { site } from '../config';
+import { homeFaqs, teenAges, trustStats } from '../data/content';
+import { shop, site } from '../config';
 ---
 
 <BaseLayout
   title="Home"
-  description="Practical self-defence classes in Leeds for complete beginners. No experience or fitness needed. 10 week and one-day courses at Swillington Village Hall."
+  description="Practical self-defence courses in Yorkshire for complete beginners. No experience or fitness needed. 10 Week and one-day Essentials courses at Swillington Village Hall, Leeds."
 >
   <section class="hero">
     <div class="container hero__inner">
       <div class="stack hero__copy" style="--stack-gap: 26px">
         <div>
-          <p class="eyebrow">Leeds · Swillington</p>
-          <h1>Practical self-defence classes in Leeds</h1>
+          <p class="eyebrow">West Yorkshire · Swillington</p>
+          <h1>Practical self-defence courses in Yorkshire</h1>
         </div>
         <p class="lead lead--lg">
           For beginners. No experience or fitness needed. Better awareness, more confidence, and the skills to avoid
@@ -45,20 +46,26 @@ import { site } from '../config';
     </div>
   </section>
 
-  <section class="section section--tight bg-green" aria-label="Why Just Self Defence">
-    <div class="container">
-      <ul class="stats">
-        {
-          trustStats.map((s) => (
-            <li>
-              <span class="stats__value">{s.value}</span>
-              <span class="stats__label">{s.label}</span>
-            </li>
-          ))
-        }
-      </ul>
+  <section class="section section--tight bg-green" aria-labelledby="host-band-title">
+    <div class="container host-band">
+      <div class="host-band__copy">
+        <Icon name="home" size={44} color="var(--c-white)" />
+        <div>
+          <p class="eyebrow host-band__eyebrow">Host a course</p>
+          <h2 id="host-band-title" class="host-band__title">Bring Just Self Defence to your area</h2>
+          <p class="host-band__text">
+            Anyone can host a course locally. Build an income or raise funds for your group; you run the bookings and
+            Chris delivers the training.
+          </p>
+        </div>
+      </div>
+      <div class="btn-row" style="gap: 14px">
+        <a class="btn btn--light" href={url('/host')}>How hosting works</a>
+        <a class="btn btn--outline" href={url('/host#enquiry')}>Talk to Chris</a>
+      </div>
     </div>
   </section>
+
 
   <section class="section">
     <div class="container">
@@ -68,7 +75,7 @@ import { site } from '../config';
       </div>
       <p class="muted catchup">
         <Icon name="repeat" size={20} />
-        Missed a week? Join a catch-up session to cover what you missed.
+        Missed a class? Join a catch-up class to cover what you missed.
       </p>
     </div>
   </section>
@@ -84,8 +91,25 @@ import { site } from '../config';
   </section>
 
   <section class="section">
-    <div class="container">
-      <PathwayCards />
+    <div class="container row pair">
+      <article class="card card--green pair__card">
+        <Icon name="school" size={32} color="var(--c-white)" />
+        <h3 class="h3-display">For organisations</h3>
+        <p class="on-green">A Teenagers only course for ages {teenAges}, or a bespoke course built around the time you have.</p>
+        <div class="pair__cta"><a class="btn btn--light" href={url('/organisations')}>See options</a></div>
+      </article>
+      <article class="card card--black-navy pair__card book-card">
+        <a href={url('/books')} class="book-card__cover" tabindex="-1" aria-hidden="true"><EbookCover size="sm" /></a>
+        <div class="book-card__copy">
+          <p class="eyebrow">The book</p>
+          <h3 class="h3-display">Getting Home Safely</h3>
+          <p class="muted">Chris’s true stories and practical self-protection, for anyone who wants to increase their safety.</p>
+          <div class="btn-row" style="gap: 12px">
+            <BuyButton href={shop.amazonUrl} label="Buy on Amazon" />
+            <a class="text-link" href={url('/books')}>About the book <Icon name="arrowRight" size={18} /></a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -106,6 +130,21 @@ import { site } from '../config';
         </p>
         <div><a class="btn btn--outline" href={url('/about')}>Read Chris’s story</a></div>
       </div>
+    </div>
+  </section>
+
+  <section class="section section--tight bg-green" aria-label="Why Just Self Defence">
+    <div class="container">
+      <ul class="stats">
+        {
+          trustStats.map((s) => (
+            <li>
+              <span class="stats__value">{s.value}</span>
+              <span class="stats__label">{s.label}</span>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
@@ -177,6 +216,82 @@ import { site } from '../config';
     font-size: 14px;
     font-weight: 500;
     color: var(--c-muted-on-green);
+  }
+
+  .host-band {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 40px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .host-band__copy {
+    flex: 1 1 560px;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+  .host-band__copy > :global(svg) {
+    flex: none;
+  }
+  .host-band__eyebrow {
+    color: var(--c-white);
+    margin-bottom: 6px;
+  }
+  .host-band__title {
+    font-size: clamp(32px, 3.4vw, 44px);
+  }
+  .host-band__text {
+    margin: 8px 0 0;
+    color: var(--c-muted-on-green);
+  }
+  @media (max-width: 560px) {
+    .host-band__copy {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  .pair__card {
+    flex: 1 1 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    --card-pad: 36px;
+  }
+  .pair__card h3 {
+    font-size: 32px;
+  }
+  .on-green {
+    color: var(--c-muted-on-green);
+  }
+  .pair__cta {
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  .card--black-navy {
+    background: var(--c-navy);
+  }
+  .book-card {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px;
+  }
+  .book-card__cover {
+    flex: 0 0 130px;
+  }
+  .book-card__cover :global(img) {
+    width: 130px;
+  }
+  .book-card__copy {
+    flex: 1 1 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .book-card__copy .eyebrow {
+    margin: 0;
   }
 
   .course-grid {

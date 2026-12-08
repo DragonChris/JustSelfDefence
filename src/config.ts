@@ -6,13 +6,11 @@
 export const site = {
   name: 'Just Self Defence',
   tagline:
-    'Practical self-defence classes in Leeds for adults and teens, taught by Chris Renton since 2005.',
+    'Practical self-defence courses in Yorkshire for adults and teens, taught by Chris Renton since 2005.',
   email: 'justselfdefence@gmail.com',
-  phone: { display: '07770 808979', href: 'tel:+447770808979', hours: 'Calls answered 8am–7pm' },
   /** Leave empty until the real page URL is confirmed; the link is hidden while empty. */
   facebookUrl: '',
   memberships: 'Member of ASMAA · Life member of the Self Defence Federation',
-  replyTime: 'Chris replies within [2 working days].',
 } as const;
 
 export const venue = {
@@ -39,9 +37,9 @@ export const booking = {
   livePlacesUrl: '',
   /** At or below this many places, the card says "Only N places left". */
   lowPlaces: 4,
-  /** Shown on event pages and the confirmation page. */
+  /** Shown on event pages and the confirmation page, with a link to the full booking terms. */
   refundPolicy:
-    'Full refund if we cancel. Deposits are refundable until the week before the course starts. [Refunds after that at Chris’s discretion.]',
+    'Deposits are refunded in full if you cancel more than a week before the course starts. Full refund if we cancel.',
 } as const;
 
 /**
@@ -51,10 +49,8 @@ export const booking = {
  */
 export const enquiryFormEndpoint = '';
 
-/** Ebook checkout links. Empty = button shows "coming soon" instead of a dead link. */
+/** The book. Sold on Amazon only. */
 export const shop = {
-  ebookPrice: '£4.99',
-  paperbackPrice: '£8.99',
-  payhipUrl: '',
-  amazonUrl: '',
+  bookTitle: 'Getting Home Safely',
+  amazonUrl: 'https://www.amazon.co.uk/dp/B0HQTFG199',
 } as const;

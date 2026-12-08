@@ -5,6 +5,7 @@
  * - With `enquiryFormEndpoint` set, posts there and shows an inline confirmation.
  * - Without it, opens the visitor's email app with the message filled in.
  */
+import { url } from '../lib/url';
 import { enquiryFormEndpoint, site } from '../config';
 import { enquiryInterests, type EnquiryInterest } from '../data/content';
 
@@ -65,12 +66,15 @@ const p = (name: string) => `${id}-${name}`;
     <p class="enquiry__error" role="alert" data-error hidden></p>
     <div class="enquiry__submit">
       <button type="submit" class="btn btn--primary">Send enquiry</button>
-      <span class="muted small">{site.replyTime}</span>
     </div>
+    <p class="muted small enquiry__privacy">
+      Your details go to Christopher Renton, trading as Just Self Defence, and are used only to reply to your enquiry.
+      See our <a href={url('/privacy-policy')}>privacy policy</a>.
+    </p>
   </form>
   <div class="enquiry__done" role="status" tabindex="-1" data-done hidden>
     <p class="h3-display">Thanks, your message is on its way.</p>
-    <p class="muted">Chris will reply to the email address you gave. Need an answer sooner? Call {site.phone.display}.</p>
+    <p class="muted">Chris will reply to the email address you gave.</p>
   </div>
 </div>
 
@@ -214,6 +218,12 @@ const p = (name: string) => `${id}-${name}`;
   }
   .enquiry__submit .btn {
     padding: 12px 28px;
+  }
+  .enquiry__privacy {
+    margin: 0;
+  }
+  .enquiry__privacy a {
+    color: inherit;
   }
   .enquiry__done {
     display: flex;

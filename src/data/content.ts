@@ -39,9 +39,9 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: 'Which Level 1 course should I choose?',
-    a: 'Both cover all four phases. The 10 Week Course gives you time to practise between sessions. The Essentials Course covers the basics in one 4-hour day.',
+    a: 'Both cover all four phases. The 10 Week Course gives you time to practise between classes. The Essentials Course covers the basics in one 4-hour day.',
   },
-  { q: 'What if I miss a week?', a: 'Join a catch-up session to cover anything you missed.' },
+  { q: 'What if I miss a class?', a: 'Join a catch-up class. Anyone who has done a Level 1 course can join any class on a 10 Week Course at a discounted price.' },
   {
     q: 'How old do you have to be?',
     a: '16 years old to attend on their own. If younger, they must be with a participating adult.',
@@ -50,10 +50,13 @@ export const homeFaqs: Faq[] = [
 ];
 
 export const hostFaqs: Faq[] = [
-  { q: 'Do I need any martial arts experience?', a: 'No. Chris teaches every session. You organise the venue and help fill the places.' },
-  { q: 'Which courses can I host?', a: '[Confirm: the 10 Week Course, the Essentials Course, or both.]' },
-  { q: 'What if not enough people book?', a: '[Minimum numbers and what happens: confirm]' },
-  { q: 'Can I raise money for a charity?', a: 'Yes. Many hosts run a course as a fundraiser. [Confirm how the split works.]' },
+  { q: 'Do I need any martial arts experience?', a: 'No. Chris teaches the course. You organise the venue, promotion and bookings.' },
+  { q: 'What course can I host?', a: 'A beginner-friendly self-defence course, typically 4 hours. Get in touch to talk about other course options.' },
+  { q: 'Who handles bookings and payments?', a: 'You do. You set the ticket price, take bookings and payments through your own booking page, and look after participant details and enquiries. People book with you, so your own booking and refund terms apply.' },
+  { q: 'How many people can come?', a: 'We recommend 8 to 16 participants. The maximum is 16.' },
+  { q: 'How old do participants need to be?', a: '16 or over, or 12 and over with a parent or guardian taking part.' },
+  { q: 'Can I raise money for a charity?', a: 'Yes. You keep what’s left after the instructor fee and your other costs, so it can go to your cause.' },
+  { q: 'Do you travel outside West Yorkshire?', a: 'Courses run mainly in West Yorkshire. Elsewhere may be possible, but extra travel or accommodation costs may apply.' },
 ];
 
 export const safeguardingFaqs: Faq[] = [

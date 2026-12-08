@@ -19,7 +19,8 @@ Internal links go through `url()` in `src/lib/url.ts`, so moving to a custom dom
 
 | Change this…                          | …in this file                     |
 | ------------------------------------- | --------------------------------- |
-| Email, phone, venue, booking, Payhip  | `src/config.ts`                   |
+| Email, venue, booking, book link      | `src/config.ts`                   |
+| Policies (privacy, terms, safeguarding, health) | `src/pages/*.md`, `src/data/policies.ts` |
 | Course facts, prices, cross-links     | `src/data/courses.ts`             |
 | Course runs: dates, places, tickets   | `src/data/runs/*.json`            |
 | FAQs, phases, credentials, stats      | `src/data/content.ts`             |
@@ -27,7 +28,8 @@ Internal links go through `url()` in `src/lib/url.ts`, so moving to a custom dom
 | Colours, type, buttons, cards         | `src/styles/global.css` (tokens)  |
 
 Pages: `/`, `/courses`, `/level-1`, `/one-day-course` (Essentials), `/level-2`, `/organisations`,
-`/teens-and-schools`, `/safeguarding`, `/host`, `/book`, `/about`, `/contact`, `/books` (ebook).
+`/teens-and-schools`, `/safeguarding`, `/host`, `/book`, `/about`, `/contact`, `/books` (the book),
+`/safeguarding-policy`, `/booking-terms`, `/privacy-policy`, `/health-information`.
 Old HubSpot URLs redirect via `astro.config.mjs`.
 
 Text in **[square brackets]** is a fact still to confirm with Chris (carried over from the design).
@@ -66,12 +68,12 @@ post directly; until then it opens the visitor's email app with the message fill
 ## Before launch
 
 - [ ] Set `site` in `astro.config.mjs` to the real domain (canonical URLs)
-- [ ] Enquiry form endpoint, Payhip and Amazon links, Facebook URL (`src/config.ts`)
+- [ ] Enquiry form endpoint and Facebook URL (`src/config.ts`); the book links to Amazon only
 - [ ] Real photos for course/teen pages, ebook cover, venue map
-- [ ] Policy PDFs in `public/documents/` and their `href`s in `src/pages/safeguarding.astro`
+- [x] Policies published as pages (`src/pages/*-policy.md`, `booking-terms.md`, `health-information.md`, listed in `src/data/policies.ts`) with PDF copies in `public/documents/` — after editing one, run `node scripts/policy-pdfs.mjs` after a build to refresh the PDFs
 - [ ] Replace the example agenda in `src/data/agenda.ts`
 - [x] Stripe: January 2027 run published (Full course £90, Deposit £10); old £90 link switched off
 - [ ] Stripe: add repository secrets `STRIPE_API_KEY` (and optionally `STRIPE_SYNC_KEY`)
-      and refund policy (`booking.refundPolicy` in `src/config.ts`)
+      (refund wording is `booking.refundPolicy` in `src/config.ts`, full terms on `/booking-terms`)
 - [ ] Cancel the Bookwhen subscription once the first Stripe booking has gone through
 - [ ] Teen ages: the design says 13–17 in some places and 12–18 in others (`teenAges` in `src/data/content.ts`)

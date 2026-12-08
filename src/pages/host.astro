@@ -4,25 +4,33 @@ import SectionHeading from '../components/SectionHeading.astro';
 import FaqList from '../components/FaqList.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import Icon from '../components/Icon.astro';
+import { url } from '../lib/url';
 import { hostFaqs } from '../data/content';
 
 const steps = [
-  { title: 'Register interest', text: 'Tell us where you’d like to run it and who for.' },
-  { title: 'Plan it together', text: 'Pick a venue and dates. We provide the course, promotion material and the booking page.' },
-  { title: 'Fill the places', text: 'You spread the word locally. People book online.' },
-  { title: 'Chris teaches, you earn', text: 'We deliver the training. You keep the agreed share.' },
+  { title: 'Get in touch', text: 'Talk to us about dates, course options and instructor availability.' },
+  { title: 'Book a venue', text: 'Find a suitable hall or room in your area: a community centre, gym, school or workplace.' },
+  { title: 'Promote it', text: 'Spread the word through social media, local groups, workplaces, posters and word of mouth. We can help where available.' },
+  { title: 'Run your bookings', text: 'You set the ticket price and take bookings and payments through your own booking page.' },
+  { title: 'Chris teaches', text: 'On the day, Chris arrives and delivers the course. You keep what’s left after costs.' },
 ];
-const numbers = [
-  ['Places sold', '[12]'],
-  ['Price per person', '[£…]'],
-  ['Total taken', '[£…]'],
-  ['Your share', '[£…]'],
+const numbers: { label: string; value: string; kind?: 'cost' | 'total' }[] = [
+  { label: '16 participants × £55 ticket', value: '£880' },
+  { label: 'Instructor fee (4-hour course)', value: '−£190', kind: 'cost' },
+  { label: 'Venue hire (average)', value: '−£110', kind: 'cost' },
+  { label: 'Left for you or your cause', value: '£580', kind: 'total' },
+];
+const course = [
+  { icon: 'clock' as const, label: 'Length', value: 'Typically 4 hours, beginner-friendly' },
+  { icon: 'group' as const, label: 'Group size', value: '8–16 recommended, 16 maximum' },
+  { icon: 'person' as const, label: 'Ages', value: '16+, or 12+ with a parent or guardian taking part' },
+  { icon: 'pin' as const, label: 'Where', value: 'Mainly West Yorkshire. Elsewhere may be possible; extra travel or accommodation costs may apply.' },
 ];
 ---
 
 <BaseLayout
   title="Host a course"
-  description="Host a Just Self Defence course in your area. Build an income or raise funds for a cause: we deliver the training, you keep the profit. No experience needed."
+  description="Host a Just Self Defence course in your area. Build an income or raise funds for a cause: you run the bookings, Chris delivers the training, you keep the profit. No experience needed."
 >
   <section class="section" style="padding-top: 80px; padding-bottom: 80px">
     <div class="container row split" style="--row-gap: 56px">
@@ -52,7 +60,7 @@ const numbers = [
 
   <section class="section bg-navy">
     <div class="container">
-      <SectionHeading eyebrow="How it works" title="Four steps" />
+      <SectionHeading eyebrow="How it works" title="How hosting works" />
       <ol class="steps">
         {
           steps.map((s, i) => (
@@ -76,38 +84,63 @@ const numbers = [
         <p class="eyebrow">The numbers</p>
         <h2 class="h3-display numbers__title">What a host could earn</h2>
         <table>
-          <caption class="muted">Example: one 10 Week Course [use the real example from today’s Host page]</caption>
+          <caption class="muted">Example: one 4-hour course with 16 people. You set the ticket price, and venue costs vary.</caption>
           <tbody>
             {
-              numbers.map(([k, v], i) => (
-                <tr class:list={[i === numbers.length - 1 && 'is-total']}>
-                  <th scope="row">{k}</th>
-                  <td>{v}</td>
+              numbers.map((n) => (
+                <tr class:list={[n.kind === 'total' && 'is-total', n.kind === 'cost' && 'is-cost']}>
+                  <th scope="row">{n.label}</th>
+                  <td>{n.value}</td>
                 </tr>
               ))
             }
           </tbody>
         </table>
+        <p class="muted small numbers__note">An example only, not a guarantee. What you earn depends on your ticket price, numbers and costs.</p>
       </div>
       <div class="provide">
         <div class="card">
           <h3 class="h3-display provide__title">You provide</h3>
           <ul class="icon-list">
-            <li><Icon name="check" size={18} />A suitable hall or room</li>
-            <li><Icon name="check" size={18} />Local promotion: posters, social media, word of mouth</li>
-            <li><Icon name="check" size={18} />[Anything else hosts provide]</li>
+            <li><Icon name="check" size={18} />A suitable venue</li>
+            <li><Icon name="check" size={18} />Promotion: posters, social media, local groups, word of mouth</li>
+            <li><Icon name="check" size={18} />Bookings and payments, through your own booking page</li>
+            <li><Icon name="check" size={18} />Basic event admin and participant enquiries</li>
           </ul>
         </div>
         <div class="card card--green">
           <h3 class="h3-display provide__title">We provide</h3>
           <ul class="icon-list">
-            <li><Icon name="check" size={18} />A DBS-checked, insured instructor</li>
-            <li><Icon name="check" size={18} />Online booking and payments</li>
-            <li><Icon name="check" size={18} />Posters and social posts</li>
-            <li><Icon name="check" size={18} />[Host pack: agreement and guides]</li>
+            <li><Icon name="check" size={18} />A qualified, insured instructor</li>
+            <li><Icon name="check" size={18} />DBS and safeguarding</li>
+            <li><Icon name="check" size={18} />A structured course and training equipment</li>
+            <li><Icon name="check" size={18} />Safety briefing and enrolment forms</li>
+            <li><Icon name="check" size={18} />Support, and promotion help where available</li>
           </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section section--flush-top">
+    <div class="container">
+      <SectionHeading eyebrow="Course information" title="What you’re hosting" />
+      <ul class="row course-facts">
+        {
+          course.map((c) => (
+            <li class="card card--raised">
+              <Icon name={c.icon} size={26} />
+              <span class="label">{c.label}</span>
+              <span>{c.value}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="muted small" style="margin-top: 16px">
+        Hosted courses follow our <a href={url('/safeguarding-policy')}>safeguarding policy</a>, which hosts share with
+        their venue. People book with you, so your own booking and refund terms apply
+        (see <a href={url('/booking-terms#organisation-bookings-and-hosted-courses')}>our booking terms</a>).
+      </p>
     </div>
   </section>
 
@@ -122,7 +155,7 @@ const numbers = [
     <div class="container row" style="--row-gap: 56px">
       <div class="side">
         <SectionHeading eyebrow="Register interest" title="Start hosting">
-          <p class="muted">Once you’ve registered, we’ll send the host pack and arrange a call.</p>
+          <p class="muted">Get in touch to talk through dates, course options and instructor availability. Then we’ll send the full Host Success Pack.</p>
         </SectionHeading>
       </div>
       <div class="main form-wrap"><EnquiryForm title="Host enquiry" interest="hosting" /></div>
@@ -156,7 +189,7 @@ const numbers = [
     gap: 20px;
   }
   .steps li {
-    flex: 1 1 240px;
+    flex: 1 1 200px;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -178,6 +211,28 @@ const numbers = [
   .numbers {
     flex: 1.2 1 420px;
     --card-pad: 36px;
+  }
+  .numbers__note {
+    margin: 14px 0 0;
+  }
+  .is-cost td {
+    color: var(--c-muted);
+    font-weight: 500;
+  }
+  .course-facts {
+    list-style: none;
+    margin: 32px 0 0;
+    padding: 0;
+  }
+  .course-facts li {
+    flex: 1 1 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    --card-pad: 24px;
+  }
+  .course-facts a {
+    color: inherit;
   }
   .numbers__title {
     font-size: 32px;

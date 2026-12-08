@@ -48,14 +48,17 @@ const details = Object.fromEntries(
 
       <h2 class="confirm__h2">What happens next</h2>
       <ol class="confirm__steps">
-        <li>Chris will email you joining details before the first class. {site.replyTime}</li>
+        <li>Chris will email you joining details before the first class.</li>
         <li>Arrive about 10 minutes early. {venue.parking}</li>
         <li>Wear comfortable clothes and trainers, and bring a drink of water. No fitness needed.</li>
       </ol>
-      <p class="muted small">{booking.refundPolicy}</p>
+      <p class="muted small">
+        {booking.refundPolicy} Read the full <a href={url('/booking-terms')}>booking terms and refunds</a>, and
+        how we look after your details in our <a href={url('/privacy-policy')}>privacy policy</a> and
+        <a href={url('/health-information')}>health information</a>.
+      </p>
       <p class="muted small" style="margin-top: 8px">
-        Something not right? Email <a href={`mailto:${site.email}`}>{site.email}</a> or call
-        <a href={site.phone.href}>{site.phone.display}</a>.
+        Something not right? Email <a href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
       <p style="margin-top: 32px"><a class="btn btn--outline" href={url('/')}>Back to the home page</a></p>
     </div>
