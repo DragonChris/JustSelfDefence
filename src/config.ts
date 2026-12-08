@@ -39,7 +39,7 @@ export const booking = {
   lowPlaces: 4,
   /** Shown on event pages and the confirmation page, with a link to the full booking terms. */
   refundPolicy:
-    'Deposits are refunded in full if you cancel more than a week before the course starts. Full refund if we cancel.',
+    'Cancel more than a week before the course starts and your deposit, or your full payment, is refunded in full. Full refund if we cancel.',
 } as const;
 
 /**

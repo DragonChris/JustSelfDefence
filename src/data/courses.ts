@@ -103,10 +103,10 @@ export const courses: Course[] = [
     facts: [
       { icon: 'users', label: 'Who it’s for', value: 'Beginners short on time' },
       { icon: 'clock', label: 'Length', value: '4 hours in one day' },
-      { icon: 'calendar', label: 'When', value: '[Day and start time]' },
+      { icon: 'calendar', label: 'When', value: 'Coming soon' },
       { icon: 'pin', label: 'Venue', value: venueName },
       { icon: 'pound', label: 'Price', value: '£45 at Swillington Village Hall. Prices at other venues may vary.' },
-      { icon: 'group', label: 'Group size', value: '[Up to n]' },
+      { icon: 'group', label: 'Group size', value: 'Up to 14' },
       { icon: 'person', label: 'Age', value: 'Under-16s with a participating adult' },
       { icon: 'shirt', label: 'What to wear', value: 'Comfortable clothes and trainers' },
     ],
@@ -145,7 +145,7 @@ export const courses: Course[] = [
     facts: [
       { icon: 'users', label: 'Who it’s for', value: 'Anyone who’s completed any Level 1 course, including the Teenagers only course' },
       { icon: 'clock', label: 'Length', value: '1 hour a week for 10 consecutive weeks' },
-      { icon: 'calendar', label: 'When', value: '[Day and time]' },
+      { icon: 'calendar', label: 'When', value: 'Coming soon' },
       { icon: 'pin', label: 'Venue', value: venueName },
       { icon: 'pound', label: 'Price', value: '£10 a class, paid at the start of each class. Level 2 runs once enough people sign up; if it doesn’t run, you get a full refund of anything paid.' },
       { icon: 'group', label: 'Group size', value: 'Up to 12' },

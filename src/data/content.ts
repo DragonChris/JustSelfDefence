@@ -26,7 +26,7 @@ export const credentials = [
   '2nd Dan Self Defence Instructor',
   '1st Dan Chen Sao Kung Fu Instructor',
   'Qualified personal trainer · Diploma in Health and Fitness',
-  'Life member of the Self Defence Federation',
+  'Life member of the Self Defence Federation since 2006',
   'ASMAA member',
   'DBS-checked and fully insured',
   'UK Martial Arts Show Hall of Fame: Top Martial Artist 2025, Top Instructor 2026',

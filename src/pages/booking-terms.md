@@ -24,6 +24,7 @@ These terms apply to every Just Self Defence (JSD) course you book with us. By b
 | --- | --- |
 | You cancel more than a week before the course starts | Your deposit is refunded in full |
 | You cancel within a week of the start | Your deposit is not refunded |
+| You paid £90 in full and cancel more than a week before the course starts | You get the full £90 back |
 | We cancel or postpone for unforeseen circumstances | You get a full refund of everything paid, or you can move to another date |
 | A Level 2 course doesn't get enough students to run | You get a full refund of anything paid |
 | You stop attending part way through a course | Classes already paid for are not refunded; you can use catch-up classes to make up what you missed |
