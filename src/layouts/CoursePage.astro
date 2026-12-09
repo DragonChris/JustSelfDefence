@@ -61,7 +61,26 @@ const classSteps = [
   { title: 'Learn and practise', text: 'Short demonstrations, then practise in pairs at your own pace.' },
   { title: 'Wrap up', text: 'A recap of what you covered and time for questions.' },
 ];
-const steps = isEssentials ? essentialsSteps : classSteps;
+const level2Steps = [
+  {
+    title: 'Building on Your Foundations',
+    text: 'Develop the skills and knowledge from Level 1, improving your understanding of practical self-defence and personal safety.',
+  },
+  {
+    title: 'More Challenging Training',
+    text: 'Take part in practical exercises, drills and scenarios designed to test your awareness, reactions and decision-making.',
+  },
+  {
+    title: 'Understanding Your Attacker',
+    text: 'Explore threat assessment, tactical communication, distraction, deception and how to respond to different situations.',
+  },
+  {
+    title: 'Developing Confidence and Control',
+    text: 'Work on your mindset, The Switch, controlled aggression and choosing the most appropriate response under pressure.',
+  },
+];
+const isLevel2 = slug === 'level-2';
+const steps = isEssentials ? essentialsSteps : isLevel2 ? level2Steps : classSteps;
 ---
 
 <BaseLayout title={course.fullName} description={description}>
@@ -241,6 +260,25 @@ const steps = isEssentials ? essentialsSteps : classSteps;
           ))
         }
       </ol>
+      {
+        isLevel2 && (
+          <>
+            <p class="lead steps-summary">
+              Level 2 is about developing what you have already learned, understanding situations in greater depth and
+              becoming more confident in your decisions.
+            </p>
+            <div class="card card--outline-yellow steps-note">
+              <h3 class="h3-display">Please be aware</h3>
+              <p>
+                Level 2 introduces conditioning training. This is built up gradually throughout the course and is designed to
+                help you become more familiar with physical impact and understand how it feels. Training is progressive and
+                adapted to the individual.
+              </p>
+              <p>The exercises involve being struck or receiving controlled impact.</p>
+            </div>
+          </>
+        )
+      }
     </div>
   </section>
 
@@ -409,6 +447,23 @@ const steps = isEssentials ? essentialsSteps : classSteps;
   }
   .steps p {
     font-size: 16px;
+  }
+  .steps-summary {
+    margin: 40px 0 0;
+    max-width: 760px;
+  }
+  .steps-note {
+    margin-top: 32px;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .steps-note h3 {
+    font-size: 24px;
+  }
+  .steps-note p {
+    margin: 0;
   }
 
   .next {
