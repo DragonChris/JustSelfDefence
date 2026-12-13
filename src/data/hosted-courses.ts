@@ -53,7 +53,7 @@ export const hostedSection = {
   /** Home page promo card */
   promo: {
     label: 'One-day courses',
-    heading: 'Can’t do Sundays? Try a one-day course in Aberford',
+    heading: 'Try a one-day Adult or Teenager course in Aberford, book now for January',
     button: 'See dates & book',
     href: '/book#aberford',
   },
