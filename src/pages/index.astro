@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import UpcomingDates from '../components/UpcomingDates.astro';
+import HostedPromo from '../components/HostedPromo.astro';
 import CourseCard from '../components/CourseCard.astro';
 import PhaseGrid from '../components/PhaseGrid.astro';
 import EbookCover from '../components/EbookCover.astro';
@@ -42,7 +43,9 @@ import { shop, site } from '../config';
 
   <section class="section">
     <div class="container">
-      <UpcomingDates />
+      <UpcomingDates>
+        <HostedPromo slot="promo" />
+      </UpcomingDates>
     </div>
   </section>
 

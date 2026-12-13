@@ -1,14 +1,28 @@
 ---
 /**
- * "Hosted Courses" block for /courses: dates Chris teaches that an independent organiser books.
+ * Hosted-course dates (Chris teaches, an independent organiser books) as cards, plus the shared
+ * venue / what to bring / price details once below. Used on /courses and /book#aberford.
  * No Stripe: each card has Call / Text buttons for the organiser. Data: src/data/hosted-courses.ts.
- * Finished courses are dropped at build time and removed in the browser (data-hide-after),
+ * Finished courses are dropped at build time and removed in the browser (HideFinishedHosted),
  * and the whole section hides when none are left.
  */
 import Icon from './Icon.astro';
 import SectionHeading from './SectionHeading.astro';
+import HideFinishedHosted from './HideFinishedHosted.astro';
 import { dateParts } from '../data/events';
-import { formatPhone, formatTime, getUpcomingHosted, hostedSection as s, mapsUrl } from '../data/hosted-courses';
+import { formatPhone, formatTime, getUpcomingHosted, hostedSection, mapsUrl } from '../data/hosted-courses';
+
+interface Props {
+  /** Which wording to use (see hostedSection in the data file). */
+  page?: 'courses' | 'book';
+}
+const { page = 'courses' } = Astro.props;
+const s = hostedSection;
+const text = s[page];
+const sectionId = 'id' in text ? text.id : undefined;
+const headingId = `hosted-heading-${page}`;
+/** /courses: "9:00am to 1:00pm"; /book: "9:00am–1:00pm" */
+const timeSep = page === 'book' ? '–' : ' to ';
 
 const courses = getUpcomingHosted();
 const map = mapsUrl(s.venue.postcode);
@@ -17,10 +31,15 @@ const organisers = [...new Set(courses.map((c) => `${c.organiser}|${c.phone}`))]
 
 {
   courses.length > 0 && (
-    <section class="section hosted" aria-labelledby="hosted-heading" data-hosted>
+    <section
+      class:list={['section', 'hosted', `hosted--${page}`]}
+      id={sectionId}
+      aria-labelledby={headingId}
+      data-hosted
+    >
       <div class="container">
-        <SectionHeading eyebrow="Hosted courses" title={s.heading} id="hosted-heading">
-          <p class="lead hosted__sub">{s.subheading}</p>
+        <SectionHeading eyebrow={text.eyebrow} title={text.heading} id={headingId}>
+          <p class="lead hosted__sub">{text.subheading}</p>
           <p class="muted hosted__intro">
             These courses are booked through the organiser, not on this website. Call or text to book your place.
           </p>
@@ -29,7 +48,7 @@ const organisers = [...new Set(courses.map((c) => `${c.organiser}|${c.phone}`))]
         <ul class="hosted__list">
           {courses.map((c) => {
             const d = dateParts(c.startIso);
-            const time = `${formatTime(c.start)} to ${formatTime(c.end)}`;
+            const time = `${formatTime(c.start)}${timeSep}${formatTime(c.end)}`;
             const ctx = `${c.title}, ${d.long}`;
             return (
               <li class="hosted-card card" data-hide-after={c.endIso}>
@@ -101,20 +120,12 @@ const organisers = [...new Set(courses.map((c) => `${c.organiser}|${c.phone}`))]
   )
 }
 
-<script>
-  // Remove finished courses even if the site hasn't been rebuilt; hide the section if none are left.
-  const now = Date.now();
-  document.querySelectorAll<HTMLElement>('[data-hide-after]').forEach((el) => {
-    if (new Date(el.dataset.hideAfter!).getTime() < now) el.remove();
-  });
-  document.querySelectorAll<HTMLElement>('[data-hosted]').forEach((sec) => {
-    if (!sec.querySelector('[data-hide-after]')) sec.remove();
-  });
-</script>
+<HideFinishedHosted />
 
 <style>
   .hosted {
     border-top: 1px solid var(--c-hairline);
+    scroll-margin-top: 80px;
   }
   .hosted__sub {
     font-weight: 600;

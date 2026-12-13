@@ -9,6 +9,7 @@ import LivePlaces from '../components/LivePlaces.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import VenueMap from '../components/VenueMap.astro';
+import HostedCourses from '../components/HostedCourses.astro';
 import { courses } from '../data/courses';
 import { dateParts, getUpcomingEvents } from '../data/events';
 import { venue } from '../config';
@@ -81,6 +82,8 @@ for (const e of events) {
   </section>
   <HidePastEvents />
 <LivePlaces />
+
+  <HostedCourses page="book" />
 
   <section class="section section--flush-top" aria-labelledby="how-title">
     <div class="container">

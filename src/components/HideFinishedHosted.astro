@@ -1,0 +1,17 @@
+---
+/**
+ * Removes hosted courses that have finished since the last build ([data-hide-after] = end time),
+ * then removes any hosted block ([data-hosted]) with no course left in it.
+ * The promo card carries the last course's end time, so it goes with the last course.
+ */
+---
+
+<script>
+  const now = Date.now();
+  document.querySelectorAll<HTMLElement>('[data-hide-after]').forEach((el) => {
+    if (new Date(el.dataset.hideAfter!).getTime() < now) el.remove();
+  });
+  document.querySelectorAll<HTMLElement>('[data-hosted]').forEach((block) => {
+    if (!block.querySelector('[data-hide-after]') && !block.hasAttribute('data-hide-after')) block.remove();
+  });
+</script>

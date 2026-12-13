@@ -12,6 +12,10 @@
     if (new Date(el.dataset.start!).getTime() < now) el.remove();
   });
   document.querySelectorAll<HTMLElement>('[data-events]').forEach((list) => {
-    if (!list.querySelector('[data-start]')) list.closest('[data-events-wrap]')?.setAttribute('data-empty', '');
+    if (list.querySelector('[data-start]')) return;
+    const wrap = list.closest<HTMLElement>('[data-events-wrap]');
+    wrap?.setAttribute('data-empty', '');
+    // The "No dates scheduled" message ships with `hidden` when there are dates; reveal it now.
+    wrap?.querySelectorAll<HTMLElement>('[data-empty-msg]').forEach((msg) => (msg.hidden = false));
   });
 </script>
