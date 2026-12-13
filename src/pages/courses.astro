@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import PathwayCards from '../components/PathwayCards.astro';
 import CtaBand from '../components/CtaBand.astro';
+import HostedCourses from '../components/HostedCourses.astro';
 import Icon from '../components/Icon.astro';
 import { courses } from '../data/courses';
 import { agenda, details, type Cell } from '../data/agenda';
@@ -183,6 +184,8 @@ const cellNotes: Record<string, string> = {
       <p class="muted small scroll-hint">Scroll sideways to see all three courses.</p>
     </div>
   </section>
+
+  <HostedCourses />
 
   <CtaBand
     title="Not sure? Start with the 10 Week Course."
