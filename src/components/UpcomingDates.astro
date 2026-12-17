@@ -51,6 +51,7 @@ const tile = extra ?? (events.length < limit ? notify : undefined);
 
   <ul class="upcoming__list" data-events>
     {events.map((event) => <EventCard event={event} />)}
+    <slot name="promo" />
     {
       tile && (
         <li class="upcoming__tile card card--dashed">
@@ -66,7 +67,7 @@ const tile = extra ?? (events.length < limit ? notify : undefined);
     }
   </ul>
 
-  <div class="upcoming__empty card card--dashed" role="status">
+  <div class="upcoming__empty card card--dashed" role="status" data-empty-msg hidden={events.length > 0}>
     <Icon name="calendar" size={28} />
     <div>
       <h3>No dates scheduled right now</h3>
@@ -132,8 +133,12 @@ const tile = extra ?? (events.length < limit ? notify : undefined);
     font-size: 18px;
     margin-bottom: 4px;
   }
-  [data-empty] .upcoming__list {
+  /* No bookable dates: keep only a hosted-course promo (if any) from the list */
+  [data-empty] .upcoming__list > :not([data-hosted]) {
     display: none;
+  }
+  [data-empty] .upcoming__list:has(> [data-hosted]) {
+    margin-bottom: 20px;
   }
   [data-empty] .upcoming__empty {
     display: flex;

@@ -1,0 +1,37 @@
+---
+/**
+ * Map of the venue (Google Maps embed, no API key needed). Loads only when scrolled into view.
+ * The privacy policy mentions that this map comes from Google.
+ */
+import { venue } from '../config';
+
+const src = `https://www.google.com/maps?q=${encodeURIComponent(venue.address)}&z=15&output=embed`;
+---
+
+<div class="venue-map">
+  <iframe
+    src={src}
+    title={`Map showing ${venue.name}, ${venue.shortAddress}`}
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    allowfullscreen></iframe>
+</div>
+
+<style>
+  .venue-map {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--c-placeholder);
+    border: 1px solid var(--c-hairline);
+  }
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>

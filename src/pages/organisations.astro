@@ -5,7 +5,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import Icon from '../components/Icon.astro';
-import groupImage from '../assets/involve-leeds-group.jpg';
+import hamaraImage from '../assets/hamara-group-certificates.jpg';
+import involveImage from '../assets/group-certificates-names-blurred.jpg';
 import { site } from '../config';
 import { teenAges } from '../data/content';
 
@@ -17,7 +18,7 @@ const offers = [
     facts: [
       ['Ages', teenAges],
       ['Level', '1'],
-      ['Length', '[Confirm]'],
+      ['Length', '3 hours'],
       ['Where', 'Your venue'],
     ],
     cta: { label: 'Enquire about the teen course', href: '/teens-and-schools' },
@@ -25,7 +26,7 @@ const offers = [
   {
     icon: 'users' as const,
     title: 'Bespoke courses',
-    text: 'A course built around your group and the time you have: one session, a half day, or several weeks. For workplaces, community groups, charities and clubs.',
+    text: 'A course built around your group and the time you have: a single class, a half day, or several weeks. For workplaces, community groups, charities and clubs.',
     facts: [
       ['Length', 'You choose'],
       ['Group', 'Your team or members'],
@@ -55,7 +56,24 @@ const offers = [
         </div>
       </div>
       <div class="split__media">
-        <Image src={groupImage} alt="Chris with a mixed group of teenagers and adults holding their Just Self Defence certificates after a course with Involve Leeds" class="rounded-img" loading="eager" />
+        <div class="media-stack">
+          <Image
+            src={hamaraImage}
+            alt="Women from a Hamara Leeds course with Chris Renton, holding their Just Self Defence certificates"
+            class="rounded-img"
+            loading="eager"
+            widths={[480, 800, 1200]}
+            sizes="(max-width: 900px) 100vw, 560px"
+          />
+          <Image
+            src={involveImage}
+            alt="An Involve Leeds group with Chris Renton, holding their Just Self Defence certificates"
+            class="rounded-img"
+            loading="eager"
+            widths={[480, 800, 1200]}
+            sizes="(max-width: 900px) 100vw, 560px"
+          />
+        </div>
       </div>
     </div>
   </section>
@@ -94,7 +112,11 @@ const offers = [
           A six-week course in Hunslet, funded by Get Set Leeds Local with Involve Community Centre, was covered by South
           Leeds Life.
         </p>
-        <p class="muted small">[Link to the South Leeds Life article]</p>
+        <p class="small">
+          <a class="text-link" href="https://southleedslife.com/womens-self-defence-classes-a-success/" target="_blank" rel="noopener">
+            Read the South Leeds Life article<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
       </div>
       <div class="card safeguard">
         <Icon name="shield" size={32} />
@@ -102,7 +124,7 @@ const offers = [
         <ul class="icon-list icon-list--inline">
           <li><Icon name="check" size={18} />DBS-checked</li>
           <li><Icon name="check" size={18} />Fully insured</li>
-          <li><Icon name="check" size={18} />[First aid trained: confirm]</li>
+          <li><Icon name="check" size={18} />First-aid kit at every class</li>
           <li><Icon name="check" size={18} />Consent forms collected</li>
         </ul>
         <a class="text-link" href={url('/safeguarding')}>Safety and safeguarding <Icon name="arrowRight" size={18} /></a>
@@ -144,6 +166,11 @@ const offers = [
   }
   .split__copy {
     flex: 1.1 1 460px;
+  }
+  .media-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
   .split__media {
     flex: 1 1 400px;

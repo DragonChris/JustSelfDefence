@@ -1,0 +1,14 @@
+[
+  {
+    "id": "2027-01-level-1",
+    "status": "on-sale",
+    "capacity": 14,
+    "bookedOffline": 0,
+    "waitingList": true,
+    "paymentLinks": [
+      "plink_1UjykwPm6sFh2RLRkWboHAHA",
+      "plink_1Ujyl0Pm6sFh2RLRSDMs2vlp"
+    ],
+    "retiredLinks": []
+  }
+]

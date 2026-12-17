@@ -1,0 +1,80 @@
+---
+/**
+ * Home page promo tile for hosted one-day courses (booked through the organiser, not Stripe).
+ * Sits in the "Book your place" list, before "No date that suits?". Text and dates come from
+ * src/data/hosted-courses.ts; the tile hides itself once the last hosted course has finished.
+ */
+import { url } from '../lib/url';
+import Icon from './Icon.astro';
+import HideFinishedHosted from './HideFinishedHosted.astro';
+import { getUpcomingHosted, hostedSection, promoLines } from '../data/hosted-courses';
+
+const list = getUpcomingHosted();
+const p = hostedSection.promo;
+const [dates, sessions, where] = list.length ? promoLines(list) : [];
+const lastEnd = list.at(-1)?.endIso;
+---
+
+{
+  list.length > 0 && (
+    <li class="promo card" data-hosted data-hide-after={lastEnd}>
+      <span class="tag tag--green promo__label">{p.label}</span>
+      <h3 class="promo__title">{p.heading}</h3>
+      <ul class="promo__lines">
+        <li><Icon name="calendar" size={16} color="var(--c-mint)" />{dates}</li>
+        <li><Icon name="clock" size={16} color="var(--c-mint)" />{sessions}</li>
+        <li><Icon name="pin" size={16} color="var(--c-mint)" />{where}</li>
+      </ul>
+      <a class="btn btn--outline promo__btn" href={url(p.href)}>
+        {p.button}
+        <Icon name="arrowRight" size={18} color="currentColor" />
+      </a>
+    </li>
+  )
+}
+<HideFinishedHosted />
+
+<style>
+  .promo {
+    list-style: none;
+    flex: 1 1 300px;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    --card-pad: 24px;
+    border-top: 4px solid var(--c-mint);
+  }
+  .promo__label {
+    align-self: flex-start;
+  }
+  .promo__title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .promo__lines {
+    list-style: none;
+    margin: 0;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--c-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15px;
+    color: var(--c-muted);
+  }
+  .promo__lines li {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .promo__lines :global(svg) {
+    flex: none;
+    margin-top: 3px;
+  }
+  .promo__btn {
+    margin-top: auto;
+    width: 100%;
+  }
+</style>

@@ -12,8 +12,8 @@ import { nextBookingUrl } from '../data/events';
 ---
 
 <BaseLayout
-  title="Getting Home Safely (ebook)"
-  description="Getting Home Safely by Chris Renton: a practical guide to personal safety. Instant PDF download, or paperback on Amazon."
+  title="Getting Home Safely"
+  description="Getting Home Safely by Chris Renton: true stories and practical self-protection for people who want to increase their safety. Available on Amazon."
 >
   <section class="section" style="padding-top: 56px">
     <div class="container">
@@ -23,24 +23,16 @@ import { nextBookingUrl } from '../data/events';
         <div class="stack book__copy">
           <SectionHeading eyebrow="The book" title="Getting Home Safely" as="h1" />
           <p class="lead">
-            Chris Renton’s practical guide to personal safety: how to spot trouble early, avoid it, and get home in one
-            piece. [Confirm description.]
+            True stories and practical self-protection for people who want to increase their safety.
           </p>
-          <div class="row formats" style="--row-gap: 16px">
-            <div class="card format">
-              <span class="label">Ebook (PDF)</span>
-              <span class="format__price">{shop.ebookPrice}</span>
-              <span class="muted small">Instant download · secure checkout by Payhip</span>
-              <BuyButton href={url(shop.payhipUrl)} label="Buy the ebook" />
-            </div>
-            <div class="card format">
-              <span class="label">Paperback</span>
-              <span class="format__price format__price--white">{shop.paperbackPrice}</span>
-              <span class="muted small">Printed and posted by Amazon</span>
-              <BuyButton href={url(shop.amazonUrl)} label="Buy on Amazon" variant="outline" />
-            </div>
+          <p class="muted">
+            Drawing on more than forty years of martial arts and years running pubs and working the doors in Leeds,
+            Chris Renton shows you how to spot trouble early, stay out of it, and get home safely if it finds you.
+            It’s not fighting. It’s Just Self Defence.
+          </p>
+          <div class="btn-row">
+            <BuyButton href={shop.amazonUrl} label="Buy on Amazon" />
           </div>
-          <p class="muted" style="font-size: 15px">Course students: look for your free copy code in your welcome email.</p>
         </div>
       </div>
     </div>
@@ -50,10 +42,13 @@ import { nextBookingUrl } from '../data/events';
     <div class="container row" style="--row-gap: 48px">
       <div class="side"><SectionHeading eyebrow="Inside" title="What you’ll learn" /></div>
       <ul class="icon-list icon-list--ruled inside">
-        <li><Icon name="check" size={20} />How to be more aware</li>
-        <li><Icon name="check" size={20} />How to block</li>
-        <li><Icon name="check" size={20} />Mindset in difficult situations</li>
-        <li><Icon name="check" size={20} />Mindset training</li>
+        <li><Icon name="check" size={20} />Awareness: spotting trouble early and staying out of it</li>
+        <li><Icon name="check" size={20} />The law and you: what you’re allowed to do</li>
+        <li><Icon name="check" size={20} />Space, your guard and your voice: stopping things before they escalate</li>
+        <li><Icon name="check" size={20} />Your natural weapons, and moving so you don’t get hit</li>
+        <li><Icon name="check" size={20} />The Switch: staying in control when fear and adrenaline hit</li>
+        <li><Icon name="check" size={20} />Danger zones, knife threats and multiple attackers</li>
+        <li><Icon name="check" size={20} />True stories from the pubs and doors of Leeds that shaped Just Self Defence</li>
       </ul>
     </div>
   </section>

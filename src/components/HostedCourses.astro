@@ -1,0 +1,295 @@
+---
+/**
+ * Hosted-course dates (Chris teaches, an independent organiser books) as cards, plus the shared
+ * venue / what to bring / price details once below. Used on /courses and /book#aberford.
+ * No Stripe: each card has Call / Text buttons for the organiser. Data: src/data/hosted-courses.ts.
+ * Finished courses are dropped at build time and removed in the browser (HideFinishedHosted),
+ * and the whole section hides when none are left.
+ */
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import HideFinishedHosted from './HideFinishedHosted.astro';
+import { dateParts } from '../data/events';
+import { formatPhone, formatTime, getUpcomingHosted, hostedSection, mapsUrl } from '../data/hosted-courses';
+
+interface Props {
+  /** Which wording to use (see hostedSection in the data file). */
+  page?: 'courses' | 'book';
+}
+const { page = 'courses' } = Astro.props;
+const s = hostedSection;
+const text = s[page];
+const sectionId = 'id' in text ? text.id : undefined;
+const headingId = `hosted-heading-${page}`;
+/** /courses: "9:00am to 1:00pm"; /book: "9:00am–1:00pm" */
+const timeSep = page === 'book' ? '–' : ' to ';
+
+const courses = getUpcomingHosted();
+const map = mapsUrl(s.venue.postcode);
+const organisers = [...new Set(courses.map((c) => `${c.organiser}|${c.phone}`))].map((o) => o.split('|'));
+---
+
+{
+  courses.length > 0 && (
+    <section
+      class:list={['section', 'hosted', `hosted--${page}`]}
+      id={sectionId}
+      aria-labelledby={headingId}
+      data-hosted
+    >
+      <div class="container">
+        <SectionHeading eyebrow={text.eyebrow} title={text.heading} id={headingId}>
+          <p class="lead hosted__sub">{text.subheading}</p>
+          <p class="muted hosted__intro">
+            These courses are booked through the organiser, not on this website. Call or text to book your place.
+          </p>
+        </SectionHeading>
+
+        <ul class="hosted__list">
+          {courses.map((c) => {
+            const d = dateParts(c.startIso);
+            const time = `${formatTime(c.start)}${timeSep}${formatTime(c.end)}`;
+            const ctx = `${c.title}, ${d.long}`;
+            return (
+              <li class="hosted-card card" data-hide-after={c.endIso}>
+                <span class="tag tag--green hosted-card__tag">Hosted course</span>
+                <div class="hosted-card__top">
+                  <p class="date-tile" aria-hidden="true">
+                    <span class="date-tile__month">{d.month}</span>
+                    <span class="date-tile__day">{d.day}</span>
+                    <span class="date-tile__weekday">{d.weekday}</span>
+                  </p>
+                  <div>
+                    <p class="hosted-card__date">{d.long}</p>
+                    <h3>{c.title}</h3>
+                  </div>
+                </div>
+                <ul class="hosted-card__meta">
+                  <li><Icon name="clock" size={16} color="var(--c-muted)" />{time}</li>
+                  <li><Icon name="pin" size={16} color="var(--c-muted)" />{c.venue}</li>
+                  <li><Icon name="users" size={16} color="var(--c-muted)" />Only {c.places} places</li>
+                  <li><Icon name="person" size={16} color="var(--c-muted)" />Organised by {c.organiser}</li>
+                </ul>
+                <div class="hosted-card__btns">
+                  <a class="btn btn--primary" href={`tel:${c.phone}`} aria-label={`Call ${c.organiser} on ${formatPhone(c.phone)} to book ${ctx}`}>
+                    <Icon name="phone" size={18} color="currentColor" />Call {c.organiser}
+                  </a>
+                  <a class="btn btn--outline" href={`sms:${c.phone}`} aria-label={`Text ${c.organiser} on ${formatPhone(c.phone)} to book ${ctx}`}>
+                    <Icon name="mail" size={18} color="currentColor" />Text {c.organiser}
+                  </a>
+                </div>
+                <p class="hosted-card__phone">{formatPhone(c.phone)}</p>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div class="hosted__details card card--raised">
+          <dl>
+            <div>
+              <dt><Icon name="pin" size={20} color="var(--c-yellow)" />Venue</dt>
+              <dd>
+                {s.venue.name}, {s.venue.address}. {s.venue.parking}
+                <a class="text-link hosted__map" href={map} target="_blank" rel="noopener">
+                  Open in Google Maps <Icon name="external" size={16} />
+                  <span class="sr-only">(opens in a new tab)</span>
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt><Icon name="shirt" size={20} color="var(--c-yellow)" />What to wear or bring</dt>
+              <dd>{s.bring}</dd>
+            </div>
+            <div>
+              <dt><Icon name="pound" size={20} color="var(--c-yellow)" />Price and booking</dt>
+              <dd>
+                {s.price}
+                {organisers.map(([name, phone]) => (
+                  <>
+                    {' '}
+                    {name}: <a class="hosted__tel" href={`tel:${phone}`}>{formatPhone(phone)}</a>
+                  </>
+                ))}
+              </dd>
+            </div>
+          </dl>
+          <p class="hosted__closing">{s.closing}</p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<HideFinishedHosted />
+
+<style>
+  .hosted {
+    border-top: 1px solid var(--c-hairline);
+    scroll-margin-top: 80px;
+  }
+  .hosted__sub {
+    font-weight: 600;
+  }
+  .hosted__intro {
+    margin-top: 8px;
+    max-width: 640px;
+  }
+  .hosted__list {
+    list-style: none;
+    margin: 36px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  /* Two across on wider screens, so each date's morning and afternoon sessions sit side by side */
+  @media (min-width: 720px) {
+    .hosted__list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .hosted-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    --card-pad: 24px;
+    border-top: 4px solid var(--c-mint);
+  }
+  .hosted-card__tag {
+    align-self: flex-start;
+  }
+  .hosted-card__top {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .hosted-card__date {
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--c-mint);
+  }
+  .hosted-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .hosted-card__meta {
+    list-style: none;
+    margin: 0;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--c-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15px;
+    color: var(--c-muted);
+  }
+  .hosted-card__meta li {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .hosted-card__meta :global(svg) {
+    margin-top: 3px;
+    flex: none;
+  }
+  .hosted-card__btns {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .hosted-card__btns .btn {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .hosted-card__phone {
+    margin-top: -8px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--c-muted);
+  }
+
+  /* Date tile, matching the bookable-date cards */
+  .date-tile {
+    flex: none;
+    width: 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--c-white);
+    color: var(--c-ink);
+    text-align: center;
+    line-height: 1;
+  }
+  .date-tile__month {
+    align-self: stretch;
+    padding: 5px 0 4px;
+    background: var(--c-mint);
+    color: var(--c-black);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .date-tile__day {
+    padding-top: 6px;
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+  }
+  .date-tile__weekday {
+    padding: 2px 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4a5563;
+  }
+
+  .hosted__details {
+    margin-top: 28px;
+  }
+  .hosted__details dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 24px 32px;
+  }
+  .hosted__details dt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .hosted__details dd {
+    margin: 0;
+    color: var(--c-muted);
+    line-height: 1.6;
+  }
+  .hosted__map {
+    display: flex;
+    width: fit-content;
+    margin-top: 4px;
+  }
+  .hosted__tel {
+    color: var(--c-white);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .hosted__closing {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--c-hairline);
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--c-yellow);
+  }
+</style>

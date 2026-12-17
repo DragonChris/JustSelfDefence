@@ -25,7 +25,7 @@ and the facts in `src/data/courses.ts`:
 | End time | no | Level 1/2: +1 hr; Essentials: +4 hrs |
 | Number of weekly classes | no | 10 (Essentials: 1) |
 | Places | no | Level 1: 14, Level 2: 12, Essentials: 14 |
-| Tickets and prices | no | Level 1 and 2: Full course £90, or Deposit £10 (week 1 free, then £10 a week; £90 total); Essentials: £45 |
+| Tickets and prices | no | Level 1: Full course £90, or Deposit £10 (week 1 free, then £10 a week; £90 total); Level 2: First class £10, then £10 a class paid at each class (runs once enough people sign up); Essentials: £45 in full, or Deposit £10 (rest paid on the day); price can vary by venue |
 | Note for the event page | no | e.g. "Sundays from 11 April 2027." |
 | Venue | no | Swillington Village Hall |
 
@@ -74,7 +74,7 @@ livemode true), do what `cmdPublish` in the script does, per ticket:
 3. `PostPaymentLinks`: `line_items[0][price]`, `line_items[0][quantity]` 1,
    `metadata[run_id]`, `metadata[ticket_id]`,
    `after_completion[type]` redirect, `after_completion[redirect][url]`
-   `https://dragonchris.github.io/JustSelfDefence/book/confirmed?run=<id>` (the site's real domain once it moves),
+   `https://www.justselfdefence.co.uk/book/confirmed?run=<id>`,
    `phone_number_collection[enabled]` true, `name_collection[individual][enabled]` true,
    custom field `medical` "Injuries or medical conditions?" (text, optional),
    `restrictions[completed_sessions][limit]` = capacity, `submit_type` book,
@@ -93,7 +93,7 @@ prices it would add VAT on top of the advertised price.
 3. Commit only `src/data/runs/<id>.json` (not `dist/`), with a message like
    "Add 10 Week Course Level 1 from 11 April 2027", and push. Pushing to `main` deploys the site
    (GitHub Actions); on another branch, say a merge is needed to go live.
-4. Tell the user the event page URL (`https://dragonchris.github.io/JustSelfDefence/book/<id>`)
+4. Tell the user the event page URL (`https://www.justselfdefence.co.uk/book/<id>`)
    and the Stripe links.
 
 ## Other jobs on an existing run

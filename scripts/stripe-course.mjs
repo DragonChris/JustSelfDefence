@@ -30,7 +30,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const runsDir = join(root, 'src/data/runs');
-const SITE_URL = (process.env.SITE_URL ?? 'https://dragonchris.github.io/JustSelfDefence').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL ?? 'https://www.justselfdefence.co.uk').replace(/\/$/, '');
 const KEY = process.env.STRIPE_SECRET_KEY?.trim();
 const API = (process.env.STRIPE_API_BASE ?? 'https://api.stripe.com').replace(/\/$/, '');
 const args = process.argv.slice(2);
@@ -61,7 +61,15 @@ const COURSES = {
     weeks: 1,
     minutes: 240,
     capacity: 14,
-    tickets: [{ id: 'full', name: 'Essentials Course', price: 4500, description: 'The full four-hour course.' }],
+    tickets: [
+      { id: 'full', name: 'Essentials Course', price: 4500, description: 'The full four-hour course, paid in full.' },
+      {
+        id: 'deposit',
+        name: 'Deposit',
+        price: 1000,
+        description: 'Secures your place on the four-hour course. Pay the rest on the day. Refundable until the week before the course.',
+      },
+    ],
   },
   'level-2': {
     name: '10 Week Course · Level 2',
@@ -69,8 +77,12 @@ const COURSES = {
     minutes: 60,
     capacity: 12,
     tickets: [
-      { id: 'full', name: 'Full course', price: 9000, description: 'All 10 weeks, paid in full.' },
-      { id: 'deposit', name: 'Deposit', price: 1000, description: 'Secures your place for all 10 weeks. Week 1 is free, then it’s £10 a week: £90 in total, deposit included. Refundable until the week before the course starts.' },
+      {
+        id: 'class',
+        name: 'First class',
+        price: 1000,
+        description: 'Books your place and pays for your first class. After that it’s £10 a class, paid at the start of each class. Level 2 runs once enough people sign up; if it doesn’t run, you get a full refund.',
+      },
     ],
   },
 };
