@@ -43,7 +43,8 @@ export const booking = {
 } as const;
 
 /**
- * Enquiry form endpoint (e.g. Tally, Formspree or Netlify Forms).
+ * Enquiry form endpoint: the web app URL of the Google script in enquiry-script/ (ends in /exec),
+ * which emails each enquiry to Chris. Used by every enquiry form on the site.
  * While empty, the form opens the visitor's email app with their message filled in,
  * so enquiries still reach Chris.
  */

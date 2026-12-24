@@ -63,6 +63,8 @@ const p = (name: string) => `${id}-${name}`;
       <label for={p('msg')}>Message</label>
       <textarea id={p('msg')} name="message" rows="4" required></textarea>
     </div>
+    {/* Hidden from people; bots fill it in and the enquiry gets flagged as possible spam. */}
+    {enquiryFormEndpoint && <div hidden><input name="extra" type="text" tabindex="-1" autocomplete="off" aria-label="Leave empty" /></div>}
     <p class="enquiry__error" role="alert" data-error hidden></p>
     <div class="enquiry__submit">
       <button type="submit" class="btn btn--primary">Send enquiry</button>
@@ -152,8 +154,11 @@ const p = (name: string) => `${id}-${name}`;
       button.textContent = 'Sending…';
       try {
         data.set('interest', interestLabel);
-        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-        if (!res.ok) throw new Error(String(res.status));
+        // URL-encoded because Google Apps Script can't read multipart form data.
+        const body = new URLSearchParams([...data].map(([k, v]) => [k, String(v)]));
+        const res = await fetch(endpoint, { method: 'POST', body });
+        // Apps Script answers 200 even when it fails, so only { ok: true } counts as sent.
+        if (!res.ok || (await res.json()).ok !== true) throw new Error('Not sent');
         showDone('Thanks, your message is on its way.', 'Chris will reply to the email address you gave.');
       } catch {
         error.textContent = `Sorry, that didn’t send. Please email ${form.dataset.email} instead.`;

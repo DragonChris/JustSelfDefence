@@ -62,8 +62,8 @@ Bookwhen has been replaced by a booking module that lives in this repo:
 ## Enquiry form
 
 One form (`src/components/EnquiryForm.astro`) replaces the HubSpot forms. `?interest=teens|bespoke|hosting|booking|dates|other`
-preselects the dropdown. Set `enquiryFormEndpoint` in `src/config.ts` (Tally, Formspree, Netlify Forms…) to
-post directly; until then it opens the visitor's email app with the message filled in.
+preselects the dropdown. Set `enquiryFormEndpoint` in `src/config.ts` to the
+Google script's URL to send enquiries straight to Chris (setup: `enquiry-script/README.md`); until then it opens the visitor's email app with the message filled in.
 
 ## Before launch
 
