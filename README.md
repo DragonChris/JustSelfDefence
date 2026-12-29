@@ -28,7 +28,7 @@ Internal links go through `url()` in `src/lib/url.ts`, so moving to a custom dom
 | Colours, type, buttons, cards         | `src/styles/global.css` (tokens)  |
 
 Pages: `/`, `/courses`, `/level-1`, `/one-day-course` (Essentials), `/level-2`, `/organisations`,
-`/teens-and-schools`, `/safeguarding`, `/host`, `/book`, `/about`, `/contact`, `/books` (the book),
+`/teens-and-schools`, `/the-switch`, `/safeguarding`, `/host`, `/book`, `/about`, `/contact`, `/books` (the book),
 `/safeguarding-policy`, `/booking-terms`, `/privacy-policy`, `/health-information`.
 Old HubSpot URLs redirect via `astro.config.mjs`.
 

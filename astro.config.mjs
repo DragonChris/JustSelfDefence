@@ -14,7 +14,7 @@ export default defineConfig({
   redirects: {
     '/en-gb': `${base}/`,
     '/one-day-course-2027': `${base}/one-day-course`,
-    '/switch/workshop': `${base}/contact`,
+    '/switch/workshop': `${base}/the-switch`,
     '/hamara': `${base}/host`,
     '/teenager-self-protection-course-just-self-defence': `${base}/teens-and-schools`,
     '/training': `${base}/courses`,

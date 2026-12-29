@@ -77,6 +77,8 @@ export const enquiryInterests = [
   { value: 'teens', label: 'Teenagers only course' },
   { value: 'bespoke', label: 'Bespoke course' },
   { value: 'hosting', label: 'Hosting a course' },
+  { value: 'switch', label: 'The Switch: register interest' },
+  { value: 'switch-workshop', label: 'The Switch: book a workshop' },
   { value: 'booking', label: 'A booking question' },
   { value: 'dates', label: 'Tell me about new dates' },
   { value: 'other', label: 'Something else' },

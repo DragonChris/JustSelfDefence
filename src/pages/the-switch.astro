@@ -1,0 +1,441 @@
+---
+import { url } from '../lib/url';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FactsBar from '../components/FactsBar.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import EbookCover from '../components/EbookCover.astro';
+import Icon from '../components/Icon.astro';
+import type { Fact } from '../data/courses';
+import switchPhoto from '../assets/the-switch-workshop.jpg';
+
+// Content from the old HubSpot pages /switch/workshop and /the-switch, in Chris's words.
+const facts: Fact[] = [
+  { icon: 'clock', label: 'Length', value: '1-hour workshop or 2-hour seminar' },
+  { icon: 'group', label: 'Group size', value: 'Up to 10 (workshop) · up to 20 (seminar)' },
+  { icon: 'users', label: 'Who it’s for', value: 'Beginners to black belts' },
+  { icon: 'pin', label: 'Where', value: 'At your club, school or venue' },
+];
+
+const helps = [
+  'Recognise and control fear and adrenaline',
+  'Stop hesitation and freezing under pressure',
+  'Develop focus and decisive action when it matters',
+  'Understand controlled aggression and when to use it',
+  'Stay within the legal and moral boundaries of self-protection',
+  'Regain control after a confrontation',
+];
+
+const steps = [
+  ['Find Your Switch', 'Discover the personal mental trigger that gets you moving when fear takes over.'],
+  ['Engage it safely and responsibly', 'Learn to switch it on deliberately, in a controlled setting.'],
+  ['Control it under pressure', 'Feel what happens to your body under pressure, and stay in charge of it.'],
+  ['Use it only when necessary', 'Know when to act, and when to walk away.'],
+];
+
+const whoFor = [
+  'Martial artists',
+  'Self-defence students',
+  'Beginners',
+  'Security staff',
+  'Schools and colleges',
+  'Everyday people who want to feel more prepared in a confrontation',
+];
+
+const venues = [
+  'Martial arts clubs',
+  'Self-defence seminars',
+  'Schools and colleges',
+  'Guest instructor sessions',
+  'One-to-one sessions',
+  'Instructors only: learn to teach The Switch',
+];
+
+const options = [
+  ['1-hour workshop', 'Up to 10 people'],
+  ['2-hour seminar', 'Up to 20 people'],
+  ['Custom sessions', 'Built around your group'],
+];
+
+const faqs = [
+  [
+    'What exactly is The Switch?',
+    'The Switch is a practical mindset workshop designed to help people act when faced with violence. It teaches you how to find and use a personal mental trigger, Your Switch, to overcome hesitation and respond decisively when it matters. It’s not about becoming violent.',
+  ],
+  [
+    'As an instructor running my own club, why would I want this?',
+    'Most instructors already teach physical technique well, but many students still struggle with hesitation when faced with a real situation. The Switch is designed to complement existing training, not replace it. It gives students a practical understanding of mindset, adrenaline and controlled aggression, helping them apply their skills with more confidence and focus under pressure. The goal is not to undermine instructors, it’s to strengthen what they already teach.',
+  ],
+  [
+    'I already have a black belt. Why would I need this?',
+    'You may have the ability to defend yourself, but without mental focus that ability can be neutralised. Knowing how to fight in a dojo or ring is not always the same as functioning under real pressure in the street. The Switch focuses on helping you act when adrenaline takes over.',
+  ],
+  [
+    'Is becoming violent really the answer?',
+    'No. It’s about being able to act when violence is forced upon you, instead of freezing. Controlled aggression is sometimes necessary to survive, but this is not about losing control or “red mist”. It’s about focused action to escape.',
+  ],
+  [
+    'Can I really access it when it matters?',
+    'Yes. I’ve used it for real, which is why I teach it. Fear and adrenaline can shut people down; I know because I’ve experienced it many times myself. Your Switch gives you a prompt to move and act instead of hesitating.',
+  ],
+  [
+    'My instructor already talks about mindset and intent. What makes The Switch different?',
+    'Talking isn’t doing. Knowing what to do isn’t the same as being able to do it under pressure. The Switch is about doing. You will feel it for yourself during the workshop, and that’s when most people truly understand it.',
+  ],
+  [
+    'This sounds almost too good to be true?',
+    'I understand why some people may think that. I’m not here to mislead anyone. I genuinely want to help people find strength when they need it most. The Switch comes from real experience, which is why I believe in it strongly enough to offer a money-back guarantee if you genuinely feel the workshop gave you no value.',
+  ],
+];
+---
+
+<BaseLayout
+  title="The Switch: turning fear into action"
+  description="The Switch is a live mindset workshop by Chris Renton that teaches you to act under pressure when fear and adrenaline take over. Register your interest, or book a workshop at your club, school or venue."
+>
+  <section class="section" style="padding-top: 56px">
+    <div class="container">
+      <div class="row split" style="--row-gap: 56px">
+        <div class="stack split__copy">
+          <div class="btn-row" style="gap: 8px">
+            <span class="tag">Mindset</span>
+            <span class="tag tag--green">No experience needed</span>
+          </div>
+          <h1 class="h1-course">The Switch</h1>
+          <p class="h3-display subhead">Turning fear into action when it matters</p>
+          <p class="lead">
+            Fear is instinctive, but how you respond can be trained. The Switch is a live workshop that helps you act under
+            pressure when fear and adrenaline take over. You learn to find and use a personal mental trigger, Your Switch,
+            to overcome hesitation, act decisively and create the opportunity to escape safely.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href={`${url('/the-switch')}?interest=switch#enquiry`}>Register your interest</a>
+            <a class="btn btn--outline" href={`${url('/the-switch')}?interest=switch-workshop#enquiry`}>Book a workshop</a>
+          </div>
+        </div>
+        <div class="split__media">
+          <Image
+            src={switchPhoto}
+            alt="The Switch: a game-changing session on self-defence psychology. Photos from a Switch workshop with Just Self Defence, the SDF and Kaizen Martial Arts Academy"
+            class="rounded-img"
+            loading="eager"
+            widths={[480, 800, 1116]}
+            sizes="(max-width: 900px) 100vw, 520px"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FactsBar facts={facts} minWidth={200} />
+
+  <section class="section">
+    <div class="container row" style="--row-gap: 56px">
+      <div class="stack why">
+        <SectionHeading eyebrow="Why it matters" title="Knowing isn’t the same as doing" />
+        <p class="muted big">
+          You can have strength. You can have training, and still freeze. Knowing what to do isn’t the same as being able to
+          do it. That’s the gap most self-defence training doesn’t truly prepare people for. Some instructors talk about
+          mindset, but talking isn’t doing.
+        </p>
+        <p class="big"><strong>The Switch is about doing.</strong> Most importantly, you experience it for yourself.</p>
+      </div>
+      <div class="card card--black helps">
+        <h3 class="h3-display">It helps you</h3>
+        <ul class="icon-list">
+          {helps.map((h) => <li><Icon name="check" size={18} />{h}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="container">
+      <SectionHeading eyebrow="In the workshop" title="What you’ll learn to do" />
+      <ol class="steps">
+        {
+          steps.map(([title, text], i) => (
+            <li class="card step">
+              <span class="step__num">{i + 1}</span>
+              <h3 class="h3-display">{title}</h3>
+              <p class="muted">{text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Two ways to take part" title="Join a workshop, or bring one to you" />
+      <div class="row ways">
+        <article class="card card--raised way">
+          <span class="way__icon"><Icon name="bell" size={26} color="var(--c-white)" /></span>
+          <h3 class="h3-display">Register your interest</h3>
+          <p class="muted">
+            Want to attend a Switch workshop? Register your interest and Chris will let you know when the next one is
+            running. No previous experience is needed.
+          </p>
+          <a class="btn btn--primary" href={`${url('/the-switch')}?interest=switch#enquiry`}>Register your interest</a>
+        </article>
+        <article class="card card--raised way">
+          <span class="way__icon"><Icon name="school" size={26} color="var(--c-white)" /></span>
+          <h3 class="h3-display">Book a workshop at your venue</h3>
+          <p class="muted">
+            Bring The Switch to your club, school or group. Mindset is becoming an increasingly important part of training:
+            help your students understand not just what to do, but how to act under pressure when it matters.
+          </p>
+          <ul class="icon-list options">
+            {
+              options.map(([name, size]) => (
+                <li>
+                  <Icon name="check" size={18} />
+                  <span><strong>{name}</strong> · {size}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <a class="btn btn--outline" href={`${url('/the-switch')}?interest=switch-workshop#enquiry`}>Book a workshop</a>
+        </article>
+      </div>
+      <div class="row lists">
+        <div class="list">
+          <h3 class="h3-display">Who is it for?</h3>
+          <ul class="icon-list icon-list--ruled">
+            {whoFor.map((w) => <li><Icon name="check" size={18} />{w}</li>)}
+          </ul>
+        </div>
+        <div class="list">
+          <h3 class="h3-display">Workshops are available for</h3>
+          <ul class="icon-list icon-list--ruled">
+            {venues.map((v) => <li><Icon name="check" size={18} />{v}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="container">
+      <SectionHeading eyebrow="Part of Just Self Defence" title="The Switch in the course and the book" />
+      <div class="row also">
+        <div class="card card--black also__card">
+          <Icon name="calendar" size={30} />
+          <h3 class="h3-display">In the 10 Week Course</h3>
+          <p class="muted">
+            Your Switch is taught as part of the Just Self Defence 10 Week Course: in Class 7 of Level 1, and in Classes 2
+            and 7 of Level 2, where it’s used in aggression training.
+          </p>
+          <div class="btn-row">
+            <a class="text-link" href={url('/level-1')}>10 Week Course · Level 1 <Icon name="arrowRight" size={18} /></a>
+            <a class="text-link" href={url('/level-2')}>Level 2 <Icon name="arrowRight" size={18} /></a>
+          </div>
+        </div>
+        <div class="card card--black also__card also__book">
+          <div class="also__cover"><EbookCover size="sm" /></div>
+          <div class="stack" style="--stack-gap: 12px">
+            <h3 class="h3-display">In the book Getting Home Safely</h3>
+            <p class="muted">
+              Chris’s book covers The Switch: staying in control when fear and adrenaline hit, alongside true stories from
+              the pubs and doors of Leeds.
+            </p>
+            <a class="text-link" href={url('/books')}>About the book <Icon name="arrowRight" size={18} /></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container faq-wrap">
+      <SectionHeading eyebrow="Questions" title="Frequently asked questions" />
+      <div class="faqs">
+        {
+          faqs.map(([q, a]) => (
+            <details class="faq">
+              <summary>
+                <span>{q}</span>
+                <Icon name="chevronDown" size={20} />
+              </summary>
+              <p class="muted">{a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="container row" style="--row-gap: 56px">
+      <div class="form-intro">
+        <SectionHeading eyebrow="Next step" title="Register interest or book a workshop">
+          <p class="muted">
+            Choose “register interest” to hear about the next workshop, or “book a workshop” and tell Chris about your club,
+            school or group, the number of people and rough dates.
+          </p>
+        </SectionHeading>
+      </div>
+      <div class="form-wrap">
+        <EnquiryForm title="The Switch enquiry" interest="switch" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .split {
+    align-items: center;
+  }
+  .split__copy {
+    flex: 1.2 1 480px;
+  }
+  .split__media {
+    flex: 1 1 380px;
+    max-width: 560px;
+  }
+  .h1-course {
+    font-size: clamp(48px, 6vw, 88px);
+  }
+  .subhead {
+    font-size: clamp(22px, 2.4vw, 30px);
+    color: var(--c-yellow);
+  }
+  .big {
+    font-size: 18px;
+  }
+  .why {
+    flex: 1.2 1 440px;
+  }
+  .helps {
+    flex: 1 1 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    --card-pad: 32px;
+  }
+  .helps h3 {
+    font-size: 30px;
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 40px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .step__num {
+    font-family: var(--font-display, inherit);
+    font-size: 40px;
+    line-height: 1;
+    color: var(--c-yellow);
+  }
+  .step h3 {
+    font-size: 24px;
+  }
+  .ways,
+  .lists,
+  .also {
+    margin-top: 40px;
+  }
+  .way {
+    flex: 1 1 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .way h3 {
+    font-size: 28px;
+  }
+  .way .btn {
+    margin-top: auto;
+  }
+  .way__icon {
+    display: inline-flex;
+    padding: 12px;
+    border-radius: 50%;
+    background: var(--c-green, #36594c);
+  }
+  .options {
+    margin: 0;
+  }
+  .list {
+    flex: 1 1 380px;
+  }
+  .list h3 {
+    font-size: 26px;
+    margin-bottom: 12px;
+  }
+  .also__card {
+    flex: 1 1 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    --card-pad: 32px;
+  }
+  .also__card h3 {
+    font-size: 26px;
+  }
+  .also__book {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+  }
+  .also__cover {
+    flex: 0 0 auto;
+    width: 140px;
+  }
+  .also__cover :global(img) {
+    width: 140px;
+  }
+  .also__book .stack {
+    flex: 1 1 220px;
+  }
+  .faq-wrap {
+    max-width: 880px;
+  }
+  .faqs {
+    margin-top: 32px;
+    border-top: 1px solid var(--c-rule);
+  }
+  .faq {
+    border-bottom: 1px solid var(--c-rule);
+  }
+  .faq summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+    cursor: pointer;
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq[open] summary :global(svg) {
+    transform: rotate(180deg);
+  }
+  .faq p {
+    margin: 0 0 22px;
+    font-size: 17px;
+  }
+  .form-intro {
+    flex: 1 1 300px;
+  }
+  .form-wrap {
+    flex: 1.6 1 520px;
+    min-width: 0;
+  }
+</style>
